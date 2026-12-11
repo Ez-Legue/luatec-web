@@ -10,10 +10,10 @@
 window.LUATEC_CONFIG = {
   // Tu WhatsApp con código de país, sin + ni espacios ni guiones.
   // Ej: +54 9 11 1234-5678  →  "5491112345678"
-  whatsapp: "5491100000000",
+  whatsapp: "5491151232397",
 
   // Cómo se ve tu número escrito en el pie de página
-  whatsappVisible: "+54 9 11 0000-0000",
+  whatsappVisible: "11 5123-2397",
 
   // Dónde se retiran los pedidos
   direccion: "Ciudad Evita, Buenos Aires",
@@ -26,5 +26,5 @@ window.LUATEC_CONFIG = {
 
   // Opcional: si ponés un mail, el formulario "A medida" también te manda copia ahí.
   // Dejalo vacío ("") para recibir todo solo por WhatsApp.
-  emailPedidos: ""
+  emailPedidos: "luatecindustries@gmail.com"
 };
