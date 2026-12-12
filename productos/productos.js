@@ -26,6 +26,8 @@
                      "letra", "nacimiento", "cartel" o "topper"
      modelos       → Opcional. Modelos para elegir, con dibujo o foto:
                      [{ nombre: "Cilindro", foto: "croquis/lampara-cilindro.svg" }]
+                     También sirve para medidas con precio:
+                     [{ nombre: "Chico · 15 x 8 cm", precio: 8000 }]
      fotosColor    → Opcional. Foto que se muestra al elegir cada color:
                      { "Dorado": "estatua-dorada.jpg" }
      nombreColor   → Opcional. Cómo se llama la elección en vez de "Color".
@@ -196,11 +198,10 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["placa.jpg"],
     colores: [],
-    vistaPrevia: "cartel",
     modelos: [
-      { nombre: "Rectangular", foto: "croquis/cartel-rect.svg" },
-      { nombre: "Para la puerta (doble faz)", foto: "croquis/cartel-puerta.svg" },
-      { nombre: "Logo redondo", foto: "croquis/cartel-logo.svg" }
+      { nombre: "Chico · 15 x 8 cm", precio: null },
+      { nombre: "Mediano · 25 x 12 cm", precio: null },
+      { nombre: "Grande · 35 x 18 cm", precio: null }
     ],
     personalizable: true,
     ejemplo: "Ej: Taller Sofi, con una tacita",

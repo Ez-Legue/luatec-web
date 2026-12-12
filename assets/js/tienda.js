@@ -252,11 +252,11 @@
           (p.material ? '<div><dt>Material</dt><dd>' + esc(p.material) + '</dd></div>' : '') +
           (p.medidas ? '<div><dt>Medidas</dt><dd>' + esc(p.medidas) + '</dd></div>' : '') +
         '</dl>' : '') +
-        (p.modelos.length ? '<fieldset class="ficha__modelos"><legend>Modelo: <strong id="fichaModeloNombre">' + esc(sel.modelo || 'elegí uno') + '</strong></legend>' +
+        (p.modelos.length ? '<fieldset class="ficha__modelos"><legend>' + (p.modelos.some(function (m) { return m.foto; }) ? 'Modelo' : 'Medida') + ': <strong id="fichaModeloNombre">' + esc(sel.modelo || 'elegí uno') + '</strong></legend>' +
           '<div class="ficha__modelos-grid">' + p.modelos.map(function (m) {
             return '<label class="modelo-op"><input type="radio" name="fichaModelo" value="' + esc(m.nombre) + '"' + (m.nombre === sel.modelo ? ' checked' : '') + '>' +
               '<span class="modelo-op__caja">' + (m.foto ? '<img src="' + IMG + esc(m.foto) + '" alt="" loading="lazy">' : '') +
-              '<span class="modelo-op__nombre">' + esc(m.nombre) + '</span></span></label>';
+              '<span class="modelo-op__nombre">' + esc(m.nombre) + '</span>' + (tienePrecio(m.precio) ? '<span class="modelo-op__precio">' + plata(Number(m.precio)) + '</span>' : '') + '</span></label>';
           }).join('') + '</div></fieldset>' : '') +
         (p.colores.length ? '<fieldset class="ficha__colores"><legend>' + esc(p.nombreColor) + ': <strong id="fichaColorNombre">' + esc(sel.color || 'elegí uno') + '</strong></legend>' +
           '<div class="ficha__swatches">' + p.colores.map(function (c) {
@@ -326,7 +326,7 @@
     };
     fichaCont.querySelector('#fichaAgregar').addEventListener('click', function () {
       if (p.modelos.length > 1 && !sel.modelo) {
-        error.textContent = 'Elegí un modelo para seguir.';
+        error.textContent = 'Elegí ' + (p.modelos.some(function (m) { return m.foto; }) ? 'un modelo' : 'una medida') + ' para seguir.';
         error.hidden = false;
         return;
       }
@@ -337,7 +337,9 @@
       }
       var texto = p.vistaPrevia ? textoVista(p, datosVista(fichaCont, p)) : (p.personalizable ? fichaCont.querySelector('#fichaTexto').value.trim() : '');
       cerrarFicha(true);
-      agregar(p, sel.color, texto, sel.cant, sel.modelo);
+      var mod = p.modelos.filter(function (m) { return m.nombre === sel.modelo; })[0];
+      var pp = mod && tienePrecio(mod.precio) ? Object.assign({}, p, { precio: Number(mod.precio), desde: false }) : p;
+      agregar(pp, sel.color, texto, sel.cant, sel.modelo);
     });
     fichaCont.querySelector('#fichaCompartir').addEventListener('click', function () {
       var btn = this;

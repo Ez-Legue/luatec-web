@@ -258,6 +258,7 @@
 .modelo-op__caja { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px 9px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .15s, box-shadow .15s, transform .15s; height: 100%; }
 .modelo-op__caja img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 10px; background: var(--ice); }
 .modelo-op__nombre { font-size: 12.5px; line-height: 1.2; text-align: center; font-weight: 600; color: var(--navy); }
+.modelo-op__precio { font-size: 13px; font-weight: 800; color: var(--acento, var(--blue)); }
 .modelo-op:hover .modelo-op__caja { transform: translateY(-2px); }
 .modelo-op input:checked + .modelo-op__caja { border-color: var(--navy); box-shadow: 0 0 0 2px var(--navy); }
 .modelo-op input:focus-visible + .modelo-op__caja { outline: 3px solid var(--glow); outline-offset: 3px; }
