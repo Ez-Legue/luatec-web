@@ -55,6 +55,9 @@
   <!-- ============ HEADER ============ -->
   <header class="site-header">
     <div class="site-header__inner">
+      <button type="button" class="menu-btn" data-abrir-cajon aria-label="Abrir menú y categorías" aria-controls="cajon" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
       <a href="#inicio" class="brand" aria-label="LUATEC, ir al inicio">
         <img src="assets/img/logo.png" alt="LUATEC — Impresión 3D" class="brand__mark" width="429" height="483" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="brand__word" hidden>LUATEC</span>
       </a>
@@ -93,6 +96,18 @@
       </ul>
     </nav>
   </header>
+
+  <!-- Menú lateral con categorías (se llena solo desde tienda.js) -->
+  <div class="cajon" id="cajon" aria-hidden="true">
+    <div class="cajon__fondo" data-cerrar-cajon></div>
+    <aside class="cajon__panel" role="dialog" aria-modal="true" aria-label="Menú y categorías">
+      <div class="cajon__cab">
+        <strong>Explorar</strong>
+        <button type="button" class="cajon__x" data-cerrar-cajon aria-label="Cerrar menú">✕</button>
+      </div>
+      <div class="cajon__cuerpo" id="cajonCuerpo"></div>
+    </aside>
+  </div>
 
   <main id="contenido">
 

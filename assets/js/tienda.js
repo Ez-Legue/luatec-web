@@ -224,6 +224,51 @@
     });
   }
 
+  // ---------- Menú lateral (rayitas de la izquierda) ----------
+  var cajon = document.getElementById('cajon');
+  var cajonCuerpo = document.getElementById('cajonCuerpo');
+  if (cajon && cajonCuerpo) {
+    var cats = [];
+    catalogo.forEach(function (p) { if (cats.indexOf(p.categoria) === -1) cats.push(p.categoria); });
+    cajonCuerpo.innerHTML =
+      '<p class="cajon__tit">Personalizá lo tuyo</p>' +
+      '<a class="cajon__link cajon__link--destacado" href="#personaliza" data-cerrar-cajon>✦ Ver todos los personalizados <span>' + personalizados.length + '</span></a>' +
+      personalizados.map(function (p) {
+        return '<button type="button" class="cajon__link cajon__link--sub" data-cajon-ficha="' + p.id + '">' + esc(p.nombre) + '</button>';
+      }).join('') +
+      '<p class="cajon__tit">Tienda por categoría</p>' +
+      '<a class="cajon__link" href="#tienda" data-ir-categoria="Todos" data-cerrar-cajon>Todo <span>' + catalogo.length + '</span></a>' +
+      cats.map(function (c) {
+        var n = catalogo.filter(function (p) { return p.categoria === c; }).length;
+        return '<a class="cajon__link" href="#tienda" data-ir-categoria="' + esc(c) + '" data-cerrar-cajon>' + esc(c) + ' <span>' + n + '</span></a>';
+      }).join('') +
+      '<p class="cajon__tit">Más</p>' +
+      '<a class="cajon__link" href="#a-medida" data-cerrar-cajon>Pedidos a medida</a>' +
+      '<a class="cajon__link" href="#como-comprar" data-cerrar-cajon>Cómo comprar</a>' +
+      '<a class="cajon__link" href="#preguntas" data-cerrar-cajon>Preguntas frecuentes</a>' +
+      '<a class="cajon__link" href="#contacto" data-cerrar-cajon>Contacto</a>';
+    var btnCajon = document.querySelector('[data-abrir-cajon]');
+    var abrirCajon = function () {
+      cajon.classList.add('is-open'); cajon.setAttribute('aria-hidden', 'false');
+      if (btnCajon) btnCajon.setAttribute('aria-expanded', 'true');
+      bloquearScroll(true);
+      var x = cajon.querySelector('.cajon__x'); if (x) x.focus();
+    };
+    var cerrarCajon = function () {
+      if (!cajon.classList.contains('is-open')) return;
+      cajon.classList.remove('is-open'); cajon.setAttribute('aria-hidden', 'true');
+      if (btnCajon) { btnCajon.setAttribute('aria-expanded', 'false'); }
+      bloquearScroll(false);
+    };
+    if (btnCajon) btnCajon.addEventListener('click', abrirCajon);
+    cajon.addEventListener('click', function (e) {
+      var f = e.target.closest('[data-cajon-ficha]');
+      if (f) { cerrarCajon(); abrirFicha(f.getAttribute('data-cajon-ficha')); return; }
+      if (e.target.closest('[data-cerrar-cajon]')) cerrarCajon();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarCajon(); });
+  }
+
   // ---------- Destacado de la portada ----------
   if (destacadoHero) {
     var dest = productos.filter(function (p) { return p.nuevo; })[0] ||
