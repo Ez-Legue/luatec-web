@@ -146,7 +146,7 @@
   var RUTA = 'productos/productos.js';
   var CARPETA = 'productos/imagenes/';
   var CLAVE_LS = 'luatec_panel_clave';
-  var CAMPOS = ['nombre','categoria','descripcion','material','medidas','precio','desde','fotos','colores','personalizable','nuevo','destacado','visible'];
+  var CAMPOS = ['nombre','categoria','descripcion','material','medidas','precio','desde','fotos','colores','personalizable','ejemplo','pideFoto','nuevo','destacado','visible'];
 
   var $ = function (id) { return document.getElementById(id); };
   var clave = localStorage.getItem(CLAVE_LS) || '';
@@ -206,6 +206,8 @@
     n.visible = n.visible !== false;
     n.fotos = Array.isArray(n.fotos) ? n.fotos.slice() : (p.imagen ? [p.imagen] : []);
     n.colores = Array.isArray(n.colores) ? n.colores.slice() : [];
+    // campos extra (ej: ejemplo, pideFoto) se conservan tal cual
+    Object.keys(p).forEach(function (k) { if (CAMPOS.indexOf(k) < 0 && k !== 'imagen' && p[k] !== undefined) n[k] = p[k]; });
     return n;
   }
 
@@ -213,7 +215,8 @@
 
   function serializar(lista) {
     return '[\n' + lista.map(function (p) {
-      return '  {\n' + CAMPOS.map(function (k) {
+      var claves = CAMPOS.concat(Object.keys(p).filter(function (k) { return CAMPOS.indexOf(k) < 0; })).filter(function (k) { return p[k] !== undefined; });
+      return '  {\n' + claves.map(function (k) {
         var v = p[k];
         if (k === 'fotos') v = v.map(nombreFoto);
         var txt = Array.isArray(v) ? '[' + v.map(function (x) { return JSON.stringify(x); }).join(', ') + ']' : JSON.stringify(v);
@@ -317,6 +320,8 @@
       '<label class="check"><input type="checkbox" data-campo="destacado"' + (p.destacado ? ' checked' : '') + '> Destacado (aparece primero)</label>' +
       '<label class="check"><input type="checkbox" data-campo="nuevo"' + (p.nuevo ? ' checked' : '') + '> Etiqueta NUEVO</label>' +
       '<label class="check"><input type="checkbox" data-campo="personalizable"' + (p.personalizable ? ' checked' : '') + '> Personalizable (el cliente escribe un texto)</label>' +
+      (p.personalizable ? '<label>Texto de ejemplo para el cliente (opcional)</label><input type="text" data-campo="ejemplo" value="' + esc(p.ejemplo || '') + '" placeholder="Ej: Martina">' : '') +
+      '<label class="check"><input type="checkbox" data-campo="pideFoto"' + (p.pideFoto ? ' checked' : '') + '> Se hace con una foto del cliente (la manda por WhatsApp)</label>' +
       '<div class="acciones">' +
         '<button type="button" class="btn sec" data-accion="subir"' + (i === 0 ? ' disabled' : '') + '>↑ Subir</button>' +
         '<button type="button" class="btn sec" data-accion="bajar"' + (i === productos.length - 1 ? ' disabled' : '') + '>↓ Bajar</button>' +
