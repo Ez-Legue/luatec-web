@@ -429,7 +429,7 @@
 }
 
 /* ---------- Cómo comprar ---------- */
-.pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.fpasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .paso {
   padding: 28px; border-radius: var(--radius);
   background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
@@ -565,3 +565,44 @@
 .modal-abierto .music-player, .modal-abierto .wa-flotante, .modal-abierto .barra-carrito { display: none; }
 .vista__campos .ficha__campo { min-width: 0; }
 .vista__campos .ficha__campo input { width: 100%; min-width: 0; box-sizing: border-box; }
+
+/* ---------- Personalizá lo tuyo ---------- */
+.perso__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; margin-bottom: 28px; }
+.perso__head h2 { margin: 0; }
+.perso__pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; font-weight: 600; color: var(--navy); }
+.perso__pasos li { display: flex; align-items: center; gap: 8px; }
+.perso__pasos span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--acento, var(--blue)); color: #fff; font-size: 13px; }
+.perso__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.perso-card { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid var(--line); transition: transform .2s, box-shadow .2s; }
+.perso-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(2,13,92,.35); }
+.perso-card:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
+.perso-card__media { position: relative; display: block; aspect-ratio: 1; background: var(--ice); }
+.perso-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.perso-card:hover .perso-card__media img { transform: scale(1.05); }
+.perso-card__body { display: grid; gap: 6px; padding: 14px 16px 16px; }
+.perso-card__body strong { font-size: 15px; line-height: 1.25; color: var(--navy); }
+.perso-card__cta { font-size: 13px; font-weight: 700; color: var(--acento, var(--blue)); }
+.perso-card--otro { background: var(--navy); border-color: var(--navy); justify-content: flex-end; min-height: 220px; text-decoration: none; }
+.perso-card--otro .perso-card__icono { flex: 1; display: grid; place-items: center; font-size: 56px; color: var(--glow); }
+.perso-card--otro strong { color: #fff; }
+.perso-card--otro .perso-card__cta { color: var(--glow); }
+@media (max-width: 560px) {
+  .perso__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .perso-card__body { padding: 10px 12px 12px; }
+  .perso-card__body strong { font-size: 13.5px; }
+  .perso-card--otro { grid-column: 1 / -1; min-height: 0; }
+  .perso-card--otro .perso-card__icono { display: none; }
+}
+.fpasos { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.fpasos__txt { margin: 0; font-size: 15px; font-weight: 700; color: var(--navy); }
+.fpasos__txt span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--acento, var(--blue)); margin-right: 6px; }
+.fpasos__barra { height: 6px; border-radius: 99px; background: var(--ice); overflow: hidden; }
+.fpasos__barra i { display: block; height: 100%; background: var(--acento, var(--blue)); border-radius: inherit; transition: width .3s; }
+.fpasos__nav { display: flex; gap: 10px; justify-content: space-between; }
+.fpasos__nav .btn[data-paso="1"] { margin-left: auto; }
+.ficha__info [hidden] { display: none !important; }
+.subefoto { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px; border-radius: 16px; border: 1.5px dashed var(--acento, var(--blue)); background: #f5f8ff; }
+.subefoto__btn { cursor: pointer; gap: 8px; }
+.subefoto__btn svg { width: 20px; height: 20px; }
+.subefoto__mini { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(2,13,92,.2); }
+.subefoto__ayuda { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--muted); }

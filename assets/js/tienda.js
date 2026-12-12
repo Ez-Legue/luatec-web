@@ -33,7 +33,10 @@
     topper: [
       { k: 'nombre', l: 'Nombre o frase', ej: 'Feliz cumple Sofi', max: 20 },
       { k: 'num', l: 'Edad o número', ej: '5', max: 3 }
-    ]
+    ],
+    // Estos dos se dibujan con la foto que sube el cliente
+    litofania: [],
+    rompecabezas: []
   };
   var FUENTES = [
     { n: 'Cursiva', f: "'Dancing Script', 'Segoe Script', cursive", w: 700 },
@@ -63,7 +66,7 @@
         ejemplo: p.ejemplo || '',
         nombreColor: p.nombreColor || 'Color',
         fotosColor: p.fotosColor || {},
-        vistaPrevia: ['letra', 'nacimiento', 'cartel', 'topper'].indexOf(p.vistaPrevia) !== -1 ? p.vistaPrevia : '',
+        vistaPrevia: ['letra', 'nacimiento', 'cartel', 'topper', 'litofania', 'rompecabezas'].indexOf(p.vistaPrevia) !== -1 ? p.vistaPrevia : '',
         modelos: Array.isArray(p.modelos) ? p.modelos.filter(function (m) { return m && m.nombre; }) : [],
         nuevo: !!p.nuevo,
         destacado: !!p.destacado
@@ -71,6 +74,10 @@
     });
   var porId = {};
   productos.forEach(function (p) { porId[p.id] = p; });
+  // Los personalizados van en su propia sección ("Personalizá lo tuyo"), no en la tienda
+  var PERSO = 'Personalizados';
+  var catalogo = productos.filter(function (p) { return p.categoria !== PERSO; });
+  var personalizados = productos.filter(function (p) { return p.categoria === PERSO; });
 
   var items = leer();
   var estado = { cat: 'Todos', busqueda: '', orden: 'destacados' };
@@ -85,7 +92,7 @@
 
   // ---------- Catálogo ----------
   if (grilla) {
-    if (!productos.length) {
+    if (!catalogo.length) {
       grilla.innerHTML = '<p class="tienda__vacio">Pronto vas a ver nuestros productos acá.</p>';
     } else {
       armarFiltros();
@@ -117,13 +124,13 @@
   function armarFiltros() {
     if (!filtros) return;
     var cats = ['Todos'];
-    productos.forEach(function (p) { if (cats.indexOf(p.categoria) === -1) cats.push(p.categoria); });
+    catalogo.forEach(function (p) { if (cats.indexOf(p.categoria) === -1) cats.push(p.categoria); });
     var pie = document.getElementById('footerCategorias');
     if (pie) pie.innerHTML = cats.slice(1).map(function (c) {
       return '<li><a class="site-footer__link" href="#tienda" data-ir-categoria="' + esc(c) + '">' + esc(c) + '</a></li>';
     }).join('');
     filtros.innerHTML = cats.map(function (c) {
-      var n = c === 'Todos' ? productos.length : productos.filter(function (p) { return p.categoria === c; }).length;
+      var n = c === 'Todos' ? catalogo.length : catalogo.filter(function (p) { return p.categoria === c; }).length;
       return '<button type="button" class="chip' + (c === estado.cat ? ' is-active' : '') + '" data-cat="' + esc(c) + '" aria-pressed="' + (c === estado.cat) + '">' +
         esc(c) + ' <span>' + n + '</span></button>';
     }).join('');
@@ -149,7 +156,7 @@
 
   function pintar() {
     var q = normal(estado.busqueda);
-    var lista = productos.filter(function (p) {
+    var lista = catalogo.filter(function (p) {
       if (estado.cat !== 'Todos' && p.categoria !== estado.cat) return false;
       if (!q) return true;
       return normal(p.nombre + ' ' + p.categoria + ' ' + p.descripcion + ' ' + p.material + ' ' + p.colores.join(' ')).indexOf(q) !== -1;
@@ -187,6 +194,26 @@
           '</div>' +
         '</div>' +
       '</article>';
+  }
+
+  // ---------- Personalizá lo tuyo ----------
+  var persoGrid = document.getElementById('personalizaGrid');
+  if (persoGrid) {
+    persoGrid.innerHTML = personalizados.map(function (p, i) {
+      return '<button type="button" class="perso-card" style="--i:' + i + '" data-ficha-perso="' + p.id + '">' +
+        '<span class="perso-card__media">' + etiquetas(p) +
+          '<img src="' + IMG + esc(p.fotos[0]) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + SIN_IMAGEN + '\'"></span>' +
+        '<span class="perso-card__body"><strong>' + esc(p.nombre) + '</strong>' +
+          '<span class="perso-card__cta">' + (p.modelos.length > 1 ? p.modelos.length + ' modelos · ' : '') + 'Personalizar →</span></span>' +
+      '</button>';
+    }).join('') +
+    '<a class="perso-card perso-card--otro" href="#a-medida"><span class="perso-card__icono">✎</span>' +
+      '<span class="perso-card__body"><strong>¿Tenés otra idea o un archivo 3D?</strong>' +
+      '<span class="perso-card__cta">Contanos y lo diseñamos →</span></span></a>';
+    persoGrid.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ficha-perso]');
+      if (b) abrirFicha(b.getAttribute('data-ficha-perso'));
+    });
   }
 
   // ---------- Destacado de la portada ----------
@@ -263,6 +290,12 @@
             return '<label class="swatch-op" title="' + esc(c) + '"><input type="radio" name="fichaColor" value="' + esc(c) + '"' + (c === sel.color ? ' checked' : '') + '>' +
               '<span class="swatch swatch--lg" style="background:' + colorCss(c) + '"></span><span class="sr-only">' + esc(c) + '</span></label>';
           }).join('') + '</div></fieldset>' : '') +
+        (p.pideFoto ? '<div class="subefoto">' +
+          '<label class="subefoto__btn btn btn--outline">' + iconoCamara() + '<span id="subeFotoTxt">Subí tu foto</span>' +
+          '<input type="file" id="subeFoto" accept="image/*" hidden></label>' +
+          '<img class="subefoto__mini" id="subeFotoMini" alt="Tu foto" hidden>' +
+          '<p class="subefoto__ayuda">Mirá cómo queda. La foto no se sube a ningún lado: después nos la mandás por WhatsApp.</p>' +
+        '</div>' : '') +
         (p.vistaPrevia ? camposVista(p) : '') +
         (!p.colores.length && p.categoria === 'Personalizados' ? '<p class="ficha__nota">Los colores y los últimos detalles los charlamos juntos por WhatsApp.</p>' : '') +
         (p.personalizable && !p.vistaPrevia ? '<label class="ficha__campo"><span>' + (p.categoria === 'Personalizados' ? 'Contanos qué querés' : 'Nombre o texto a personalizar') + ' <em>(opcional)</em></span>' +
@@ -290,7 +323,20 @@
     var error = fichaCont.querySelector('#fichaError');
     var colorNombre = fichaCont.querySelector('#fichaColorNombre');
     var lienzo = fichaCont.querySelector('#vistaLienzo');
-    function redibujar() { if (lienzo) lienzo.innerHTML = dibujoVista(p, sel.modelo || (p.modelos[0] && p.modelos[0].nombre), datosVista(fichaCont, p)); }
+    if (p.categoria === PERSO) armarPasos(p, sel, error);
+    function redibujar() { if (lienzo) lienzo.innerHTML = dibujoVista(p, sel.modelo || (p.modelos[0] && p.modelos[0].nombre), datosVista(fichaCont, p), sel.foto); }
+    var subeFoto = fichaCont.querySelector('#subeFoto');
+    if (subeFoto) subeFoto.addEventListener('change', function () {
+      var f = subeFoto.files && subeFoto.files[0];
+      if (!f) return;
+      achicarFoto(f, 1600).then(function (url) {
+        sel.foto = url;
+        var mini = fichaCont.querySelector('#subeFotoMini');
+        mini.src = url; mini.hidden = false;
+        fichaCont.querySelector('#subeFotoTxt').textContent = 'Cambiar foto';
+        redibujar();
+      });
+    });
     redibujar();
     fichaCont.oninput = function (e) { if (e.target.hasAttribute('data-vista')) redibujar(); };
 
@@ -354,6 +400,48 @@
     bloquearScroll(true);
     if (location.hash !== '#producto-' + p.id) history.replaceState(null, '', '#producto-' + p.id);
     ficha.querySelector('.ficha__x').focus();
+  }
+
+  // Personalizados: la ficha se recorre en pasos (modelo → personalizalo → confirmá)
+  function armarPasos(p, sel, error) {
+    var q = function (c) { return fichaCont.querySelector(c); };
+    var info = q('.ficha__info');
+    var grupos = [
+      { t: 'Elegí el modelo', els: [q('.ficha__desc'), q('.ficha__datos'), q('.ficha__modelos')] },
+      { t: 'Personalizalo', els: [q('.subefoto'), q('.vista'), q('.ficha__colores'), q('.ficha__nota')].concat([].slice.call(info.querySelectorAll(':scope > .ficha__campo'))) },
+      { t: 'Confirmá y sumalo', els: [q('.ficha__foto-aviso'), q('.ficha__comprar'), q('.ficha__garantias'), q('.ficha__compartir')] }
+    ];
+    grupos.forEach(function (g) { g.els = g.els.filter(Boolean); });
+    // Si no hay nada para personalizar, el paso 2 se saltea
+    if (!grupos[1].els.length) grupos.splice(1, 1);
+    var cab = document.createElement('div');
+    cab.className = 'fpasos';
+    info.insertBefore(cab, q('.ficha__precio').nextSibling);
+    var nav = document.createElement('div');
+    nav.className = 'fpasos__nav';
+    nav.innerHTML = '<button type="button" class="btn btn--outline" data-paso="-1">← Atrás</button>' +
+      '<button type="button" class="btn btn--primary" data-paso="1">Siguiente →</button>';
+    info.insertBefore(nav, error);
+    var i = 0;
+    function ir(n, inicio) {
+      if (n > i) {
+        if (i === 0 && p.modelos.length > 1 && !sel.modelo) { error.textContent = 'Elegí ' + (p.modelos.some(function (m) { return m.foto; }) ? 'un modelo' : 'una medida') + ' para seguir.'; error.hidden = false; return; }
+        if (grupos[i].els.indexOf(q('.ficha__colores')) !== -1 && p.colores.length > 1 && !sel.color) { error.textContent = 'Elegí una opción de ' + p.nombreColor.toLowerCase() + ' para seguir.'; error.hidden = false; return; }
+      }
+      error.hidden = true;
+      i = Math.max(0, Math.min(grupos.length - 1, n));
+      grupos.forEach(function (g, k) { g.els.forEach(function (el) { el.hidden = k !== i; }); });
+      cab.innerHTML = '<p class="fpasos__txt"><span>Paso ' + (i + 1) + ' de ' + grupos.length + '</span> ' + grupos[i].t + '</p>' +
+        '<div class="fpasos__barra"><i style="width:' + ((i + 1) / grupos.length * 100) + '%"></i></div>';
+      nav.querySelector('[data-paso="-1"]').hidden = i === 0;
+      nav.querySelector('[data-paso="1"]').hidden = i === grupos.length - 1;
+      if (!inicio && cab.scrollIntoView) cab.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+    nav.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-paso]');
+      if (b) ir(i + Number(b.getAttribute('data-paso')));
+    });
+    ir(0, true);
   }
 
   function cerrarFicha(sinFoco) {
@@ -738,10 +826,10 @@
     return '<div class="vista">' +
       '<p class="vista__titulo">Así quedaría <em>(dibujo aproximado)</em></p>' +
       '<div class="vista__lienzo" id="vistaLienzo"></div>' +
-      '<div class="vista__fuentes" role="radiogroup" aria-label="Tipo de letra">' + FUENTES.map(function (f, i) {
+      (campos.length ? '<div class="vista__fuentes" role="radiogroup" aria-label="Tipo de letra">' + FUENTES.map(function (f, i) {
         return '<label class="vista__fuente"><input type="radio" name="vistaFuente" value="' + i + '"' + (i === 0 ? ' checked' : '') + '>' +
           '<span style="font-family:' + f.f.replace(/'/g, '&#39;') + ';font-weight:' + f.w + '">' + f.n + '</span></label>';
-      }).join('') + '</div>' +
+      }).join('') + '</div>' : '') +
       '<div class="vista__campos">' + campos.map(function (c) {
         return '<label class="ficha__campo"><span>' + esc(c.l) + '</span><input type="text" data-vista="' + c.k + '" maxlength="' + c.max + '" placeholder="' + esc(c.ej) + '"></label>';
       }).join('') + '</div>' +
@@ -759,6 +847,7 @@
   }
 
   function textoVista(p, d) {
+    if (!(CAMPOS_VISTA[p.vistaPrevia] || []).length) return '';
     var partes = [];
     (CAMPOS_VISTA[p.vistaPrevia] || []).forEach(function (c) { if (d[c.k]) partes.push(d[c.k]); });
     if (!partes.length) return '';
@@ -767,7 +856,7 @@
 
   function tam(txt, ancho, max) { return Math.min(max, ancho / Math.max(1, String(txt).length * 0.62)); }
 
-  function dibujoVista(p, modelo, d) {
+  function dibujoVista(p, modelo, d, foto) {
     var F = FUENTES[d.fuente], NAV = '#020D5C';
     var t = function (x, y, s, txt, col, extra) {
       return '<text x="' + x + '" y="' + y + '" font-family="' + F.f.replace(/'/g, '&#39;') + '" font-weight="' + F.w + '" font-size="' + s.toFixed(1) + '" fill="' + (col || NAV) + '" text-anchor="middle" dominant-baseline="middle"' + (extra || '') + '>' + esc(txt) + '</text>';
@@ -787,6 +876,33 @@
     };
     var s = '', m = modelo || '';
     var nombre = d._nombre;
+    var img = foto || IMG + p.fotos[0];
+
+    if (p.vistaPrevia === 'litofania' || p.vistaPrevia === 'rompecabezas') {
+      var forma;
+      if (m === 'Corazón') forma = '<path d="M150 198 C40 130 70 30 150 70 C230 30 260 130 150 198Z"/>';
+      else if (m === 'Luna') forma = '<path d="M170 14 A96 96 0 1 0 170 206 A62 96 0 1 1 170 14Z"/>';
+      else if (m === 'Círculo') forma = '<circle cx="150" cy="110" r="96"/>';
+      else if (m === 'Cilindro') forma = '<rect x="80" y="14" width="140" height="180" rx="14"/>';
+      else if (m === 'Cubo 4 fotos') forma = '<rect x="70" y="20" width="160" height="160" rx="6"/>';
+      else if (m === 'Marco con pie') forma = '<rect x="64" y="14" width="172" height="150" rx="6"/>';
+      else forma = '<rect x="40" y="20" width="220" height="170" rx="6"/>';
+      var lito = p.vistaPrevia === 'litofania';
+      s += '<defs><clipPath id="vForma">' + forma + '</clipPath>' +
+        (lito ? '<filter id="vLito"><feColorMatrix type="matrix" values="0.5 0.45 0.1 0 0.12  0.4 0.42 0.08 0 0.07  0.25 0.28 0.06 0 0  0 0 0 1 0"/></filter>' +
+          '<radialGradient id="vLuz" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>' : '') +
+        '</defs>';
+      if (lito) s += '<rect width="300" height="220" fill="url(#vLuz)"/>';
+      s += '<image href="' + esc(img) + '" x="20" y="0" width="260" height="220" preserveAspectRatio="xMidYMid slice" clip-path="url(#vForma)"' + (lito ? ' filter="url(#vLito)"' : '') + '/>';
+      if (m === 'Cubo 4 fotos') s += '<path d="M150 20 V180 M70 100 H230" stroke="#fff8e8" stroke-width="3"/>';
+      if (!lito) s += '<g clip-path="url(#vForma)" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2">' +
+        '<path d="M100 0 v40 q12 0 12 12 t-12 12 v60 q-12 0 -12 12 t12 12 v80 M200 0 v60 q-12 0 -12 12 t12 12 v50 q12 0 12 12 t-12 12 v80 M0 75 h40 q0 -12 12 -12 t12 12 h120 q0 12 12 12 t12 -12 h100 M0 150 h60 q0 12 12 12 t12 -12 h130 q0 -12 12 -12 t12 12 h80"/></g>';
+      s += '<g fill="none" stroke="' + (lito ? '#e9dcc0' : '#fff') + '" stroke-width="4">' + forma.replace('/>', ' fill="none"/>') + '</g>';
+      if (lito && m !== 'Marco con pie') s += '<rect x="100" y="198" width="100" height="14" rx="4" fill="#3a3a40"/>';
+      if (m === 'Marco con pie') s += '<path d="M110 164 L96 210 M190 164 L204 210" stroke="#3a3a40" stroke-width="5"/>';
+      if (!foto) s += '<rect x="70" y="92" width="160" height="34" rx="17" fill="rgba(2,13,92,.8)"/>' + chico(150, 110, 13, 'Subí tu foto para verla acá', '#fff');
+      return '<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Vista previa">' + s + '</svg>';
+    }
 
     if (p.vistaPrevia === 'nacimiento') {
       var datos1 = [d._fecha, d._hora].join('  ·  '), datos2 = [d._peso, d._medida].join('  ·  ');
@@ -844,6 +960,27 @@
       s += '<rect x="118" y="186" width="6" height="34" rx="2" fill="#b88c22"/><rect x="176" y="186" width="6" height="34" rx="2" fill="#b88c22"/>';
     }
     return '<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vista previa">' + s + '</svg>';
+  }
+
+  // Achica la foto en el navegador (para que suba rápido y la vista previa no pese)
+  function achicarFoto(archivo, lado) {
+    return new Promise(function (ok, mal) {
+      var r = new FileReader();
+      r.onerror = mal;
+      r.onload = function () {
+        var im = new Image();
+        im.onerror = mal;
+        im.onload = function () {
+          var k = Math.min(1, lado / Math.max(im.width, im.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          ok(c.toDataURL('image/jpeg', 0.86));
+        };
+        im.src = r.result;
+      };
+      r.readAsDataURL(archivo);
+    });
   }
 
   function iconoCamara() {
