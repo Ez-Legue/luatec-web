@@ -22,6 +22,12 @@
                      LUATEC_COLORES de abajo. Ej: ["Negro", "Blanco", "Azul"]
                      Dejalo vacío [] si el producto no se elige por color
                      (en los personalizados los colores se charlan por WhatsApp).
+     vistaPrevia   → Opcional. Dibujo en vivo con lo que escribe el cliente:
+                     "letra", "nacimiento", "cartel" o "topper"
+     modelos       → Opcional. Modelos para elegir, con dibujo o foto:
+                     [{ nombre: "Cilindro", foto: "croquis/lampara-cilindro.svg" }]
+     fotosColor    → Opcional. Foto que se muestra al elegir cada color:
+                     { "Dorado": "estatua-dorada.jpg" }
      nombreColor   → Opcional. Cómo se llama la elección en vez de "Color".
                      Ej: "Terminación" (estatua: Piedra, Dorado o Plateado)
      personalizable→ true = el cliente puede escribir un nombre o texto
@@ -45,6 +51,12 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["estatua-abuela.jpg", "estatua.jpg"],
     colores: ["Piedra", "Dorado", "Plateado"],
+    modelos: [
+      { nombre: "Busto", foto: "croquis/estatua-busto.svg" },
+      { nombre: "Cuerpo entero", foto: "croquis/estatua-cuerpo.svg" },
+      { nombre: "Con mascota", foto: "croquis/estatua-mascota.svg" },
+      { nombre: "Pareja o familia", foto: "croquis/estatua-pareja.svg" }
+    ],
     nombreColor: "Terminación",
     personalizable: true,
     ejemplo: "Ej: busto de 15 cm",
@@ -64,6 +76,13 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["litofania.jpg"],
     colores: [],
+    modelos: [
+      { nombre: "Cilindro", foto: "croquis/lampara-cilindro.svg" },
+      { nombre: "Cubo 4 fotos", foto: "croquis/lampara-cubo.svg" },
+      { nombre: "Corazón", foto: "croquis/lampara-corazon.svg" },
+      { nombre: "Luna", foto: "croquis/lampara-luna.svg" },
+      { nombre: "Marco con pie", foto: "croquis/lampara-marco.svg" }
+    ],
     personalizable: false,
     pideFoto: true,
     nuevo: false,
@@ -81,6 +100,12 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["letrero.jpg"],
     colores: [],
+    vistaPrevia: "letra",
+    modelos: [
+      { nombre: "Letra sola", foto: "croquis/letra-sola.svg" },
+      { nombre: "Nombre completo", foto: "croquis/letra-nombre.svg" },
+      { nombre: "Letra + nombre", foto: "croquis/letra-combo.svg" }
+    ],
     personalizable: true,
     ejemplo: "Ej: J · Jessica",
     pideFoto: false,
@@ -99,6 +124,11 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["rompecabezas.jpg"],
     colores: [],
+    modelos: [
+      { nombre: "Rectángulo", foto: "croquis/rompe-rectangulo.svg" },
+      { nombre: "Corazón", foto: "croquis/rompe-corazon.svg" },
+      { nombre: "Círculo", foto: "croquis/rompe-circulo.svg" }
+    ],
     personalizable: true,
     ejemplo: "Ej: forma de corazón",
     pideFoto: true,
@@ -117,6 +147,13 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["nacimiento.jpg"],
     colores: [],
+    vistaPrevia: "nacimiento",
+    modelos: [
+      { nombre: "Arcoíris", foto: "croquis/nac-arcoiris.svg" },
+      { nombre: "Nube", foto: "croquis/nac-nube.svg" },
+      { nombre: "Luna", foto: "croquis/nac-luna.svg" },
+      { nombre: "Corazón", foto: "croquis/nac-corazon.svg" }
+    ],
     personalizable: true,
     ejemplo: "Ej: Mila · 12/05 · 07:42 · 3,180 kg · 51 cm",
     pideFoto: false,
@@ -135,6 +172,12 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["topper.svg"],
     colores: [],
+    vistaPrevia: "topper",
+    modelos: [
+      { nombre: "Nombre + edad", foto: "croquis/topper-nombre.svg" },
+      { nombre: "Número grande", foto: "croquis/topper-numero.svg" },
+      { nombre: "Frase con estrellas", foto: "croquis/topper-estrellas.svg" }
+    ],
     personalizable: true,
     ejemplo: "Ej: Leon 5, tema dinosaurios",
     pideFoto: false,
@@ -153,6 +196,12 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["placa.jpg"],
     colores: [],
+    vistaPrevia: "cartel",
+    modelos: [
+      { nombre: "Rectangular", foto: "croquis/cartel-rect.svg" },
+      { nombre: "Para la puerta", foto: "croquis/cartel-puerta.svg" },
+      { nombre: "Logo redondo", foto: "croquis/cartel-logo.svg" }
+    ],
     personalizable: true,
     ejemplo: "Ej: Taller Sofi, con una tacita",
     pideFoto: false,
@@ -171,6 +220,11 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["cortadores.jpg"],
     colores: [],
+    modelos: [
+      { nombre: "Silueta", foto: "croquis/cortador-silueta.svg" },
+      { nombre: "Con sello", foto: "croquis/cortador-sello.svg" },
+      { nombre: "Set de formas", foto: "croquis/cortador-set.svg" }
+    ],
     personalizable: true,
     ejemplo: "Ej: nombre Mia + forma de corazón",
     pideFoto: false,
@@ -189,6 +243,11 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["llavero.svg"],
     colores: [],
+    modelos: [
+      { nombre: "Llavero QR", foto: "croquis/llavero-rect.svg" },
+      { nombre: "Tarjeta QR", foto: "croquis/llavero-tarjeta.svg" },
+      { nombre: "Redondo QR", foto: "croquis/llavero-redondo.svg" }
+    ],
     personalizable: true,
     ejemplo: "Ej: QR a @miemprendimiento",
     pideFoto: false,
@@ -207,6 +266,11 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["llavero.svg"],
     colores: [],
+    modelos: [
+      { nombre: "Para lápiz", foto: "croquis/nombre-lapiz.svg" },
+      { nombre: "Para pulsera", foto: "croquis/nombre-pulsera.svg" },
+      { nombre: "Para cable", foto: "croquis/nombre-cable.svg" }
+    ],
     personalizable: true,
     ejemplo: "Ej: Mati, Cami y Juli",
     pideFoto: false,

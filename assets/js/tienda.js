@@ -17,6 +17,30 @@
   var CLAVE = 'luatec-carrito-v2';
 
   // ---------- Productos ----------
+  var CAMPOS_VISTA = {
+    letra: [{ k: 'nombre', l: 'Nombre', ej: 'Sofi', max: 14 }],
+    nacimiento: [
+      { k: 'nombre', l: 'Nombre del bebé', ej: 'Mila', max: 14 },
+      { k: 'fecha', l: 'Fecha', ej: '14/10/2026', max: 12 },
+      { k: 'hora', l: 'Hora', ej: '08:24', max: 6 },
+      { k: 'peso', l: 'Peso', ej: '3,180 kg', max: 9 },
+      { k: 'medida', l: 'Medida', ej: '51 cm', max: 7 }
+    ],
+    cartel: [
+      { k: 'nombre', l: 'Texto principal', ej: 'Taller de Sofi', max: 22 },
+      { k: 'sub', l: 'Texto chico (opcional)', ej: 'Hecho a mano', max: 26 }
+    ],
+    topper: [
+      { k: 'nombre', l: 'Nombre o frase', ej: 'Feliz cumple Sofi', max: 20 },
+      { k: 'num', l: 'Edad o número', ej: '5', max: 3 }
+    ]
+  };
+  var FUENTES = [
+    { n: 'Cursiva', f: "'Dancing Script', 'Segoe Script', cursive", w: 700 },
+    { n: 'Moderna', f: "'Unbounded', 'Arial Black', sans-serif", w: 800 },
+    { n: 'Simple', f: "'Manrope', Arial, sans-serif", w: 700 }
+  ];
+
   var productos = (window.LUATEC_PRODUCTOS || [])
     .filter(function (p) { return p && p.nombre && p.visible !== false; })
     .map(function (p, i) {
@@ -38,6 +62,9 @@
         ilustrativa: !!p.ilustrativa,
         ejemplo: p.ejemplo || '',
         nombreColor: p.nombreColor || 'Color',
+        fotosColor: p.fotosColor || {},
+        vistaPrevia: ['letra', 'nacimiento', 'cartel', 'topper'].indexOf(p.vistaPrevia) !== -1 ? p.vistaPrevia : '',
+        modelos: Array.isArray(p.modelos) ? p.modelos.filter(function (m) { return m && m.nombre; }) : [],
         nuevo: !!p.nuevo,
         destacado: !!p.destacado
       };
@@ -203,7 +230,7 @@
     var p = porId[id];
     if (!p) return;
     ultimoFoco = document.activeElement;
-    var sel = { color: p.colores.length === 1 ? p.colores[0] : '', cant: 1 };
+    var sel = { color: p.colores.length === 1 ? p.colores[0] : '', modelo: p.modelos.length === 1 ? p.modelos[0].nombre : '', cant: 1 };
 
     fichaCont.innerHTML =
       '<div class="ficha__galeria">' +
@@ -225,13 +252,20 @@
           (p.material ? '<div><dt>Material</dt><dd>' + esc(p.material) + '</dd></div>' : '') +
           (p.medidas ? '<div><dt>Medidas</dt><dd>' + esc(p.medidas) + '</dd></div>' : '') +
         '</dl>' : '') +
+        (p.modelos.length ? '<fieldset class="ficha__modelos"><legend>Modelo: <strong id="fichaModeloNombre">' + esc(sel.modelo || 'elegí uno') + '</strong></legend>' +
+          '<div class="ficha__modelos-grid">' + p.modelos.map(function (m) {
+            return '<label class="modelo-op"><input type="radio" name="fichaModelo" value="' + esc(m.nombre) + '"' + (m.nombre === sel.modelo ? ' checked' : '') + '>' +
+              '<span class="modelo-op__caja">' + (m.foto ? '<img src="' + IMG + esc(m.foto) + '" alt="" loading="lazy">' : '') +
+              '<span class="modelo-op__nombre">' + esc(m.nombre) + '</span></span></label>';
+          }).join('') + '</div></fieldset>' : '') +
         (p.colores.length ? '<fieldset class="ficha__colores"><legend>' + esc(p.nombreColor) + ': <strong id="fichaColorNombre">' + esc(sel.color || 'elegí uno') + '</strong></legend>' +
           '<div class="ficha__swatches">' + p.colores.map(function (c) {
             return '<label class="swatch-op" title="' + esc(c) + '"><input type="radio" name="fichaColor" value="' + esc(c) + '"' + (c === sel.color ? ' checked' : '') + '>' +
               '<span class="swatch swatch--lg" style="background:' + colorCss(c) + '"></span><span class="sr-only">' + esc(c) + '</span></label>';
           }).join('') + '</div></fieldset>' : '') +
-        (!p.colores.length && p.categoria === 'Personalizados' ? '<p class="ficha__nota">Los colores y los detalles los elegimos juntos por WhatsApp. Acá solo decinos qué querés.</p>' : '') +
-        (p.personalizable ? '<label class="ficha__campo"><span>' + (p.categoria === 'Personalizados' ? 'Contanos qué querés' : 'Nombre o texto a personalizar') + ' <em>(opcional)</em></span>' +
+        (p.vistaPrevia ? camposVista(p) : '') +
+        (!p.colores.length && p.categoria === 'Personalizados' ? '<p class="ficha__nota">Los colores y los últimos detalles los charlamos juntos por WhatsApp.</p>' : '') +
+        (p.personalizable && !p.vistaPrevia ? '<label class="ficha__campo"><span>' + (p.categoria === 'Personalizados' ? 'Contanos qué querés' : 'Nombre o texto a personalizar') + ' <em>(opcional)</em></span>' +
           '<input type="text" id="fichaTexto" maxlength="60" placeholder="' + esc(p.ejemplo || 'Ej: Sofi, Juan 10, tu logo…') + '"></label>' : '') +
         (p.pideFoto ? '<p class="ficha__foto-aviso">' + iconoCamara() + '<span><strong>Este producto se hace con tu foto.</strong> Cuando mandes el pedido, adjuntá la foto en el mismo chat de WhatsApp. Te mostramos una vista previa antes de imprimir.</span></p>' : '') +
         '<div class="ficha__comprar">' +
@@ -255,6 +289,10 @@
     var cantOut = fichaCont.querySelector('#fichaCant');
     var error = fichaCont.querySelector('#fichaError');
     var colorNombre = fichaCont.querySelector('#fichaColorNombre');
+    var lienzo = fichaCont.querySelector('#vistaLienzo');
+    function redibujar() { if (lienzo) lienzo.innerHTML = dibujoVista(p, sel.modelo || (p.modelos[0] && p.modelos[0].nombre), datosVista(fichaCont, p)); }
+    redibujar();
+    fichaCont.oninput = function (e) { if (e.target.hasAttribute('data-vista')) redibujar(); };
 
     fichaCont.onclick = function (e) {
       var mini = e.target.closest('[data-foto]');
@@ -273,17 +311,33 @@
         sel.color = e.target.value;
         colorNombre.textContent = sel.color;
         error.hidden = true;
+        var fc = p.fotosColor[sel.color];
+        if (fc) {
+          foto.src = IMG + fc;
+          fichaCont.querySelectorAll('[data-foto]').forEach(function (b) { b.classList.remove('is-active'); });
+        }
       }
+      if (e.target.name === 'fichaModelo') {
+        sel.modelo = e.target.value;
+        fichaCont.querySelector('#fichaModeloNombre').textContent = sel.modelo;
+        error.hidden = true;
+      }
+      redibujar();
     };
     fichaCont.querySelector('#fichaAgregar').addEventListener('click', function () {
+      if (p.modelos.length > 1 && !sel.modelo) {
+        error.textContent = 'Elegí un modelo para seguir.';
+        error.hidden = false;
+        return;
+      }
       if (p.colores.length > 1 && !sel.color) {
         error.textContent = 'Elegí ' + (p.nombreColor === 'Color' ? 'un color' : 'una opción de ' + p.nombreColor.toLowerCase()) + ' para seguir.';
         error.hidden = false;
         return;
       }
-      var texto = p.personalizable ? fichaCont.querySelector('#fichaTexto').value.trim() : '';
+      var texto = p.vistaPrevia ? textoVista(p, datosVista(fichaCont, p)) : (p.personalizable ? fichaCont.querySelector('#fichaTexto').value.trim() : '');
       cerrarFicha(true);
-      agregar(p, sel.color, texto, sel.cant);
+      agregar(p, sel.color, texto, sel.cant, sel.modelo);
     });
     fichaCont.querySelector('#fichaCompartir').addEventListener('click', function () {
       var btn = this;
@@ -379,13 +433,14 @@
     abrir: abrir
   };
 
-  function agregar(p, color, texto, cant) {
-    var clave = p.id + '|' + color + '|' + texto;
+  function agregar(p, color, texto, cant, modelo) {
+    modelo = modelo || '';
+    var clave = p.id + '|' + modelo + '|' + color + '|' + texto;
     var it = items.filter(function (i) { return i.clave === clave; })[0];
     if (it) it.cant += cant;
     else items.push({
       clave: clave, id: p.id, nombre: p.nombre, precio: p.precio, desde: p.desde,
-      imagen: p.fotos[0], color: color, texto: texto, cant: cant, pideFoto: !!p.pideFoto, nombreColor: p.nombreColor
+      imagen: p.fotos[0], color: color, texto: texto, cant: cant, pideFoto: !!p.pideFoto, nombreColor: p.nombreColor, modelo: modelo
     });
     guardar();
     mostrarToast(p, color, cant);
@@ -430,6 +485,7 @@
           '<div class="carrito__info">' +
             '<strong>' + esc(it.nombre) + '</strong>' +
             (it.color ? '<span class="carrito__color"><i class="swatch" style="background:' + colorCss(it.color) + '"></i>' + esc(it.color) + '</span>' : '') +
+            (it.modelo ? '<span class="carrito__texto">Modelo: ' + esc(it.modelo) + '</span>' : '') +
             (it.texto ? '<span class="carrito__texto">“' + esc(it.texto) + '”</span>' : '') +
             '<span class="carrito__unit">' + (it.precio === null ? 'A cotizar' : (it.desde ? 'Desde ' : '') + plata(it.precio) + ' c/u') + '</span>' +
             '<div class="carrito__fila">' +
@@ -521,6 +577,7 @@
     var hayEstimado = items.some(function (i) { return i.desde || i.precio === null; });
     var lineas = items.map(function (i) {
       var extra = [];
+      if (i.modelo) extra.push('modelo ' + i.modelo);
       if (i.color) extra.push((i.nombreColor || 'color').toLowerCase() + ' ' + i.color);
       if (i.texto) extra.push((porId[i.id] && porId[i.id].categoria === 'Personalizados' ? 'detalle' : 'texto') + ' "' + i.texto + '"');
       return '• ' + i.cant + ' x ' + i.nombre + (extra.length ? ' (' + extra.join(', ') + ')' : '') +
@@ -673,6 +730,118 @@
   // ---------- Íconos ----------
   function svg(d, extra) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || '') + '>' + d + '</svg>'; }
   function iconoMas() { return svg('<path d="M12 5v14M5 12h14"/>'); }
+  // ---------- Vista previa en vivo (nombres, placas, carteles, toppers) ----------
+  function camposVista(p) {
+    var campos = CAMPOS_VISTA[p.vistaPrevia] || [];
+    return '<div class="vista">' +
+      '<p class="vista__titulo">Así quedaría <em>(dibujo aproximado)</em></p>' +
+      '<div class="vista__lienzo" id="vistaLienzo"></div>' +
+      '<div class="vista__fuentes" role="radiogroup" aria-label="Tipo de letra">' + FUENTES.map(function (f, i) {
+        return '<label class="vista__fuente"><input type="radio" name="vistaFuente" value="' + i + '"' + (i === 0 ? ' checked' : '') + '>' +
+          '<span style="font-family:' + f.f.replace(/'/g, '&#39;') + ';font-weight:' + f.w + '">' + f.n + '</span></label>';
+      }).join('') + '</div>' +
+      '<div class="vista__campos">' + campos.map(function (c) {
+        return '<label class="ficha__campo"><span>' + esc(c.l) + '</span><input type="text" data-vista="' + c.k + '" maxlength="' + c.max + '" placeholder="' + esc(c.ej) + '"></label>';
+      }).join('') + '</div>' +
+    '</div>';
+  }
+
+  function datosVista(raiz, p) {
+    var d = { fuente: Number((raiz.querySelector('[name="vistaFuente"]:checked') || {}).value || 0) };
+    (CAMPOS_VISTA[p.vistaPrevia] || []).forEach(function (c) {
+      var inp = raiz.querySelector('[data-vista="' + c.k + '"]');
+      d[c.k] = inp ? inp.value.trim() : '';
+      d['_' + c.k] = d[c.k] || c.ej;
+    });
+    return d;
+  }
+
+  function textoVista(p, d) {
+    var partes = [];
+    (CAMPOS_VISTA[p.vistaPrevia] || []).forEach(function (c) { if (d[c.k]) partes.push(d[c.k]); });
+    if (!partes.length) return '';
+    return partes.join(' · ') + ' · letra ' + FUENTES[d.fuente].n.toLowerCase();
+  }
+
+  function tam(txt, ancho, max) { return Math.min(max, ancho / Math.max(1, String(txt).length * 0.62)); }
+
+  function dibujoVista(p, modelo, d) {
+    var F = FUENTES[d.fuente], NAV = '#020D5C';
+    var t = function (x, y, s, txt, col, extra) {
+      return '<text x="' + x + '" y="' + y + '" font-family="' + F.f.replace(/'/g, '&#39;') + '" font-weight="' + F.w + '" font-size="' + s.toFixed(1) + '" fill="' + (col || NAV) + '" text-anchor="middle" dominant-baseline="middle"' + (extra || '') + '>' + esc(txt) + '</text>';
+    };
+    var chico = function (x, y, s, txt, col) {
+      return '<text x="' + x + '" y="' + y + '" font-family="Manrope, Arial, sans-serif" font-weight="600" font-size="' + s + '" fill="' + (col || '#555B70') + '" text-anchor="middle" dominant-baseline="middle">' + esc(txt) + '</text>';
+    };
+    var base = function (x, w, y) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="12" rx="4" fill="#d9c2a0"/>'; };
+    var corazon = function (cx, cy, s, fill) {
+      return '<path d="M' + cx + ' ' + (cy + s * 0.9) + ' C' + (cx - s * 1.4) + ' ' + cy + ' ' + (cx - s * 0.9) + ' ' + (cy - s * 0.9) + ' ' + cx + ' ' + (cy - s * 0.35) +
+        ' C' + (cx + s * 0.9) + ' ' + (cy - s * 0.9) + ' ' + (cx + s * 1.4) + ' ' + cy + ' ' + cx + ' ' + (cy + s * 0.9) + 'Z" fill="' + fill + '"/>';
+    };
+    var estrella = function (cx, cy, r, fill) {
+      var pts = [];
+      for (var i = 0; i < 10; i++) { var rr = i % 2 ? r * 0.45 : r; pts.push((cx + rr * Math.sin(i * Math.PI / 5)).toFixed(1) + ' ' + (cy - rr * Math.cos(i * Math.PI / 5)).toFixed(1)); }
+      return '<path d="M' + pts.join(' L') + 'Z" fill="' + fill + '"/>';
+    };
+    var s = '', m = modelo || '';
+    var nombre = d._nombre;
+
+    if (p.vistaPrevia === 'nacimiento') {
+      var datos1 = [d._fecha, d._hora].join('  ·  '), datos2 = [d._peso, d._medida].join('  ·  ');
+      if (m === 'Nube') {
+        s += '<path d="M70 150 Q44 150 44 126 Q44 100 72 102 Q76 70 112 72 Q130 44 164 58 Q202 52 208 90 Q240 92 238 122 Q236 150 208 150Z" fill="#fff" stroke="#bcd7f5" stroke-width="5"/>' +
+          t(141, 112, tam(nombre, 150, 46), nombre);
+      } else if (m === 'Luna') {
+        s += '<path d="M96 40 A62 62 0 1 0 96 164 A40 62 0 1 1 96 40Z" fill="#f6d77a"/>' +
+          '<path d="M228 52 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1Z" fill="#f6d77a"/>' +
+          t(176, 104, tam(nombre, 150, 46), nombre);
+      } else if (m === 'Corazón') {
+        s += corazon(150, 98, 70, '#f4b6c8') + t(150, 98, tam(nombre, 120, 40), nombre, '#fff');
+      } else {
+        s += '<path d="M54 160 A96 96 0 0 1 246 160" fill="none" stroke="#f4b6c8" stroke-width="22"/>' +
+          '<path d="M78 160 A72 72 0 0 1 222 160" fill="none" stroke="#f6d77a" stroke-width="22"/>' +
+          '<path d="M102 160 A48 48 0 0 1 198 160" fill="none" stroke="#a9dcc8" stroke-width="22"/>' +
+          t(150, 92, tam(nombre, 190, 50), nombre, NAV, ' stroke="#fff" stroke-width="6" paint-order="stroke"');
+      }
+      s += base(40, 220, 166) + chico(150, 190, 12, datos1) + chico(150, 207, 12, datos2);
+    } else if (p.vistaPrevia === 'letra') {
+      var ini = nombre.charAt(0).toUpperCase();
+      if (m === 'Letra sola') {
+        s += t(150, 112, 170, ini, '#a9dcc8', ' stroke="' + NAV + '" stroke-width="3"') + base(80, 140, 196);
+      } else if (m === 'Letra + nombre') {
+        s += t(150, 110, 170, ini, '#dbe7ff') + t(150, 112, tam(nombre, 220, 56), nombre, NAV, ' stroke="#fff" stroke-width="6" paint-order="stroke"') + base(80, 140, 196);
+      } else {
+        s += t(150, 108, tam(nombre, 260, 90), nombre, '#f4b6c8', ' stroke="' + NAV + '" stroke-width="2.5"') + base(30, 240, 196);
+      }
+    } else if (p.vistaPrevia === 'cartel') {
+      var sub = d.sub;
+      if (m === 'Para la puerta') {
+        s += '<path d="M80 64 L150 20 L220 64" fill="none" stroke="#a0703c" stroke-width="3"/><circle cx="150" cy="20" r="5" fill="#555B70"/>' +
+          '<rect x="40" y="64" width="220" height="120" rx="26" fill="#020D5C"/>' +
+          t(150, sub ? 112 : 124, tam(nombre, 190, 40), nombre, '#fff') + (sub ? chico(150, 152, 14, sub, '#a8bcff') : '');
+      } else if (m === 'Logo redondo') {
+        s += '<circle cx="150" cy="104" r="90" fill="#020D5C"/><circle cx="150" cy="104" r="78" fill="none" stroke="#6FA8FF" stroke-width="2" stroke-dasharray="4 6"/>' +
+          estrella(150, 62, 16, '#6FA8FF') + t(150, sub ? 108 : 114, tam(nombre, 130, 32), nombre, '#fff') + (sub ? chico(150, 142, 12, sub, '#a8bcff') : '');
+      } else {
+        s += '<rect x="16" y="46" width="268" height="128" rx="14" fill="#020D5C"/><rect x="26" y="56" width="248" height="108" rx="8" fill="none" stroke="#6FA8FF" stroke-width="2"/>' +
+          t(150, sub ? 100 : 110, tam(nombre, 230, 46), nombre, '#fff') + (sub ? chico(150, 140, 15, sub, '#a8bcff') : '');
+      }
+    } else if (p.vistaPrevia === 'topper') {
+      var oro = 'url(#oro)', num = d._num;
+      s += '<defs><linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a67c1a"/><stop offset=".5" stop-color="#f1d27a"/><stop offset="1" stop-color="#b88c22"/></linearGradient></defs>';
+      if (m === 'Número grande') {
+        s += t(150, 100, 150, num, oro) + t(150, 172, tam(nombre, 200, 24), nombre, NAV);
+      } else if (m === 'Frase con estrellas') {
+        s += estrella(70, 44, 16, oro) + estrella(150, 30, 11, oro) + estrella(230, 44, 16, oro) +
+          t(150, 104, tam(nombre + ' ' + num, 270, 44), nombre + (d.num ? ' ' + num : ''), oro);
+      } else {
+        s += t(150, 72, tam(nombre, 260, 52), nombre, oro) + t(150, 144, 70, num, oro);
+      }
+      s += '<rect x="118" y="186" width="6" height="34" rx="2" fill="#b88c22"/><rect x="176" y="186" width="6" height="34" rx="2" fill="#b88c22"/>';
+    }
+    return '<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vista previa">' + s + '</svg>';
+  }
+
   function iconoCamara() {
     return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
   }

@@ -249,6 +249,30 @@
 .ficha__datos dt { color: var(--muted); }
 .ficha__datos dt::after { content: ':'; }
 .ficha__datos dd { margin: 0; font-weight: 700; color: var(--navy); }
+.ficha__modelos { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ficha__modelos legend { padding: 0; margin-bottom: 10px; font-size: 14px; color: var(--muted); }
+.ficha__modelos legend strong { color: var(--navy); }
+.ficha__modelos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.modelo-op { position: relative; cursor: pointer; }
+.modelo-op input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.modelo-op__caja { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px 9px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .15s, box-shadow .15s, transform .15s; height: 100%; }
+.modelo-op__caja img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 10px; background: var(--ice); }
+.modelo-op__nombre { font-size: 12.5px; line-height: 1.2; text-align: center; font-weight: 600; color: var(--navy); }
+.modelo-op:hover .modelo-op__caja { transform: translateY(-2px); }
+.modelo-op input:checked + .modelo-op__caja { border-color: var(--navy); box-shadow: 0 0 0 2px var(--navy); }
+.modelo-op input:focus-visible + .modelo-op__caja { outline: 3px solid var(--glow); outline-offset: 3px; }
+.vista { display: grid; gap: 10px; }
+.vista__titulo { margin: 0; font-size: 14px; font-weight: 700; color: var(--navy); }
+.vista__titulo em { font-style: normal; font-weight: 400; color: var(--muted); }
+.vista__lienzo { border-radius: 16px; background: linear-gradient(180deg, #fbf8f3, #efe8dc); border: 1px solid var(--line); padding: 10px; }
+.vista__lienzo svg { display: block; width: 100%; height: auto; max-height: 240px; }
+.vista__fuentes { display: flex; gap: 8px; flex-wrap: wrap; }
+.vista__fuente { position: relative; cursor: pointer; }
+.vista__fuente input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.vista__fuente span { display: block; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line); font-size: 15px; color: var(--navy); background: #fff; }
+.vista__fuente input:checked + span { border-color: var(--navy); box-shadow: 0 0 0 1px var(--navy); }
+.vista__fuente input:focus-visible + span { outline: 3px solid var(--glow); outline-offset: 2px; }
+.vista__campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
 .ficha__colores { border: 0; margin: 0; padding: 0; }
 .ficha__colores legend { padding: 0; margin-bottom: 10px; font-size: 14px; color: var(--muted); }
 .ficha__colores legend strong { color: var(--navy); }
@@ -538,3 +562,5 @@
 
 /* Con la ficha o el carrito abiertos se ocultan los botones flotantes */
 .modal-abierto .music-player, .modal-abierto .wa-flotante, .modal-abierto .barra-carrito { display: none; }
+.vista__campos .ficha__campo { min-width: 0; }
+.vista__campos .ficha__campo input { width: 100%; min-width: 0; box-sizing: border-box; }
