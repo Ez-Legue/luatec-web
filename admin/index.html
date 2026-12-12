@@ -216,7 +216,8 @@
       return '  {\n' + CAMPOS.map(function (k) {
         var v = p[k];
         if (k === 'fotos') v = v.map(nombreFoto);
-        return '    ' + k + ': ' + JSON.stringify(v);
+        var txt = Array.isArray(v) ? '[' + v.map(function (x) { return JSON.stringify(x); }).join(', ') + ']' : JSON.stringify(v);
+        return '    ' + k + ': ' + txt;
       }).join(',\n') + '\n  }';
     }).join(',\n') + '\n]';
   }
@@ -229,7 +230,9 @@
     return original.slice(0, ini + marca.length) + serializar(lista) + original.slice(fin + 2);
   }
 
-  function hayCambios() { return serializar(productos) !== inicial; }
+  function plano(p) { var c = Object.assign({}, p); c.fotos = p.fotos.map(nombreFoto); return c; }
+  function snap(lista) { return JSON.stringify(lista.map(plano)); }
+  function hayCambios() { return snap(productos) !== inicial; }
 
   /* ---------- carga inicial ---------- */
   function cargar() {
@@ -241,7 +244,7 @@
       var r = leerArchivo(original);
       productos = r.productos.map(normalizar);
       colores = r.colores;
-      inicial = serializar(productos);
+      inicial = snap(productos);
       abierto = -1;
       mostrar('cargando', false); mostrar('pantallaClave', false);
       mostrar('pantallaLista', true); mostrar('barra', true); mostrar('btnSalir', true);
@@ -266,14 +269,14 @@
     var inicialLista = JSON.parse(inicial);
 
     $('lista').innerHTML = listaCat + productos.map(function (p, i) {
-      var cambiado = !inicialLista[i] || JSON.stringify(inicialLista[i]) !== JSON.stringify(JSON.parse(serializar([p]))[0]);
+      var cambiado = !inicialLista[i] || JSON.stringify(inicialLista[i]) !== JSON.stringify(plano(p));
       var precio = p.precio === null ? 'A cotizar' : (p.desde ? 'Desde ' : '') + plata(p.precio);
       var foto = p.fotos[0] ? urlFoto(p.fotos[0]) : '../productos/imagenes/sin-imagen.svg';
       return '<div class="prod' + (i === abierto ? ' abierto' : '') + (p.visible ? '' : ' oculto') + (cambiado ? ' cambiado' : '') + '" data-i="' + i + '">' +
         '<div class="prod__cab" data-accion="abrir">' +
           '<img src="' + esc(foto) + '" alt="" onerror="this.src=\'../productos/imagenes/sin-imagen.svg\'">' +
           '<div class="prod__txt"><b>' + esc(p.nombre || '(sin nombre)') + '</b><span>' + esc(precio) +
-            (p.visible ? '' : ' <span class="tag">OCULTO</span>') + (p.nuevo ? ' <span class="tag">NUEVO</span>') : '') + (p.destacado ? ' <span class="tag">★</span>' : '') +
+            (p.visible ? '' : ' <span class="tag">OCULTO</span>') + (p.nuevo ? ' <span class="tag">NUEVO</span>' : '') + (p.destacado ? ' <span class="tag">★</span>' : '') +
           '</span></div><div class="prod__flecha">›</div></div>' +
         (i === abierto ? formulario(p, i) : '') +
       '</div>';
@@ -333,18 +336,22 @@
     var i = +ev.target.closest('.prod').getAttribute('data-i'); var p = productos[i];
     if (campo === 'precio') { p.precio = ev.target.value === '' ? 0 : Math.max(0, Math.round(Number(ev.target.value))); }
     else if (ev.target.type !== 'checkbox') { p[campo] = ev.target.value; }
+    if (campo === 'nombre' || campo === 'precio') {
+      var cab = ev.target.closest('.prod');
+      cab.querySelector('.prod__txt b').textContent = p.nombre || '(sin nombre)';
+      cab.querySelector('.prod__txt span').firstChild.textContent = p.precio === null ? 'A cotizar' : (p.desde ? 'Desde ' : '') + plata(p.precio);
+    }
+    ev.target.closest('.prod').classList.add('cambiado');
     refrescarBarra();
   });
 
   $('lista').addEventListener('change', function (ev) {
-    var campo = ev.target.getAttribute('data-campo'); if (!campo || ev.target.type !== 'checkbox') { if (campo) dibujarSinPerderFoco(); return; }
+    var campo = ev.target.getAttribute('data-campo'); if (!campo || ev.target.type !== 'checkbox') return;
     var i = +ev.target.closest('.prod').getAttribute('data-i'); var p = productos[i];
     if (campo === 'cotizar') p.precio = ev.target.checked ? null : 0;
     else p[campo] = ev.target.checked;
     dibujar();
   });
-
-  function dibujarSinPerderFoco() { dibujar(); }
 
   $('lista').addEventListener('click', function (ev) {
     var el = ev.target.closest('[data-accion]'); if (!el) return;
