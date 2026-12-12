@@ -33,10 +33,7 @@
     topper: [
       { k: 'nombre', l: 'Nombre o frase', ej: 'Feliz cumple Sofi', max: 20 },
       { k: 'num', l: 'Edad o número', ej: '5', max: 3 }
-    ],
-    // Estos dos se dibujan con la foto que sube el cliente
-    litofania: [],
-    rompecabezas: []
+    ]
   };
   var FUENTES = [
     { n: 'Cursiva', f: "'Dancing Script', 'Segoe Script', cursive", w: 700 },
@@ -66,7 +63,7 @@
         ejemplo: p.ejemplo || '',
         nombreColor: p.nombreColor || 'Color',
         fotosColor: p.fotosColor || {},
-        vistaPrevia: ['letra', 'nacimiento', 'cartel', 'topper', 'litofania', 'rompecabezas'].indexOf(p.vistaPrevia) !== -1 ? p.vistaPrevia : '',
+        vistaPrevia: ['letra', 'nacimiento', 'cartel', 'topper'].indexOf(p.vistaPrevia) !== -1 ? p.vistaPrevia : '',
         modelos: Array.isArray(p.modelos) ? p.modelos.filter(function (m) { return m && m.nombre; }) : [],
         nuevo: !!p.nuevo,
         destacado: !!p.destacado
@@ -290,12 +287,6 @@
             return '<label class="swatch-op" title="' + esc(c) + '"><input type="radio" name="fichaColor" value="' + esc(c) + '"' + (c === sel.color ? ' checked' : '') + '>' +
               '<span class="swatch swatch--lg" style="background:' + colorCss(c) + '"></span><span class="sr-only">' + esc(c) + '</span></label>';
           }).join('') + '</div></fieldset>' : '') +
-        (p.pideFoto ? '<div class="subefoto">' +
-          '<label class="subefoto__btn btn btn--outline">' + iconoCamara() + '<span id="subeFotoTxt">Subí tu foto</span>' +
-          '<input type="file" id="subeFoto" accept="image/*" hidden></label>' +
-          '<img class="subefoto__mini" id="subeFotoMini" alt="Tu foto" hidden>' +
-          '<p class="subefoto__ayuda">Mirá cómo queda. La foto no se sube a ningún lado: después nos la mandás por WhatsApp.</p>' +
-        '</div>' : '') +
         (p.vistaPrevia ? camposVista(p) : '') +
         (!p.colores.length && p.categoria === 'Personalizados' ? '<p class="ficha__nota">Los colores y los últimos detalles los charlamos juntos por WhatsApp.</p>' : '') +
         (p.personalizable && !p.vistaPrevia ? '<label class="ficha__campo"><span>' + (p.categoria === 'Personalizados' ? 'Contanos qué querés' : 'Nombre o texto a personalizar') + ' <em>(opcional)</em></span>' +
@@ -324,45 +315,7 @@
     var colorNombre = fichaCont.querySelector('#fichaColorNombre');
     var lienzo = fichaCont.querySelector('#vistaLienzo');
     if (p.categoria === PERSO) armarPasos(p, sel, error);
-    sel.ajuste = { z: 1, x: 0, y: 0 };
-    function redibujar() {
-      if (!lienzo) return;
-      var dv = datosVista(fichaCont, p);
-      dv.ajuste = sel.ajuste;
-      lienzo.innerHTML = dibujoVista(p, sel.modelo || (p.modelos[0] && p.modelos[0].nombre), dv, sel.foto);
-    }
-    var ajuste = fichaCont.querySelector('#vistaAjuste');
-    if (ajuste) {
-      ajuste.querySelector('input').addEventListener('input', function () { sel.ajuste.z = Number(this.value); redibujar(); });
-      ajuste.querySelector('button').addEventListener('click', function () { sel.ajuste = { z: 1, x: 0, y: 0 }; ajuste.querySelector('input').value = 1; redibujar(); });
-      // Mover la foto arrastrando (mouse o dedo)
-      var arr = null;
-      lienzo.addEventListener('pointerdown', function (e) {
-        if (!sel.foto) return;
-        arr = { x: e.clientX, y: e.clientY, ox: sel.ajuste.x, oy: sel.ajuste.y, k: 300 / lienzo.querySelector('svg').getBoundingClientRect().width };
-        lienzo.setPointerCapture(e.pointerId);
-      });
-      lienzo.addEventListener('pointermove', function (e) {
-        if (!arr) return;
-        sel.ajuste.x = arr.ox + (e.clientX - arr.x) * arr.k;
-        sel.ajuste.y = arr.oy + (e.clientY - arr.y) * arr.k;
-        redibujar();
-      });
-      ['pointerup', 'pointercancel'].forEach(function (t) { lienzo.addEventListener(t, function () { arr = null; }); });
-    }
-    var subeFoto = fichaCont.querySelector('#subeFoto');
-    if (subeFoto) subeFoto.addEventListener('change', function () {
-      var f = subeFoto.files && subeFoto.files[0];
-      if (!f) return;
-      achicarFoto(f, 1600).then(function (url) {
-        sel.foto = url;
-        var mini = fichaCont.querySelector('#subeFotoMini');
-        mini.src = url; mini.hidden = false;
-        if (ajuste) { ajuste.hidden = false; lienzo.classList.add('vista__lienzo--mover'); }
-        fichaCont.querySelector('#subeFotoTxt').textContent = 'Cambiar foto';
-        redibujar();
-      });
-    });
+    function redibujar() { if (lienzo) lienzo.innerHTML = dibujoVista(p, sel.modelo || (p.modelos[0] && p.modelos[0].nombre), datosVista(fichaCont, p)); }
     redibujar();
     fichaCont.oninput = function (e) { if (e.target.hasAttribute('data-vista')) redibujar(); };
 
@@ -434,7 +387,7 @@
     var info = q('.ficha__info');
     var grupos = [
       { t: 'Elegí el modelo', els: [q('.ficha__desc'), q('.ficha__datos'), q('.ficha__modelos')] },
-      { t: 'Personalizalo', els: [q('.subefoto'), q('.vista'), q('.ficha__colores'), q('.ficha__nota')].concat([].slice.call(info.querySelectorAll(':scope > .ficha__campo'))) },
+      { t: 'Personalizalo', els: [q('.vista'), q('.ficha__colores'), q('.ficha__nota')].concat([].slice.call(info.querySelectorAll(':scope > .ficha__campo'))) },
       { t: 'Confirmá y sumalo', els: [q('.ficha__foto-aviso'), q('.ficha__comprar'), q('.ficha__garantias'), q('.ficha__compartir')] }
     ];
     grupos.forEach(function (g) { g.els = g.els.filter(Boolean); });
@@ -852,14 +805,10 @@
     return '<div class="vista">' +
       '<p class="vista__titulo">Así quedaría <em>(dibujo aproximado)</em></p>' +
       '<div class="vista__lienzo" id="vistaLienzo"></div>' +
-      (!campos.length ? '<div class="vista__ajuste" id="vistaAjuste" hidden>' +
-        '<label><span>Achicar / agrandar</span><input type="range" min="0.6" max="3" step="0.02" value="1"></label>' +
-        '<button type="button" class="vista__centrar">Centrar</button>' +
-        '<p>Arrastrá la foto con el dedo o el mouse para acomodarla.</p></div>' : '') +
-      (campos.length ? '<div class="vista__fuentes" role="radiogroup" aria-label="Tipo de letra">' + FUENTES.map(function (f, i) {
+      '<div class="vista__fuentes" role="radiogroup" aria-label="Tipo de letra">' + FUENTES.map(function (f, i) {
         return '<label class="vista__fuente"><input type="radio" name="vistaFuente" value="' + i + '"' + (i === 0 ? ' checked' : '') + '>' +
           '<span style="font-family:' + f.f.replace(/'/g, '&#39;') + ';font-weight:' + f.w + '">' + f.n + '</span></label>';
-      }).join('') + '</div>' : '') +
+      }).join('') + '</div>' +
       '<div class="vista__campos">' + campos.map(function (c) {
         return '<label class="ficha__campo"><span>' + esc(c.l) + '</span><input type="text" data-vista="' + c.k + '" maxlength="' + c.max + '" placeholder="' + esc(c.ej) + '"></label>';
       }).join('') + '</div>' +
@@ -877,7 +826,6 @@
   }
 
   function textoVista(p, d) {
-    if (!(CAMPOS_VISTA[p.vistaPrevia] || []).length) return '';
     var partes = [];
     (CAMPOS_VISTA[p.vistaPrevia] || []).forEach(function (c) { if (d[c.k]) partes.push(d[c.k]); });
     if (!partes.length) return '';
@@ -886,29 +834,7 @@
 
   function tam(txt, ancho, max) { return Math.min(max, ancho / Math.max(1, String(txt).length * 0.62)); }
 
-  // Cortes de rompecabezas con encastres (cols x filas sobre 300 x 220)
-  function cortesRompe(cols, filas) {
-    var W = 300, H = 220, cw = W / cols, ch = H / filas, d = '', k = 0;
-    function borde(x0, y0, x1, y1, signo) {
-      // tramo recto, encastre redondo y tramo recto (vertical u horizontal)
-      var vx = x1 - x0, vy = y1 - y0, nx = -vy, ny = vx, L = Math.sqrt(vx * vx + vy * vy);
-      nx = nx / L * signo; ny = ny / L * signo;
-      var P = function (t, n) { return (x0 + vx * t + nx * L * n).toFixed(1) + ' ' + (y0 + vy * t + ny * L * n).toFixed(1); };
-      return ' L' + P(0.36, 0) + ' C' + P(0.42, 0.04) + ' ' + P(0.3, 0.26) + ' ' + P(0.5, 0.26) +
-        ' C' + P(0.7, 0.26) + ' ' + P(0.58, 0.04) + ' ' + P(0.64, 0) + ' L' + P(1, 0);
-    }
-    for (var c = 1; c < cols; c++) {
-      d += 'M' + (c * cw).toFixed(1) + ' 0';
-      for (var r = 0; r < filas; r++) d += borde(c * cw, r * ch, c * cw, (r + 1) * ch, (k++ % 3 === 0 ? -1 : 1) * ((c + r) % 2 ? 1 : -1));
-    }
-    for (var f = 1; f < filas; f++) {
-      d += ' M0 ' + (f * ch).toFixed(1);
-      for (var q = 0; q < cols; q++) d += borde(q * cw, f * ch, (q + 1) * cw, f * ch, (k++ % 3 === 0 ? -1 : 1) * ((f + q) % 2 ? -1 : 1));
-    }
-    return d;
-  }
-
-  function dibujoVista(p, modelo, d, foto) {
+  function dibujoVista(p, modelo, d) {
     var F = FUENTES[d.fuente], NAV = '#020D5C';
     var t = function (x, y, s, txt, col, extra) {
       return '<text x="' + x + '" y="' + y + '" font-family="' + F.f.replace(/'/g, '&#39;') + '" font-weight="' + F.w + '" font-size="' + s.toFixed(1) + '" fill="' + (col || NAV) + '" text-anchor="middle" dominant-baseline="middle"' + (extra || '') + '>' + esc(txt) + '</text>';
@@ -928,39 +854,6 @@
     };
     var s = '', m = modelo || '';
     var nombre = d._nombre;
-    var img = foto || IMG + p.fotos[0];
-
-    if (p.vistaPrevia === 'litofania' || p.vistaPrevia === 'rompecabezas') {
-      var forma;
-      if (m === 'Corazón') forma = '<path d="M150 198 C40 130 70 30 150 70 C230 30 260 130 150 198Z"/>';
-      else if (m === 'Luna') forma = '<path d="M170 14 A96 96 0 1 0 170 206 A62 96 0 1 1 170 14Z"/>';
-      else if (m === 'Círculo') forma = '<circle cx="150" cy="110" r="96"/>';
-      else if (m === 'Cilindro') forma = '<rect x="80" y="14" width="140" height="180" rx="14"/>';
-      else if (m === 'Cubo 4 fotos') forma = '<rect x="70" y="20" width="160" height="160" rx="6"/>';
-      else if (m === 'Marco con pie') forma = '<rect x="64" y="14" width="172" height="150" rx="6"/>';
-      else forma = '<rect x="40" y="20" width="220" height="170" rx="6"/>';
-      var lito = p.vistaPrevia === 'litofania';
-      s += '<defs><clipPath id="vForma">' + forma + '</clipPath>' +
-        (lito ? '<filter id="vLito"><feColorMatrix type="matrix" values="0.5 0.45 0.1 0 0.12  0.4 0.42 0.08 0 0.07  0.25 0.28 0.06 0 0  0 0 0 1 0"/></filter>' +
-          '<radialGradient id="vLuz" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>' : '') +
-        '</defs>';
-      if (lito) s += '<rect width="300" height="220" fill="url(#vLuz)"/>';
-      var z = (d.ajuste && d.ajuste.z) || 1, W = 260 * z, H = 220 * z;
-      var ix = 150 - W / 2 + ((d.ajuste && d.ajuste.x) || 0), iy = 110 - H / 2 + ((d.ajuste && d.ajuste.y) || 0);
-      s += '<g clip-path="url(#vForma)"><image href="' + esc(img) + '" x="' + ix.toFixed(1) + '" y="' + iy.toFixed(1) + '" width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" preserveAspectRatio="xMidYMid slice"' + (lito ? ' filter="url(#vLito)"' : '') + '/></g>';
-      if (m === 'Cubo 4 fotos') s += '<path d="M150 20 V180 M70 100 H230" stroke="#fff8e8" stroke-width="3"/>';
-      if (!lito) {
-        var cortes = cortesRompe(6, 5);
-        s += '<g clip-path="url(#vForma)" fill="none" stroke-linejoin="round">' +
-          '<path d="' + cortes + '" stroke="rgba(0,0,0,.28)" stroke-width="2.2"/>' +
-          '<path d="' + cortes + '" stroke="rgba(255,255,255,.55)" stroke-width="1" transform="translate(.8 .8)"/></g>';
-      }
-      s += '<g fill="none" stroke="' + (lito ? '#e9dcc0' : '#fff') + '" stroke-width="4">' + forma.replace('/>', ' fill="none"/>') + '</g>';
-      if (lito && m !== 'Marco con pie') s += '<rect x="100" y="198" width="100" height="14" rx="4" fill="#3a3a40"/>';
-      if (m === 'Marco con pie') s += '<path d="M110 164 L96 210 M190 164 L204 210" stroke="#3a3a40" stroke-width="5"/>';
-      if (!foto) s += '<rect x="70" y="92" width="160" height="34" rx="17" fill="rgba(2,13,92,.8)"/>' + chico(150, 110, 13, 'Subí tu foto para verla acá', '#fff');
-      return '<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Vista previa">' + s + '</svg>';
-    }
 
     if (p.vistaPrevia === 'nacimiento') {
       var datos1 = [d._fecha, d._hora].join('  ·  '), datos2 = [d._peso, d._medida].join('  ·  ');
@@ -1018,27 +911,6 @@
       s += '<rect x="118" y="186" width="6" height="34" rx="2" fill="#b88c22"/><rect x="176" y="186" width="6" height="34" rx="2" fill="#b88c22"/>';
     }
     return '<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vista previa">' + s + '</svg>';
-  }
-
-  // Achica la foto en el navegador (para que suba rápido y la vista previa no pese)
-  function achicarFoto(archivo, lado) {
-    return new Promise(function (ok, mal) {
-      var r = new FileReader();
-      r.onerror = mal;
-      r.onload = function () {
-        var im = new Image();
-        im.onerror = mal;
-        im.onload = function () {
-          var k = Math.min(1, lado / Math.max(im.width, im.height));
-          var c = document.createElement('canvas');
-          c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
-          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-          ok(c.toDataURL('image/jpeg', 0.86));
-        };
-        im.src = r.result;
-      };
-      r.readAsDataURL(archivo);
-    });
   }
 
   function iconoCamara() {

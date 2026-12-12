@@ -23,8 +23,7 @@
                      Dejalo vacío [] si el producto no se elige por color
                      (en los personalizados los colores se charlan por WhatsApp).
      vistaPrevia   → Opcional. Dibujo en vivo con lo que escribe el cliente:
-                     "letra", "nacimiento", "cartel", "topper",
-                     "litofania" o "rompecabezas" (estos dos con la foto del cliente)
+                     "letra", "nacimiento", "cartel" o "topper"
      modelos       → Opcional. Modelos para elegir, con dibujo o foto:
                      [{ nombre: "Cilindro", foto: "croquis/lampara-cilindro.svg" }]
                      También sirve para medidas con precio:
@@ -79,7 +78,6 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["litofania.jpg"],
     colores: [],
-    vistaPrevia: "litofania",
     modelos: [
       { nombre: "Cilindro", foto: "croquis/lampara-cilindro.svg" },
       { nombre: "Cubo 4 fotos", foto: "croquis/lampara-cubo.svg" },
@@ -128,14 +126,16 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["rompecabezas.jpg"],
     colores: [],
-    vistaPrevia: "rompecabezas",
     modelos: [
       { nombre: "Rectángulo", foto: "croquis/rompe-rectangulo.svg" },
       { nombre: "Corazón", foto: "croquis/rompe-corazon.svg" },
-      { nombre: "Círculo", foto: "croquis/rompe-circulo.svg" }
+      { nombre: "Círculo", foto: "croquis/rompe-circulo.svg" },
+      { nombre: "Cuadrado", foto: "croquis/rompe-cuadrado.svg" },
+      { nombre: "Estrella", foto: "croquis/rompe-estrella.svg" },
+      { nombre: "Silueta de tu mascota", foto: "croquis/rompe-mascota.svg" }
     ],
     personalizable: true,
-    ejemplo: "Ej: forma de corazón",
+    ejemplo: "Ej: unas 30 piezas, para regalar",
     pideFoto: true,
     nuevo: false,
     destacado: false,
