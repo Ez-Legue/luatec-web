@@ -110,7 +110,7 @@ Poné una **coma** después del `}` del último producto y pegá el bloque nuevo
 - **Música:** el reproductor de abajo a la izquierda tiene un botón para reproducir o pausar, uno (☰) para elegir el tema de una lista y otro (⏭) para pasar al siguiente. Nunca arranca solo. Los cinco temas que vienen (lo-fi, jazz, pop, techno y ambiente) son originales, hechos para LUATEC, así que no tienen derechos de autor de terceros.
 - **Agregar una canción:** copiá el MP3 en la carpeta `musica/` (nombre sin espacios ni tildes) y sumá una línea en `musica/canciones.js`, por ejemplo: `{ titulo: "Mi tema", estilo: "Rock", archivo: "mi-tema.mp3" },`
 - **Cambiar el logo:** reemplazá `assets/img/logo.png` (y `logo-blanco.png` para el pie) por los nuevos, con el mismo nombre.
-- **Cambiar la palabra o la velocidad de la portada:** en `assets/js/portada-impresion.js`, líneas `var TEXTO = 'LUATEC';` y `var SEGUNDOS = 6.5;`.
+- **Cambiar la palabra o los tiempos de la portada** (se imprime LUATEC, se achica, se imprime la luna y se repite): en `assets/js/portada-impresion.js`, líneas `TEXTO`, `SEGUNDOS`, `SEGUNDOS_LUNA` y `ESPERA_FINAL`.
 - **Video de fondo en la portada:** subí el MP4 a `assets/video/` y poné su ruta en `videoPortada` dentro de `assets/js/config.js`.
 
 ## 5. Si algo no aparece
