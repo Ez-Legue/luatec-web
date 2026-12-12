@@ -35,6 +35,7 @@
         colores: Array.isArray(p.colores) ? p.colores.filter(Boolean) : [],
         personalizable: !!p.personalizable,
         pideFoto: !!p.pideFoto,
+        ilustrativa: !!p.ilustrativa,
         ejemplo: p.ejemplo || '',
         nuevo: !!p.nuevo,
         destacado: !!p.destacado
@@ -207,6 +208,7 @@
       '<div class="ficha__galeria">' +
         '<div class="ficha__foto">' + etiquetas(p) +
           '<img id="fichaFoto" src="' + IMG + esc(p.fotos[0]) + '" alt="' + esc(p.nombre) + '" onerror="this.onerror=null;this.src=\'' + SIN_IMAGEN + '\'">' +
+          (p.ilustrativa ? '<span class="ficha__ilustrativa">Imagen ilustrativa</span>' : '') +
         '</div>' +
         (p.fotos.length > 1 ? '<div class="ficha__miniaturas">' + p.fotos.map(function (f, i) {
           return '<button type="button" data-foto="' + esc(f) + '"' + (i === 0 ? ' class="is-active"' : '') + ' aria-label="Foto ' + (i + 1) + '">' +

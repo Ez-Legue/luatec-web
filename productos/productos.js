@@ -23,6 +23,7 @@
                      Dejalo vacío [] si el producto no se elige por color.
      personalizable→ true = el cliente puede escribir un nombre o texto
      ejemplo       → Opcional. Ejemplo que se ve en el cuadro de texto (ej: "Ej: J · Jessica")
+     ilustrativa   → true = muestra "Imagen ilustrativa" sobre la foto (para fotos de ejemplo)
      pideFoto      → true = se hace con la foto del cliente: le avisa que la mande por WhatsApp
      nuevo         → true = etiqueta "NUEVO"
      destacado     → true = aparece primero y en la portada
@@ -93,6 +94,40 @@ window.LUATEC_PRODUCTOS = [
     personalizable: true,
     ejemplo: "Ej: forma de corazón",
     pideFoto: true,
+    nuevo: false,
+    destacado: false,
+    visible: true
+  },
+  {
+    nombre: "Placa o cartel con tu texto",
+    categoria: "Personalizados",
+    descripcion: "Placas de identificación, carteles para tu local o tu puerta, con letras en relieve y el diseño que quieras.",
+    material: "PLA · 2 colores",
+    medidas: "",
+    precio: null,
+    desde: false,
+    fotos: ["placa.svg"],
+    colores: ["Blanco", "Negro", "Madera", "Gris", "Azul"],
+    personalizable: true,
+    ejemplo: "Ej: Taller Sofi, con una tacita",
+    pideFoto: false,
+    nuevo: false,
+    destacado: false,
+    visible: true
+  },
+  {
+    nombre: "Cortadores de galletas",
+    categoria: "Personalizados",
+    descripcion: "Cortadores y sellos con la forma, el nombre o el dibujo que quieras. Ideales para cumpleaños y emprendimientos de pastelería.",
+    material: "PLA apto contacto breve con masa",
+    medidas: "",
+    precio: null,
+    desde: false,
+    fotos: ["cortadores.svg"],
+    colores: ["Rosa", "Celeste", "Rojo", "Amarillo", "Verde", "Violeta"],
+    personalizable: true,
+    ejemplo: "Ej: nombre Mia + forma de corazón",
+    pideFoto: false,
     nuevo: false,
     destacado: false,
     visible: true
