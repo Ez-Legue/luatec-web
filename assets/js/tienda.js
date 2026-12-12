@@ -37,6 +37,7 @@
         pideFoto: !!p.pideFoto,
         ilustrativa: !!p.ilustrativa,
         ejemplo: p.ejemplo || '',
+        nombreColor: p.nombreColor || 'Color',
         nuevo: !!p.nuevo,
         destacado: !!p.destacado
       };
@@ -224,12 +225,13 @@
           (p.material ? '<div><dt>Material</dt><dd>' + esc(p.material) + '</dd></div>' : '') +
           (p.medidas ? '<div><dt>Medidas</dt><dd>' + esc(p.medidas) + '</dd></div>' : '') +
         '</dl>' : '') +
-        (p.colores.length ? '<fieldset class="ficha__colores"><legend>Color: <strong id="fichaColorNombre">' + esc(sel.color || 'elegí uno') + '</strong></legend>' +
+        (p.colores.length ? '<fieldset class="ficha__colores"><legend>' + esc(p.nombreColor) + ': <strong id="fichaColorNombre">' + esc(sel.color || 'elegí uno') + '</strong></legend>' +
           '<div class="ficha__swatches">' + p.colores.map(function (c) {
             return '<label class="swatch-op" title="' + esc(c) + '"><input type="radio" name="fichaColor" value="' + esc(c) + '"' + (c === sel.color ? ' checked' : '') + '>' +
               '<span class="swatch swatch--lg" style="background:' + colorCss(c) + '"></span><span class="sr-only">' + esc(c) + '</span></label>';
           }).join('') + '</div></fieldset>' : '') +
-        (p.personalizable ? '<label class="ficha__campo"><span>Nombre o texto a personalizar <em>(opcional)</em></span>' +
+        (!p.colores.length && p.categoria === 'Personalizados' ? '<p class="ficha__nota">Los colores y los detalles los elegimos juntos por WhatsApp. Acá solo decinos qué querés.</p>' : '') +
+        (p.personalizable ? '<label class="ficha__campo"><span>' + (p.categoria === 'Personalizados' ? 'Contanos qué querés' : 'Nombre o texto a personalizar') + ' <em>(opcional)</em></span>' +
           '<input type="text" id="fichaTexto" maxlength="60" placeholder="' + esc(p.ejemplo || 'Ej: Sofi, Juan 10, tu logo…') + '"></label>' : '') +
         (p.pideFoto ? '<p class="ficha__foto-aviso">' + iconoCamara() + '<span><strong>Este producto se hace con tu foto.</strong> Cuando mandes el pedido, adjuntá la foto en el mismo chat de WhatsApp. Te mostramos una vista previa antes de imprimir.</span></p>' : '') +
         '<div class="ficha__comprar">' +
@@ -275,7 +277,7 @@
     };
     fichaCont.querySelector('#fichaAgregar').addEventListener('click', function () {
       if (p.colores.length > 1 && !sel.color) {
-        error.textContent = 'Elegí un color para seguir.';
+        error.textContent = 'Elegí ' + (p.nombreColor === 'Color' ? 'un color' : 'una opción de ' + p.nombreColor.toLowerCase()) + ' para seguir.';
         error.hidden = false;
         return;
       }
@@ -383,7 +385,7 @@
     if (it) it.cant += cant;
     else items.push({
       clave: clave, id: p.id, nombre: p.nombre, precio: p.precio, desde: p.desde,
-      imagen: p.fotos[0], color: color, texto: texto, cant: cant, pideFoto: !!p.pideFoto
+      imagen: p.fotos[0], color: color, texto: texto, cant: cant, pideFoto: !!p.pideFoto, nombreColor: p.nombreColor
     });
     guardar();
     mostrarToast(p, color, cant);
@@ -519,8 +521,8 @@
     var hayEstimado = items.some(function (i) { return i.desde || i.precio === null; });
     var lineas = items.map(function (i) {
       var extra = [];
-      if (i.color) extra.push('color ' + i.color);
-      if (i.texto) extra.push('texto "' + i.texto + '"');
+      if (i.color) extra.push((i.nombreColor || 'color').toLowerCase() + ' ' + i.color);
+      if (i.texto) extra.push((porId[i.id] && porId[i.id].categoria === 'Personalizados' ? 'detalle' : 'texto') + ' "' + i.texto + '"');
       return '• ' + i.cant + ' x ' + i.nombre + (extra.length ? ' (' + extra.join(', ') + ')' : '') +
         ' — ' + (i.precio === null ? 'a cotizar' : (i.desde ? 'desde ' : '') + plata(i.precio * i.cant));
     });

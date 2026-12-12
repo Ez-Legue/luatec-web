@@ -243,6 +243,7 @@
 .ficha__ilustrativa { position: absolute; right: 10px; bottom: 10px; padding: 4px 8px; border-radius: 6px; background: rgba(0,0,0,.55); color: #fff; font-size: 12px; }
 .ficha__foto-aviso { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 12px 14px; border-radius: 14px; background: var(--ice); font-size: 14px; color: var(--ink); }
 .ficha__foto-aviso svg { flex: none; color: var(--acento, var(--blue)); margin-top: 1px; }
+.ficha__nota { margin: 0; padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--line); font-size: 14px; color: var(--muted); }
 .ficha__datos { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
 .ficha__datos div { display: flex; gap: 6px; }
 .ficha__datos dt { color: var(--muted); }
