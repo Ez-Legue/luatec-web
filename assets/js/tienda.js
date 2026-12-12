@@ -34,6 +34,8 @@
         fotos: fotos.length ? fotos : ['sin-imagen.svg'],
         colores: Array.isArray(p.colores) ? p.colores.filter(Boolean) : [],
         personalizable: !!p.personalizable,
+        pideFoto: !!p.pideFoto,
+        ejemplo: p.ejemplo || '',
         nuevo: !!p.nuevo,
         destacado: !!p.destacado
       };
@@ -226,7 +228,8 @@
               '<span class="swatch swatch--lg" style="background:' + colorCss(c) + '"></span><span class="sr-only">' + esc(c) + '</span></label>';
           }).join('') + '</div></fieldset>' : '') +
         (p.personalizable ? '<label class="ficha__campo"><span>Nombre o texto a personalizar <em>(opcional)</em></span>' +
-          '<input type="text" id="fichaTexto" maxlength="60" placeholder="Ej: Sofi, Club Atlético, tu logo…"></label>' : '') +
+          '<input type="text" id="fichaTexto" maxlength="60" placeholder="' + esc(p.ejemplo || 'Ej: Sofi, Juan 10, tu logo…') + '"></label>' : '') +
+        (p.pideFoto ? '<p class="ficha__foto-aviso">' + iconoCamara() + '<span><strong>Este producto se hace con tu foto.</strong> Cuando mandes el pedido, adjuntá la foto en el mismo chat de WhatsApp. Te mostramos una vista previa antes de imprimir.</span></p>' : '') +
         '<div class="ficha__comprar">' +
           '<div class="cant" role="group" aria-label="Cantidad">' +
             '<button type="button" data-cant="-1" aria-label="Uno menos">−</button>' +
@@ -378,7 +381,7 @@
     if (it) it.cant += cant;
     else items.push({
       clave: clave, id: p.id, nombre: p.nombre, precio: p.precio, desde: p.desde,
-      imagen: p.fotos[0], color: color, texto: texto, cant: cant
+      imagen: p.fotos[0], color: color, texto: texto, cant: cant, pideFoto: !!p.pideFoto
     });
     guardar();
     mostrarToast(p, color, cant);
@@ -519,8 +522,10 @@
       return '• ' + i.cant + ' x ' + i.nombre + (extra.length ? ' (' + extra.join(', ') + ')' : '') +
         ' — ' + (i.precio === null ? 'a cotizar' : (i.desde ? 'desde ' : '') + plata(i.precio * i.cant));
     });
+    var conFoto = items.some(function (i) { return i.pideFoto || (porId[i.id] && porId[i.id].pideFoto); });
     return '¡Hola LUATEC! Quiero hacer este pedido (' + numero + '):\n\n' +
       lineas.join('\n') +
+      (conFoto ? '\n\n📷 Te mando la foto por acá para el producto personalizado.' : '') +
       '\n\nTotal' + (hayEstimado ? ' estimado' : '') + ': ' + plata(total()) +
       '\nEntrega: ' + (d.entrega === 'Envío' ? 'envío a ' + d.zona : 'retiro en ' + (CFG.direccion || 'el taller')) +
       (d.comentarios ? '\nComentarios: ' + d.comentarios : '') +
@@ -664,6 +669,9 @@
   // ---------- Íconos ----------
   function svg(d, extra) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || '') + '>' + d + '</svg>'; }
   function iconoMas() { return svg('<path d="M12 5v14M5 12h14"/>'); }
+  function iconoCamara() {
+    return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  }
   function iconoCheck() { return svg('<path d="M20 6 9 17l-5-5"/>'); }
   function iconoTacho() { return svg('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>'); }
   function iconoInfo() { return svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'); }

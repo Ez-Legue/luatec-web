@@ -22,12 +22,81 @@
                      LUATEC_COLORES de abajo. Ej: ["Negro", "Blanco", "Azul"]
                      Dejalo vacío [] si el producto no se elige por color.
      personalizable→ true = el cliente puede escribir un nombre o texto
+     ejemplo       → Opcional. Ejemplo que se ve en el cuadro de texto (ej: "Ej: J · Jessica")
+     pideFoto      → true = se hace con la foto del cliente: le avisa que la mande por WhatsApp
      nuevo         → true = etiqueta "NUEVO"
      destacado     → true = aparece primero y en la portada
      visible       → false = lo oculta sin borrarlo
    ========================================================= */
 
 window.LUATEC_PRODUCTOS = [
+  {
+    nombre: "Creá tu estatua",
+    categoria: "Personalizados",
+    descripcion: "Mandanos una foto y la convertimos en una estatua impresa en 3D: busto o cuerpo entero. Te mostramos la vista previa antes de imprimir.",
+    material: "PLA · terminación mate",
+    medidas: "De 10 a 20 cm de alto",
+    precio: null,
+    desde: false,
+    fotos: ["estatua.svg"],
+    colores: ["Blanco", "Gris", "Dorado"],
+    personalizable: true,
+    ejemplo: "Ej: busto de 15 cm",
+    pideFoto: true,
+    nuevo: true,
+    destacado: true,
+    visible: true
+  },
+  {
+    nombre: "Lámpara litofanía con tu foto",
+    categoria: "Personalizados",
+    descripcion: "Apagada parece un relieve blanco; prendida aparece tu foto iluminada. Un regalo que emociona.",
+    material: "PLA blanco · LED cálido",
+    medidas: "",
+    precio: null,
+    desde: false,
+    fotos: ["litofania.svg"],
+    colores: [],
+    personalizable: false,
+    pideFoto: true,
+    nuevo: false,
+    destacado: true,
+    visible: true
+  },
+  {
+    nombre: "Letrero con inicial y nombre",
+    categoria: "Personalizados",
+    descripcion: "Una inicial grande con el nombre encima, para el cuarto de los chicos, un escritorio o un evento.",
+    material: "PLA · 2 colores",
+    medidas: "Aprox. 15 cm",
+    precio: null,
+    desde: false,
+    fotos: ["letrero.svg"],
+    colores: ["Blanco", "Rosa", "Celeste", "Violeta", "Amarillo", "Verde", "Negro"],
+    personalizable: true,
+    ejemplo: "Ej: J · Jessica",
+    pideFoto: false,
+    nuevo: false,
+    destacado: false,
+    visible: true
+  },
+  {
+    nombre: "Rompecabezas con tu foto",
+    categoria: "Personalizados",
+    descripcion: "Tu foto convertida en un rompecabezas impreso en 3D, en forma de corazón, estrella o cuadrado.",
+    material: "PLA multicolor",
+    medidas: "",
+    precio: null,
+    desde: false,
+    fotos: ["rompecabezas.svg"],
+    colores: [],
+    personalizable: true,
+    ejemplo: "Ej: forma de corazón",
+    pideFoto: true,
+    nuevo: false,
+    destacado: false,
+    visible: true
+  },
   {
     nombre: "Llaveros personalizados",
     categoria: "Accesorios",
@@ -39,6 +108,7 @@ window.LUATEC_PRODUCTOS = [
     fotos: ["llavero.svg"],
     colores: ["Negro", "Blanco", "Azul", "Rojo", "Rosa", "Verde"],
     personalizable: true,
+    ejemplo: "Ej: Sofi, o Juan 10 con los colores de tu equipo",
     nuevo: false,
     destacado: true,
     visible: true

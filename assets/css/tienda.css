@@ -240,6 +240,8 @@
 .ficha__titulo { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0; padding-right: 40px; }
 .ficha__precio { margin: 0; font: 800 1.8rem/1 var(--lt-font-display); color: var(--navy); }
 .ficha__desc { margin: 0; color: var(--muted); }
+.ficha__foto-aviso { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 12px 14px; border-radius: 14px; background: var(--ice); font-size: 14px; color: var(--ink); }
+.ficha__foto-aviso svg { flex: none; color: var(--acento, var(--blue)); margin-top: 1px; }
 .ficha__datos { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
 .ficha__datos div { display: flex; gap: 6px; }
 .ficha__datos dt { color: var(--muted); }
