@@ -120,7 +120,9 @@
     lienzo.style.width = W + 'px'; lienzo.style.height = H + 'px';
 
     // La palabra: en pantalla vertical (celular) va en dos renglones, LUA / TEC
-    var vertical = W / H < 0.9;
+    // En la portada en dos columnas, la palabra va en una caja: un renglón y alineada a la izquierda
+    var enCaja = caja.classList.contains('impresion--caja') || !!caja.closest('.portada--split');
+    var vertical = !enCaja && W / H < 0.9;
     var lineas = vertical ? [TEXTO.slice(0, 3), TEXTO.slice(3)] : [TEXTO];
     var mp = lienzoMascara(), m = mp.getContext('2d');
     var fuente = function (n) { return '800 ' + n + 'px Unbounded, "Space Grotesk", Arial, sans-serif'; };
@@ -128,13 +130,14 @@
     m.font = fuente(tam);
     var ancho = Math.max.apply(null, lineas.map(function (l) { return m.measureText(l).width; }));
     tam = tam * (W * (vertical ? 0.88 : 0.9)) / ancho;
-    tam = Math.min(tam, H * (vertical ? 0.22 : 0.38));
+    tam = Math.min(tam, H * (enCaja ? 0.62 : vertical ? 0.22 : 0.38));
     m.font = fuente(tam);
     m.fillStyle = '#fff'; m.textAlign = 'center'; m.textBaseline = 'middle';
     var salto = tam * 0.98;
-    var centro = H * (vertical ? 0.38 : 0.44);
+    var centro = H * (enCaja ? 0.6 : vertical ? 0.38 : 0.44);
     var y0 = centro - (lineas.length - 1) * salto / 2;
-    lineas.forEach(function (l, i) { m.fillText(l, W / 2, y0 + i * salto); });
+    if (enCaja) { m.textAlign = 'left'; lineas.forEach(function (l, i) { m.fillText(l, 2, y0 + i * salto); }); }
+    else lineas.forEach(function (l, i) { m.fillText(l, W / 2, y0 + i * salto); });
 
     alto = Math.max(3, Math.round(tam / 40));
     palabra = cortar(mp);
@@ -148,7 +151,7 @@
       D = ph * esc * 1.9;
       gap = D * 0.12;
       var total = D + gap + pw * esc;
-      var izq = W / 2 - total / 2;
+      var izq = enCaja ? 2 : W / 2 - total / 2;
       lcx = izq + D / 2; lcy = pcy;
       ncx = izq + D + gap + pw * esc / 2; ncy = pcy;
     } else {

@@ -178,6 +178,7 @@
           etiquetas(p) +
           '<img src="' + IMG + esc(p.fotos[0]) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + SIN_IMAGEN + '\'">' +
           (p.fotos[1] ? '<img class="prod__alt" src="' + IMG + esc(p.fotos[1]) + '" alt="" loading="lazy" onerror="this.remove()">' : '') +
+          '<span class="prod__tag">Impreso en 3D' + (p.material ? ' · ' + esc(p.material.split('·')[0].trim()) : '') + '</span>' +
         '</div>' +
         '<div class="prod__body">' +
           '<p class="prod__cat">' + esc(p.categoria) + '</p>' +
@@ -221,6 +222,28 @@
     persoGrid.addEventListener('click', function (e) {
       var b = e.target.closest('[data-ficha-perso]');
       if (b) abrirFicha(b.getAttribute('data-ficha-perso'));
+    });
+  }
+
+  // ---------- Categorías destacadas (portada) ----------
+  var destFila = document.getElementById('categoriasDestacadas');
+  if (destFila) {
+    var ICONOS = { 'Accesorios': '🔑', 'Hogar': '🏠', 'Organización': '🗂️', 'Técnico': '🔧' };
+    var chips = '<a class="cat-chip" href="#personaliza"><span class="cat-chip__ic">✨</span>Personalizados</a>';
+    personalizados.slice(0, 4).forEach(function (p) {
+      var ic = /estatua/i.test(p.nombre) ? '🗿' : /lámpara/i.test(p.nombre) ? '💡' : /nacimiento|bebé/i.test(p.nombre) ? '👶' : /nombre|letra/i.test(p.nombre) ? '🔤' : '🎁';
+      var corto = p.nombre.replace(/ con tu foto| que muestra tu foto al prenderla| para bebé| en 3D/gi, '');
+      chips += '<button type="button" class="cat-chip" data-abrir-ficha="' + p.id + '"><span class="cat-chip__ic">' + ic + '</span>' + esc(corto) + '</button>';
+    });
+    var catsD = [];
+    catalogo.forEach(function (p) { if (catsD.indexOf(p.categoria) === -1) catsD.push(p.categoria); });
+    catsD.forEach(function (c) {
+      chips += '<a class="cat-chip" href="#tienda" data-ir-categoria="' + esc(c) + '"><span class="cat-chip__ic">' + (ICONOS[c] || '📦') + '</span>' + esc(c) + '</a>';
+    });
+    destFila.innerHTML = chips;
+    destFila.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-abrir-ficha]');
+      if (b) abrirFicha(b.getAttribute('data-abrir-ficha'));
     });
   }
 

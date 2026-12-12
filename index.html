@@ -42,6 +42,7 @@
   <!-- Portada a pantalla completa y paleta simple -->
   <link rel="stylesheet" href="assets/css/portada.css">
   <link rel="stylesheet" href="assets/css/vida.css">
+  <link rel="stylesheet" href="assets/css/oscuro.css">
 </head>
 <body>
 
@@ -115,32 +116,42 @@
     <!-- La palabra se "imprime" capa por capa en assets/js/portada-impresion.js.
          Para poner un video de fondo (impresora imprimiendo, se ve borroso):
          completá videoPortada en assets/js/config.js -->
-    <section class="portada" id="inicio" aria-labelledby="heroTitle">
-      <!-- LUATEC se imprime capa por capa (assets/js/portada-impresion.js) -->
-      <div class="impresion" id="impresion" aria-hidden="true">
-        <span class="impresion__texto">LUATEC</span>
-      </div>
-
-      <div class="portada__arriba">
-        <span>Impresión 3D · Hecho en Argentina</span>
-        <span class="portada__tec">PLA · PETG · desde 0,1 mm</span>
-      </div>
-
-      <h1 id="heroTitle" class="sr-only">LUATEC, tienda de impresión 3D</h1>
-
-      <div class="portada__abajo">
-        <div class="portada__texto">
-          <p class="portada__lead">Objetos impresos en 3D, <strong>listos para vos</strong>.<span class="portada__lead-extra"> Armá tu carrito y te llega el pedido por WhatsApp.</span></p>
+    <section class="portada portada--split" id="inicio" aria-labelledby="heroTitle">
+      <div class="portada__grid">
+        <div class="portada__izq">
+          <p class="portada__kicker">Tus ideas, hechas realidad capa por capa</p>
+          <h1 id="heroTitle" class="portada__titulo">Impresión 3D <span>hecha a tu medida</span></h1>
+          <!-- LUATEC se imprime capa por capa (assets/js/portada-impresion.js) -->
+          <div class="impresion" id="impresion" aria-hidden="true">
+            <span class="impresion__texto">LUATEC</span>
+          </div>
+          <p class="portada__lead">Regalos personalizados, decoración y piezas técnicas <strong>listos para vos</strong>.<span class="portada__lead-extra"> Armá tu carrito y pedí directo por WhatsApp.</span></p>
           <div class="portada__acciones">
-            <a href="#tienda" class="btn btn--acento btn--lg">Ver la tienda</a>
-            <a href="#personaliza" class="btn btn--vidrio btn--lg"><span class="portada__largo">Personalizá lo tuyo</span><span class="portada__corto">Personalizá</span></a>
+            <a href="#tienda" class="btn btn--naranja btn--lg"><span class="portada__largo">Explorar tienda</span><span class="portada__corto">Tienda</span> <span aria-hidden="true">→</span></a>
+            <a href="#personaliza" class="btn btn--vidrio btn--lg"><span class="portada__largo">Personalizá tu idea</span><span class="portada__corto">Personalizá</span> <span aria-hidden="true">✦</span></a>
           </div>
         </div>
-        <!-- Producto nuevo/destacado: se completa solo desde productos.js -->
-        <button type="button" class="hero-dest" id="heroDestacado" hidden></button>
+
+        <!-- Collage de productos: cambiá las fotos en productos/imagenes/ -->
+        <div class="collage" aria-hidden="true">
+          <div class="collage__halo"></div>
+          <div class="collage__capas"></div>
+          <img class="collage__foto collage__foto--1" src="productos/imagenes/litofania.jpg" alt="">
+          <img class="collage__foto collage__foto--2" src="productos/imagenes/estatua-abuela.jpg" alt="">
+          <img class="collage__foto collage__foto--3" src="productos/imagenes/nacimiento.jpg" alt="">
+          <img class="collage__foto collage__foto--4" src="productos/imagenes/cortadores.jpg" alt="">
+          <img class="collage__foto collage__foto--5" src="productos/imagenes/letrero.jpg" alt="">
+          <span class="collage__chispa collage__chispa--1"></span>
+          <span class="collage__chispa collage__chispa--2"></span>
+          <span class="collage__chispa collage__chispa--3"></span>
+        </div>
       </div>
 
-      <a href="#tienda" class="portada__bajar" aria-label="Bajar a la tienda"><span></span></a>
+      <!-- Categorías destacadas: se completan solas desde tienda.js -->
+      <div class="destacadas">
+        <p class="destacadas__tit">Categorías destacadas</p>
+        <div class="destacadas__fila" id="categoriasDestacadas"></div>
+      </div>
     </section>
 
     <!-- Cinta en movimiento -->
