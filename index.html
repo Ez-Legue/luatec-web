@@ -9,7 +9,7 @@
   <meta name="author" content="LUATEC">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.luatec.com.ar/">
-  <meta name="theme-color" content="#020D5C">
+  <meta name="theme-color" content="#030726">
 
   <!-- Open Graph / Redes sociales -->
   <meta property="og:type" content="website">
@@ -40,6 +40,8 @@
   <link rel="stylesheet" href="assets/css/luatec-3d.css">
   <!-- Tienda, ficha de producto y carrito por WhatsApp -->
   <link rel="stylesheet" href="assets/css/tienda.css">
+  <!-- Portada a pantalla completa y paleta simple -->
+  <link rel="stylesheet" href="assets/css/portada.css">
 </head>
 <body>
 
@@ -92,35 +94,35 @@
 
   <main id="contenido">
 
-    <!-- ============ PORTADA (corta: la tienda es la protagonista) ============ -->
-    <section class="hero hero--tienda" id="inicio" aria-labelledby="heroTitle">
-      <div class="hero__inner">
-        <div class="hero__content">
-          <p class="eyebrow">Tienda de impresión 3D · Hecho en Argentina</p>
-          <h1 id="heroTitle" class="hero__title">Objetos impresos en 3D, <span class="hero__accent">listos para vos</span>.</h1>
-          <p class="hero__lead">Elegí tus productos, el color que más te guste y armá el carrito. Te llega el pedido escrito por WhatsApp y coordinamos pago y entrega. Sin registrarte y sin pagar en la web.</p>
-          <div class="hero__actions">
-            <a href="#tienda" class="btn btn--primary btn--lg">Ver la tienda</a>
-            <a href="#a-medida" class="btn btn--outline btn--lg">Pedir algo a medida</a>
-          </div>
-          <ul class="hero__beneficios">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Pedido directo por WhatsApp</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>Elegís el color</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Retiro o envío</li>
-          </ul>
-        </div>
-
-        <div class="hero__visual">
-          <!-- Burbuja de vidrio 3D (assets/js/luatec-3d.js) -->
-          <div class="glass3d" id="glass3d" aria-hidden="true">
-            <div class="glass3d__css"><span>LUATEC</span><i></i></div>
-            <span class="glass3d__tag glass3d__tag--top">PLA · 0.2MM</span>
-            <span class="glass3d__tag">IMPRESIÓN 3D · CAPA POR CAPA</span>
-          </div>
-          <!-- Producto nuevo/destacado: se completa solo desde productos.js -->
-          <button type="button" class="hero-dest" id="heroDestacado" hidden></button>
-        </div>
+    <!-- ============ PORTADA: pantalla completa con LUATEC gigante ============ -->
+    <!-- La burbuja de vidrio y la palabra se dibujan en assets/js/luatec-3d.js.
+         Para poner un video de fondo (impresora imprimiendo, se ve borroso):
+         completá videoPortada en assets/js/config.js -->
+    <section class="portada" id="inicio" aria-labelledby="heroTitle">
+      <div class="glass3d glass3d--full" id="glass3d" aria-hidden="true">
+        <div class="glass3d__css"><span>LUATEC</span><i></i></div>
       </div>
+
+      <div class="portada__arriba">
+        <span>Impresión 3D · Hecho en Argentina</span>
+        <span class="portada__tec">PLA · PETG · desde 0,1 mm</span>
+      </div>
+
+      <h1 id="heroTitle" class="sr-only">LUATEC, tienda de impresión 3D</h1>
+
+      <div class="portada__abajo">
+        <div class="portada__texto">
+          <p class="portada__lead">Objetos impresos en 3D, <strong>listos para vos</strong>.<span class="portada__lead-extra"> Armá tu carrito y te llega el pedido por WhatsApp.</span></p>
+          <div class="portada__acciones">
+            <a href="#tienda" class="btn btn--acento btn--lg">Ver la tienda</a>
+            <a href="#a-medida" class="btn btn--vidrio btn--lg"><span class="portada__largo">Pedir algo a medida</span><span class="portada__corto">A medida</span></a>
+          </div>
+        </div>
+        <!-- Producto nuevo/destacado: se completa solo desde productos.js -->
+        <button type="button" class="hero-dest" id="heroDestacado" hidden></button>
+      </div>
+
+      <a href="#tienda" class="portada__bajar" aria-label="Bajar a la tienda"><span></span></a>
     </section>
 
     <!-- ============ TIENDA ============ -->
@@ -128,7 +130,7 @@
       <div class="container-luatec">
         <div class="tienda__head">
           <div>
-            <p class="eyebrow">Tienda</p>
+            <p class="eyebrow"><span class="eyebrow__n">01</span>Tienda</p>
             <h2 id="tiendaTitle">Elegí, sumá al carrito y pedí por WhatsApp</h2>
           </div>
           <p class="tienda__cuenta" id="catalogoCuenta" aria-live="polite"></p>
@@ -166,7 +168,7 @@
     <section class="section section--navy" id="como-comprar" aria-labelledby="comoTitle">
       <div class="container-luatec">
         <div class="section__head section__head--center">
-          <p class="eyebrow">Cómo comprar</p>
+          <p class="eyebrow"><span class="eyebrow__n">02</span>Cómo comprar</p>
           <h2 id="comoTitle">Comprar es simple: en 3 pasos</h2>
         </div>
         <ol class="pasos">
@@ -197,7 +199,7 @@
       <div class="container-luatec">
         <div class="porque">
           <div class="porque__intro reveal">
-            <p class="eyebrow">Por qué LUATEC</p>
+            <p class="eyebrow"><span class="eyebrow__n">03</span>Por qué LUATEC</p>
             <h2 id="porqueTitle">Un taller de impresión 3D con trato cercano</h2>
             <p>Imprimimos cada pieza en nuestro taller de Ciudad Evita y la revisamos antes de entregarla. Si algo no está en la tienda, lo diseñamos para vos.</p>
           </div>
@@ -244,7 +246,7 @@
     <section class="section section--ice" aria-labelledby="testimoniosTitle">
       <div class="container-luatec">
         <div class="section__head section__head--center">
-          <p class="eyebrow">Testimonios</p>
+          <p class="eyebrow"><span class="eyebrow__n">04</span>Testimonios</p>
           <h2 id="testimoniosTitle">Lo que nos cuentan quienes ya compraron</h2>
         </div>
         <div class="row g-4">
@@ -277,7 +279,7 @@
       <div class="container-luatec">
         <div class="presu">
           <div class="presu__intro">
-            <p class="eyebrow">Pedidos a medida</p>
+            <p class="eyebrow"><span class="eyebrow__n">05</span>Pedidos a medida</p>
             <h2 id="presupuestoTitle">¿Tenés una idea que no está en la tienda?</h2>
             <p>Contanos qué necesitás y te respondemos en menos de 24 horas con el precio. Si tenés una foto, un dibujo o el archivo 3D, mandalo después por WhatsApp.</p>
             <ul class="layer-list">
@@ -345,7 +347,7 @@
     <section class="section section--ice" id="preguntas" aria-labelledby="faqTitle">
       <div class="container-luatec faq">
         <div class="section__head section__head--center">
-          <p class="eyebrow">Preguntas frecuentes</p>
+          <p class="eyebrow"><span class="eyebrow__n">06</span>Preguntas frecuentes</p>
           <h2 id="faqTitle">Todo lo que tenés que saber</h2>
         </div>
         <details class="faq__item">

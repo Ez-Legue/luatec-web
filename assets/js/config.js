@@ -26,5 +26,11 @@ window.LUATEC_CONFIG = {
 
   // Opcional: si ponés un mail, el formulario "A medida" también te manda copia ahí.
   // Dejalo vacío ("") para recibir todo solo por WhatsApp.
-  emailPedidos: "luatecindustries@gmail.com"
+  emailPedidos: "luatecindustries@gmail.com",
+
+  // Opcional: video de fondo de la portada (por ej. la impresora imprimiendo).
+  // Subí el video a la carpeta assets/video/ y poné acá el nombre, ej: "assets/video/imprimiendo.mp4".
+  // Se ve borroso detrás de LUATEC. Ideal: MP4 corto (10-20 s), sin sonido, menos de 5 MB.
+  // Dejalo vacío ("") para usar solo el fondo azul.
+  videoPortada: ""
 };
