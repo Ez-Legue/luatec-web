@@ -23,7 +23,7 @@
                      Dejalo vacío [] si el producto no se elige por color
                      (en los personalizados los colores se charlan por WhatsApp).
      vistaPrevia   → Opcional. Dibujo en vivo con lo que escribe el cliente:
-                     "letra", "nacimiento", "cartel" o "topper"
+                     "nombre3d" (letras y toppers), "nacimiento" o "cartel"
      modelos       → Opcional. Modelos para elegir, con dibujo o foto:
                      [{ nombre: "Cilindro", foto: "croquis/lampara-cilindro.svg" }]
                      También sirve para medidas con precio:
@@ -92,26 +92,28 @@ window.LUATEC_PRODUCTOS = [
     visible: true
   },
   {
-    nombre: "Letra gigante con nombre para el cuarto",
+    nombre: "Nombres y letras en 3D",
     categoria: "Personalizados",
     ilustrativa: true,
-    descripcion: "Una inicial grande con el nombre encima. Podés pedir: para el cuarto de los chicos, nombres para colgar en la pared, centros de mesa o carteles para cumpleaños.",
+    descripcion: "Tu nombre o tu inicial en 3D, para el cuarto, la pared, la mesa o la torta del cumple. Elegí el modelo, escribí el nombre y mirá cómo queda.",
     material: "PLA · colores a elección",
-    medidas: "Aprox. 15 cm",
+    medidas: "Letras de 10 a 40 cm · toppers de 15 cm",
     precio: null,
     desde: false,
-    fotos: ["letrero.jpg"],
+    fotos: ["letrero.jpg", "topper.svg"],
     colores: [],
-    vistaPrevia: "letra",
+    vistaPrevia: "nombre3d",
     modelos: [
       { nombre: "Letra sola", foto: "croquis/letra-sola.svg" },
       { nombre: "Nombre completo", foto: "croquis/letra-nombre.svg" },
-      { nombre: "Letra + nombre", foto: "croquis/letra-combo.svg" }
+      { nombre: "Letra + nombre", foto: "croquis/letra-combo.svg" },
+      { nombre: "Topper nombre + edad", foto: "croquis/topper-nombre.svg" },
+      { nombre: "Topper número", foto: "croquis/topper-numero.svg" },
+      { nombre: "Topper frase", foto: "croquis/topper-estrellas.svg" }
     ],
     personalizable: true,
-    ejemplo: "Ej: J · Jessica",
     pideFoto: false,
-    nuevo: false,
+    nuevo: true,
     destacado: false,
     visible: true
   },
@@ -161,30 +163,6 @@ window.LUATEC_PRODUCTOS = [
     ],
     personalizable: true,
     ejemplo: "Ej: Mila · 12/05 · 07:42 · 3,180 kg · 51 cm",
-    pideFoto: false,
-    nuevo: true,
-    destacado: false,
-    visible: true
-  },
-  {
-    nombre: "Topper de torta con nombre y edad",
-    categoria: "Personalizados",
-    ilustrativa: true,
-    descripcion: "Para decorar la torta del cumple. Podés pedir: con nombre y edad, con el personaje o tema de la fiesta, o un \"Feliz cumple\" elegante en dorado.",
-    material: "PLA · colores a elección",
-    medidas: "Aprox. 15 cm de ancho",
-    precio: null,
-    desde: false,
-    fotos: ["topper.svg"],
-    colores: [],
-    vistaPrevia: "topper",
-    modelos: [
-      { nombre: "Nombre + edad", foto: "croquis/topper-nombre.svg" },
-      { nombre: "Número grande", foto: "croquis/topper-numero.svg" },
-      { nombre: "Frase con estrellas", foto: "croquis/topper-estrellas.svg" }
-    ],
-    personalizable: true,
-    ejemplo: "Ej: Leon 5, tema dinosaurios",
     pideFoto: false,
     nuevo: true,
     destacado: false,

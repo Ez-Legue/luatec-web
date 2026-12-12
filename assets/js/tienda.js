@@ -18,7 +18,10 @@
 
   // ---------- Productos ----------
   var CAMPOS_VISTA = {
-    letra: [{ k: 'nombre', l: 'Nombre', ej: 'Sofi', max: 14 }],
+    nombre3d: [
+      { k: 'nombre', l: 'Nombre o frase', ej: 'Sofi', max: 20 },
+      { k: 'num', l: 'Edad o número (para topper)', ej: '5', max: 3 }
+    ],
     nacimiento: [
       { k: 'nombre', l: 'Nombre del bebé', ej: 'Mila', max: 14 },
       { k: 'fecha', l: 'Fecha', ej: '14/10/2026', max: 12 },
@@ -29,10 +32,6 @@
     cartel: [
       { k: 'nombre', l: 'Texto principal', ej: 'Taller de Sofi', max: 22 },
       { k: 'sub', l: 'Texto chico (opcional)', ej: 'Hecho a mano', max: 26 }
-    ],
-    topper: [
-      { k: 'nombre', l: 'Nombre o frase', ej: 'Feliz cumple Sofi', max: 20 },
-      { k: 'num', l: 'Edad o número', ej: '5', max: 3 }
     ]
   };
   var FUENTES = [
@@ -63,7 +62,7 @@
         ejemplo: p.ejemplo || '',
         nombreColor: p.nombreColor || 'Color',
         fotosColor: p.fotosColor || {},
-        vistaPrevia: ['letra', 'nacimiento', 'cartel', 'topper'].indexOf(p.vistaPrevia) !== -1 ? p.vistaPrevia : '',
+        vistaPrevia: ['nombre3d', 'nacimiento', 'cartel'].indexOf(p.vistaPrevia) !== -1 ? p.vistaPrevia : '',
         modelos: Array.isArray(p.modelos) ? p.modelos.filter(function (m) { return m && m.nombre; }) : [],
         nuevo: !!p.nuevo,
         destacado: !!p.destacado
@@ -867,7 +866,8 @@
     var s = '', m = modelo || '';
     var nombre = d._nombre;
 
-    if (p.vistaPrevia === 'nacimiento') {
+    var tipo = p.vistaPrevia === 'nombre3d' ? (m.indexOf('Topper') === 0 ? 'topper' : 'letra') : p.vistaPrevia;
+    if (tipo === 'nacimiento') {
       var datos1 = [d._fecha, d._hora].join('  ·  '), datos2 = [d._peso, d._medida].join('  ·  ');
       if (m === 'Nube') {
         s += '<path d="M70 150 Q44 150 44 126 Q44 100 72 102 Q76 70 112 72 Q130 44 164 58 Q202 52 208 90 Q240 92 238 122 Q236 150 208 150Z" fill="#fff" stroke="#bcd7f5" stroke-width="5"/>' +
@@ -885,7 +885,7 @@
           t(150, 92, tam(nombre, 190, 50), nombre, NAV, ' stroke="#fff" stroke-width="6" paint-order="stroke"');
       }
       s += base(40, 220, 166) + chico(150, 190, 12, datos1) + chico(150, 207, 12, datos2);
-    } else if (p.vistaPrevia === 'letra') {
+    } else if (tipo === 'letra') {
       var ini = nombre.charAt(0).toUpperCase();
       if (m === 'Letra sola') {
         s += t(150, 112, 170, ini, '#a9dcc8', ' stroke="' + NAV + '" stroke-width="3"') + base(80, 140, 196);
@@ -894,7 +894,7 @@
       } else {
         s += t(150, 108, tam(nombre, 260, 90), nombre, '#f4b6c8', ' stroke="' + NAV + '" stroke-width="2.5"') + base(30, 240, 196);
       }
-    } else if (p.vistaPrevia === 'cartel') {
+    } else if (tipo === 'cartel') {
       var sub = d.sub;
       if (m.indexOf('Para la puerta') === 0) {
         s += '<rect x="30" y="0" width="240" height="220" fill="#e6dccb"/><rect x="40" y="10" width="220" height="210" rx="4" fill="none" stroke="#cbbda5" stroke-width="2"/>' +
@@ -909,12 +909,12 @@
         s += '<rect x="16" y="46" width="268" height="128" rx="14" fill="#020D5C"/><rect x="26" y="56" width="248" height="108" rx="8" fill="none" stroke="#6FA8FF" stroke-width="2"/>' +
           t(150, sub ? 100 : 110, tam(nombre, 230, 46), nombre, '#fff') + (sub ? chico(150, 140, 15, sub, '#a8bcff') : '');
       }
-    } else if (p.vistaPrevia === 'topper') {
+    } else if (tipo === 'topper') {
       var oro = 'url(#oro)', num = d._num;
       s += '<defs><linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a67c1a"/><stop offset=".5" stop-color="#f1d27a"/><stop offset="1" stop-color="#b88c22"/></linearGradient></defs>';
-      if (m === 'Número grande') {
+      if (m === 'Topper número') {
         s += t(150, 100, 150, num, oro) + t(150, 172, tam(nombre, 200, 24), nombre, NAV);
-      } else if (m === 'Frase con estrellas') {
+      } else if (m === 'Topper frase') {
         s += estrella(70, 44, 16, oro) + estrella(150, 30, 11, oro) + estrella(230, 44, 16, oro) +
           t(150, 104, tam(nombre + ' ' + num, 270, 44), nombre + (d.num ? ' ' + num : ''), oro);
       } else {
