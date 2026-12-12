@@ -22,11 +22,10 @@ luatec-web-3d/
 │   │   └── tienda.css          ← Tienda, ficha de producto y carrito
 │   └── js/
 │       ├── main.js             ← Menú del celular y animaciones al bajar
-│       ├── luatec-3d.js        ← La burbuja de vidrio 3D del inicio
+│       ├── portada-impresion.js ← LUATEC impreso capa por capa en la portada
 │       ├── config.js           ← ★ Tu WhatsApp y tu dirección
 │       ├── tienda.js           ← Arma la tienda y el carrito solos (no hace falta tocarlo)
 │       ├── presupuesto.js      ← Formulario "A medida"
-│       └── vendor/three.min.js ← Motor 3D (no tocar)
 ├── musica/
 │   ├── canciones.js            ← La lista de temas del reproductor
 │   ├── luatec-lofi.mp3         ← "Tarde tranquila" (lo-fi)
@@ -111,7 +110,8 @@ Poné una **coma** después del `}` del último producto y pegá el bloque nuevo
 - **Música:** el reproductor de abajo a la izquierda tiene un botón para reproducir o pausar, uno (☰) para elegir el tema de una lista y otro (⏭) para pasar al siguiente. Nunca arranca solo. Los cinco temas que vienen (lo-fi, jazz, pop, techno y ambiente) son originales, hechos para LUATEC, así que no tienen derechos de autor de terceros.
 - **Agregar una canción:** copiá el MP3 en la carpeta `musica/` (nombre sin espacios ni tildes) y sumá una línea en `musica/canciones.js`, por ejemplo: `{ titulo: "Mi tema", estilo: "Rock", archivo: "mi-tema.mp3" },`
 - **Cambiar el logo:** reemplazá `assets/img/logo.png` (y `logo-blanco.png` para el pie) por los nuevos, con el mismo nombre.
-- **Cambiar la palabra detrás de la burbuja 3D:** en `assets/js/luatec-3d.js`, línea `var TEXTO_FONDO = 'LUATEC';`.
+- **Cambiar la palabra o la velocidad de la portada:** en `assets/js/portada-impresion.js`, líneas `var TEXTO = 'LUATEC';` y `var SEGUNDOS = 6.5;`.
+- **Video de fondo en la portada:** subí el MP4 a `assets/video/` y poné su ruta en `videoPortada` dentro de `assets/js/config.js`.
 
 ## 5. Si algo no aparece
 

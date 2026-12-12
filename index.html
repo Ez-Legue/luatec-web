@@ -29,8 +29,7 @@
   <!-- Preconexiones para performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-
+  
   <!-- Tipografías -->
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
@@ -95,12 +94,13 @@
   <main id="contenido">
 
     <!-- ============ PORTADA: pantalla completa con LUATEC gigante ============ -->
-    <!-- La burbuja de vidrio y la palabra se dibujan en assets/js/luatec-3d.js.
+    <!-- La palabra se "imprime" capa por capa en assets/js/portada-impresion.js.
          Para poner un video de fondo (impresora imprimiendo, se ve borroso):
          completá videoPortada en assets/js/config.js -->
     <section class="portada" id="inicio" aria-labelledby="heroTitle">
-      <div class="glass3d glass3d--full" id="glass3d" aria-hidden="true">
-        <div class="glass3d__css"><span>LUATEC</span><i></i></div>
+      <!-- LUATEC se imprime capa por capa (assets/js/portada-impresion.js) -->
+      <div class="impresion" id="impresion" aria-hidden="true">
+        <span class="impresion__texto">LUATEC</span>
       </div>
 
       <div class="portada__arriba">
@@ -459,8 +459,7 @@
   <!-- Tienda: lista de productos y carrito por WhatsApp -->
   <script src="productos/productos.js" defer></script>
   <script src="assets/js/tienda.js" defer></script>
-  <!-- Three.js (motor 3D) y efecto vidrio -->
-  <script src="assets/js/vendor/three.min.js" defer></script>
-  <script src="assets/js/luatec-3d.js" defer></script>
+  <!-- Portada: LUATEC impreso capa por capa -->
+  <script src="assets/js/portada-impresion.js" defer></script>
 </body>
 </html>
