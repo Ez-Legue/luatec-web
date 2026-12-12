@@ -199,7 +199,7 @@ window.LUATEC_PRODUCTOS = [
     vistaPrevia: "cartel",
     modelos: [
       { nombre: "Rectangular", foto: "croquis/cartel-rect.svg" },
-      { nombre: "Para la puerta", foto: "croquis/cartel-puerta.svg" },
+      { nombre: "Para la puerta (doble faz)", foto: "croquis/cartel-puerta.svg" },
       { nombre: "Logo redondo", foto: "croquis/cartel-logo.svg" }
     ],
     personalizable: true,

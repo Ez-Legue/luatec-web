@@ -815,10 +815,12 @@
       }
     } else if (p.vistaPrevia === 'cartel') {
       var sub = d.sub;
-      if (m === 'Para la puerta') {
-        s += '<path d="M80 64 L150 20 L220 64" fill="none" stroke="#a0703c" stroke-width="3"/><circle cx="150" cy="20" r="5" fill="#555B70"/>' +
-          '<rect x="40" y="64" width="220" height="120" rx="26" fill="#020D5C"/>' +
-          t(150, sub ? 112 : 124, tam(nombre, 190, 40), nombre, '#fff') + (sub ? chico(150, 152, 14, sub, '#a8bcff') : '');
+      if (m.indexOf('Para la puerta') === 0) {
+        s += '<rect x="30" y="0" width="240" height="220" fill="#e6dccb"/><rect x="40" y="10" width="220" height="210" rx="4" fill="none" stroke="#cbbda5" stroke-width="2"/>' +
+          '<circle cx="236" cy="150" r="7" fill="#b8a27a"/>' +
+          '<rect x="60" y="44" width="180" height="100" rx="22" fill="#020D5C"/>' +
+          t(150, sub ? 86 : 96, tam(nombre, 160, 36), nombre, '#fff') + (sub ? chico(150, 120, 13, sub, '#a8bcff') : '') +
+          chico(150, 176, 11, 'Se pega con doble faz', '#7a6a4f');
       } else if (m === 'Logo redondo') {
         s += '<circle cx="150" cy="104" r="90" fill="#020D5C"/><circle cx="150" cy="104" r="78" fill="none" stroke="#6FA8FF" stroke-width="2" stroke-dasharray="4 6"/>' +
           estrella(150, 62, 16, '#6FA8FF') + t(150, sub ? 108 : 114, tam(nombre, 130, 32), nombre, '#fff') + (sub ? chico(150, 142, 12, sub, '#a8bcff') : '');
