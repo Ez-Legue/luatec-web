@@ -193,6 +193,17 @@
       '</article>';
   }
 
+  // Tarjetas que entran animadas cuando se ven en pantalla
+  function animarEntrada(el) {
+    if (!el || !('IntersectionObserver' in window)) return;
+    el.classList.add('entra');
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { el.classList.add('is-dentro'); obs.disconnect(); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    obs.observe(el);
+  }
+  animarEntrada(grilla);
+
   // ---------- Personalizá lo tuyo ----------
   var persoGrid = document.getElementById('personalizaGrid');
   if (persoGrid) {
@@ -207,6 +218,7 @@
     '<a class="perso-card perso-card--otro" href="#a-medida"><span class="perso-card__icono">✎</span>' +
       '<span class="perso-card__body"><strong>¿Tenés otra idea o un archivo 3D?</strong>' +
       '<span class="perso-card__cta">Contanos y lo diseñamos →</span></span></a>';
+    animarEntrada(persoGrid);
     persoGrid.addEventListener('click', function (e) {
       var b = e.target.closest('[data-ficha-perso]');
       if (b) abrirFicha(b.getAttribute('data-ficha-perso'));

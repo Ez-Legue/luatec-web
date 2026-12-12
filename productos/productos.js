@@ -119,7 +119,7 @@ window.LUATEC_PRODUCTOS = [
     nombre: "Rompecabezas con tu foto",
     categoria: "Personalizados",
     ilustrativa: true,
-    descripcion: "Tu foto convertida en un rompecabezas impreso en 3D. Podés pedir: forma de corazón, estrella, cuadrado o la silueta de tu mascota.",
+    descripcion: "Tu foto convertida en un rompecabezas impreso en 3D. Podés pedir: forma de corazón, círculo, estrella, cuadrado o hexágono.",
     material: "PLA multicolor",
     medidas: "",
     precio: null,
@@ -132,7 +132,7 @@ window.LUATEC_PRODUCTOS = [
       { nombre: "Círculo", foto: "croquis/rompe-circulo.svg" },
       { nombre: "Cuadrado", foto: "croquis/rompe-cuadrado.svg" },
       { nombre: "Estrella", foto: "croquis/rompe-estrella.svg" },
-      { nombre: "Silueta de tu mascota", foto: "croquis/rompe-mascota.svg" }
+      { nombre: "Hexágono", foto: "croquis/rompe-hexagono.svg" }
     ],
     personalizable: true,
     ejemplo: "Ej: unas 30 piezas, para regalar",

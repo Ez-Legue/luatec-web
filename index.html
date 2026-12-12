@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="assets/css/tienda.css">
   <!-- Portada a pantalla completa y paleta simple -->
   <link rel="stylesheet" href="assets/css/portada.css">
+  <link rel="stylesheet" href="assets/css/vida.css">
 </head>
 <body>
 
@@ -127,6 +128,9 @@
       <a href="#tienda" class="portada__bajar" aria-label="Bajar a la tienda"><span></span></a>
     </section>
 
+    <!-- Cinta en movimiento -->
+    <div class="cinta" aria-hidden="true"><div class="cinta__pista"><span>Impresión 3D</span><i aria-hidden="true">✦</i><span>Personalizados</span><i aria-hidden="true">✦</i><span>Con tu nombre</span><i aria-hidden="true">✦</i><span>Con tu foto</span><i aria-hidden="true">✦</i><span>Regalos únicos</span><i aria-hidden="true">✦</i><span>Hecho en Argentina</span><i aria-hidden="true">✦</i><span>PLA · PETG</span><i aria-hidden="true">✦</i><span>Capa por capa</span><i aria-hidden="true">✦</i><span>Impresión 3D</span><i aria-hidden="true">✦</i><span>Personalizados</span><i aria-hidden="true">✦</i><span>Con tu nombre</span><i aria-hidden="true">✦</i><span>Con tu foto</span><i aria-hidden="true">✦</i><span>Regalos únicos</span><i aria-hidden="true">✦</i><span>Hecho en Argentina</span><i aria-hidden="true">✦</i><span>PLA · PETG</span><i aria-hidden="true">✦</i><span>Capa por capa</span><i aria-hidden="true">✦</i></div></div>
+
     <!-- ============ TIENDA ============ -->
     <section class="tienda" id="tienda" aria-labelledby="tiendaTitle">
       <div class="container-luatec">
@@ -183,6 +187,7 @@
         <!-- Se llena solo con los productos de la categoría "Personalizados" -->
         <div class="perso__grid" id="personalizaGrid"></div>
       </div>
+      <div class="perso__capas" aria-hidden="true"></div>
     </section>
 
     <!-- ============ CÓMO COMPRAR ============ -->

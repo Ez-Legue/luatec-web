@@ -1,0 +1,64 @@
+/* =========================================================
+   LUATEC · Vida: color, textura y movimiento
+   (fondos con capas de impresión, cinta, entradas animadas)
+   ========================================================= */
+
+/* ---------- Cinta en movimiento ---------- */
+.cinta { overflow: hidden; background: var(--acento, #2F6BFF); color: #fff; border-block: 1px solid rgba(255,255,255,.15); }
+.cinta__pista { display: flex; align-items: center; gap: 28px; width: max-content; padding: 14px 0; animation: cinta 38s linear infinite; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+.cinta__pista i { font-style: normal; color: #cfe0ff; font-size: 12px; }
+@keyframes cinta { to { transform: translateX(-50%); } }
+
+/* ---------- Tienda: cama de impresión ---------- */
+.tienda { position: relative; isolation: isolate;
+  background:
+    radial-gradient(900px 420px at 90% -5%, rgba(47,107,255,.16), transparent 60%),
+    radial-gradient(700px 380px at -5% 35%, rgba(111,168,255,.18), transparent 60%),
+    linear-gradient(180deg, #eef2fc 0%, #f7f9ff 55%, #eef2fc 100%); }
+.tienda::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(2,13,92,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(2,13,92,.05) 1px, transparent 1px);
+  background-size: 44px 44px; mask-image: linear-gradient(180deg, #000, transparent 85%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); }
+.tienda .prod { box-shadow: 0 10px 30px -18px rgba(2,13,92,.35); }
+.tienda .prod:hover { box-shadow: 0 24px 50px -20px rgba(47,107,255,.55); }
+.tienda__extra { background: #fff; box-shadow: 0 12px 30px -20px rgba(2,13,92,.3); }
+
+/* ---------- Personalizá: noche con luces ---------- */
+.perso { position: relative; isolation: isolate; overflow: hidden; background: #030726; color: #d6def5; }
+.perso::before, .perso::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none; }
+.perso::before { width: 520px; height: 520px; left: -140px; top: -120px; background: #2F6BFF; animation: flotar 16s ease-in-out infinite alternate; }
+.perso::after { width: 460px; height: 460px; right: -120px; bottom: -160px; background: #7b4fbf; animation: flotar 19s ease-in-out infinite alternate-reverse; }
+@keyframes flotar { from { transform: translate(0, 0) scale(1); } to { transform: translate(120px, 80px) scale(1.15); } }
+.perso h2 { color: #fff; }
+.perso .eyebrow { color: var(--glow, #6FA8FF); }
+.perso .eyebrow__n { background: #fff; color: #020D5C; }
+.perso__pasos { color: #d6def5; }
+.perso .perso-card { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); backdrop-filter: blur(6px); }
+.perso .perso-card__body strong { color: #fff; }
+.perso .perso-card__cta { color: var(--glow, #6FA8FF); }
+.perso .perso-card:hover { box-shadow: 0 0 0 1px rgba(111,168,255,.6), 0 24px 60px -20px rgba(47,107,255,.8); }
+.perso .perso-card--otro { background: linear-gradient(135deg, #2F6BFF, #020D5C); border-color: transparent; }
+/* Capas que se imprimen en el borde de abajo */
+.perso .container-luatec { position: relative; }
+.perso__capas { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(111,168,255,.18) 0 3px, transparent 3px 9px);
+  mask-image: linear-gradient(0deg, #000, transparent); -webkit-mask-image: linear-gradient(0deg, #000, transparent);
+  animation: capas 6s linear infinite; }
+@keyframes capas { from { background-position: 0 0; } to { background-position: 0 -90px; } }
+
+/* ---------- Entradas animadas de tarjetas ---------- */
+.js .entra > * { opacity: 0; transform: translateY(26px) scale(.97); }
+.js .entra.is-dentro > * { opacity: 1; transform: none; transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: calc(min(var(--i, 0), 12) * 60ms); }
+
+/* ---------- Secciones de abajo ---------- */
+.section--ice { position: relative; isolation: isolate; overflow: hidden;
+  background: radial-gradient(800px 400px at 100% 0%, rgba(47,107,255,.12), transparent 60%), radial-gradient(700px 360px at 0% 100%, rgba(123,79,191,.10), transparent 60%), #eef2fc; }
+.section--navy { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(900px 500px at 50% -10%, rgba(47,107,255,.35), transparent 60%), #020D5C; }
+.section--navy::after { content: ""; position: absolute; inset: auto 0 0 0; height: 120px; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(111,168,255,.14) 0 3px, transparent 3px 9px);
+  mask-image: linear-gradient(0deg, #000, transparent); -webkit-mask-image: linear-gradient(0deg, #000, transparent); animation: capas 6s linear infinite; }
+#nosotros { background: linear-gradient(180deg, #fff, #f3f6ff); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cinta__pista, .perso::before, .perso::after, .perso__capas, .section--navy::after { animation: none; }
+  .js .entra > * { opacity: 1; transform: none; }
+}

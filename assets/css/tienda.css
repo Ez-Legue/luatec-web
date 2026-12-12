@@ -429,7 +429,7 @@
 }
 
 /* ---------- Cómo comprar ---------- */
-.fpasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .paso {
   padding: 28px; border-radius: var(--radius);
   background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
