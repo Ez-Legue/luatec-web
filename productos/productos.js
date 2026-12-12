@@ -139,7 +139,7 @@ window.LUATEC_PRODUCTOS = [
     pideFoto: true,
     nuevo: false,
     destacado: false,
-    visible: true
+    visible: false
   },
   {
     nombre: "Placa de nacimiento para bebé",
