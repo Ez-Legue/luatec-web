@@ -324,7 +324,32 @@
     var colorNombre = fichaCont.querySelector('#fichaColorNombre');
     var lienzo = fichaCont.querySelector('#vistaLienzo');
     if (p.categoria === PERSO) armarPasos(p, sel, error);
-    function redibujar() { if (lienzo) lienzo.innerHTML = dibujoVista(p, sel.modelo || (p.modelos[0] && p.modelos[0].nombre), datosVista(fichaCont, p), sel.foto); }
+    sel.ajuste = { z: 1, x: 0, y: 0 };
+    function redibujar() {
+      if (!lienzo) return;
+      var dv = datosVista(fichaCont, p);
+      dv.ajuste = sel.ajuste;
+      lienzo.innerHTML = dibujoVista(p, sel.modelo || (p.modelos[0] && p.modelos[0].nombre), dv, sel.foto);
+    }
+    var ajuste = fichaCont.querySelector('#vistaAjuste');
+    if (ajuste) {
+      ajuste.querySelector('input').addEventListener('input', function () { sel.ajuste.z = Number(this.value); redibujar(); });
+      ajuste.querySelector('button').addEventListener('click', function () { sel.ajuste = { z: 1, x: 0, y: 0 }; ajuste.querySelector('input').value = 1; redibujar(); });
+      // Mover la foto arrastrando (mouse o dedo)
+      var arr = null;
+      lienzo.addEventListener('pointerdown', function (e) {
+        if (!sel.foto) return;
+        arr = { x: e.clientX, y: e.clientY, ox: sel.ajuste.x, oy: sel.ajuste.y, k: 300 / lienzo.querySelector('svg').getBoundingClientRect().width };
+        lienzo.setPointerCapture(e.pointerId);
+      });
+      lienzo.addEventListener('pointermove', function (e) {
+        if (!arr) return;
+        sel.ajuste.x = arr.ox + (e.clientX - arr.x) * arr.k;
+        sel.ajuste.y = arr.oy + (e.clientY - arr.y) * arr.k;
+        redibujar();
+      });
+      ['pointerup', 'pointercancel'].forEach(function (t) { lienzo.addEventListener(t, function () { arr = null; }); });
+    }
     var subeFoto = fichaCont.querySelector('#subeFoto');
     if (subeFoto) subeFoto.addEventListener('change', function () {
       var f = subeFoto.files && subeFoto.files[0];
@@ -333,6 +358,7 @@
         sel.foto = url;
         var mini = fichaCont.querySelector('#subeFotoMini');
         mini.src = url; mini.hidden = false;
+        if (ajuste) { ajuste.hidden = false; lienzo.classList.add('vista__lienzo--mover'); }
         fichaCont.querySelector('#subeFotoTxt').textContent = 'Cambiar foto';
         redibujar();
       });
@@ -826,6 +852,10 @@
     return '<div class="vista">' +
       '<p class="vista__titulo">Así quedaría <em>(dibujo aproximado)</em></p>' +
       '<div class="vista__lienzo" id="vistaLienzo"></div>' +
+      (!campos.length ? '<div class="vista__ajuste" id="vistaAjuste" hidden>' +
+        '<label><span>Achicar / agrandar</span><input type="range" min="0.6" max="3" step="0.02" value="1"></label>' +
+        '<button type="button" class="vista__centrar">Centrar</button>' +
+        '<p>Arrastrá la foto con el dedo o el mouse para acomodarla.</p></div>' : '') +
       (campos.length ? '<div class="vista__fuentes" role="radiogroup" aria-label="Tipo de letra">' + FUENTES.map(function (f, i) {
         return '<label class="vista__fuente"><input type="radio" name="vistaFuente" value="' + i + '"' + (i === 0 ? ' checked' : '') + '>' +
           '<span style="font-family:' + f.f.replace(/'/g, '&#39;') + ';font-weight:' + f.w + '">' + f.n + '</span></label>';
@@ -855,6 +885,28 @@
   }
 
   function tam(txt, ancho, max) { return Math.min(max, ancho / Math.max(1, String(txt).length * 0.62)); }
+
+  // Cortes de rompecabezas con encastres (cols x filas sobre 300 x 220)
+  function cortesRompe(cols, filas) {
+    var W = 300, H = 220, cw = W / cols, ch = H / filas, d = '', k = 0;
+    function borde(x0, y0, x1, y1, signo) {
+      // tramo recto, encastre redondo y tramo recto (vertical u horizontal)
+      var vx = x1 - x0, vy = y1 - y0, nx = -vy, ny = vx, L = Math.sqrt(vx * vx + vy * vy);
+      nx = nx / L * signo; ny = ny / L * signo;
+      var P = function (t, n) { return (x0 + vx * t + nx * L * n).toFixed(1) + ' ' + (y0 + vy * t + ny * L * n).toFixed(1); };
+      return ' L' + P(0.36, 0) + ' C' + P(0.42, 0.04) + ' ' + P(0.3, 0.26) + ' ' + P(0.5, 0.26) +
+        ' C' + P(0.7, 0.26) + ' ' + P(0.58, 0.04) + ' ' + P(0.64, 0) + ' L' + P(1, 0);
+    }
+    for (var c = 1; c < cols; c++) {
+      d += 'M' + (c * cw).toFixed(1) + ' 0';
+      for (var r = 0; r < filas; r++) d += borde(c * cw, r * ch, c * cw, (r + 1) * ch, (k++ % 3 === 0 ? -1 : 1) * ((c + r) % 2 ? 1 : -1));
+    }
+    for (var f = 1; f < filas; f++) {
+      d += ' M0 ' + (f * ch).toFixed(1);
+      for (var q = 0; q < cols; q++) d += borde(q * cw, f * ch, (q + 1) * cw, f * ch, (k++ % 3 === 0 ? -1 : 1) * ((f + q) % 2 ? -1 : 1));
+    }
+    return d;
+  }
 
   function dibujoVista(p, modelo, d, foto) {
     var F = FUENTES[d.fuente], NAV = '#020D5C';
@@ -893,10 +945,16 @@
           '<radialGradient id="vLuz" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>' : '') +
         '</defs>';
       if (lito) s += '<rect width="300" height="220" fill="url(#vLuz)"/>';
-      s += '<image href="' + esc(img) + '" x="20" y="0" width="260" height="220" preserveAspectRatio="xMidYMid slice" clip-path="url(#vForma)"' + (lito ? ' filter="url(#vLito)"' : '') + '/>';
+      var z = (d.ajuste && d.ajuste.z) || 1, W = 260 * z, H = 220 * z;
+      var ix = 150 - W / 2 + ((d.ajuste && d.ajuste.x) || 0), iy = 110 - H / 2 + ((d.ajuste && d.ajuste.y) || 0);
+      s += '<g clip-path="url(#vForma)"><image href="' + esc(img) + '" x="' + ix.toFixed(1) + '" y="' + iy.toFixed(1) + '" width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" preserveAspectRatio="xMidYMid slice"' + (lito ? ' filter="url(#vLito)"' : '') + '/></g>';
       if (m === 'Cubo 4 fotos') s += '<path d="M150 20 V180 M70 100 H230" stroke="#fff8e8" stroke-width="3"/>';
-      if (!lito) s += '<g clip-path="url(#vForma)" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2">' +
-        '<path d="M100 0 v40 q12 0 12 12 t-12 12 v60 q-12 0 -12 12 t12 12 v80 M200 0 v60 q-12 0 -12 12 t12 12 v50 q12 0 12 12 t-12 12 v80 M0 75 h40 q0 -12 12 -12 t12 12 h120 q0 12 12 12 t12 -12 h100 M0 150 h60 q0 12 12 12 t12 -12 h130 q0 -12 12 -12 t12 12 h80"/></g>';
+      if (!lito) {
+        var cortes = cortesRompe(6, 5);
+        s += '<g clip-path="url(#vForma)" fill="none" stroke-linejoin="round">' +
+          '<path d="' + cortes + '" stroke="rgba(0,0,0,.28)" stroke-width="2.2"/>' +
+          '<path d="' + cortes + '" stroke="rgba(255,255,255,.55)" stroke-width="1" transform="translate(.8 .8)"/></g>';
+      }
       s += '<g fill="none" stroke="' + (lito ? '#e9dcc0' : '#fff') + '" stroke-width="4">' + forma.replace('/>', ' fill="none"/>') + '</g>';
       if (lito && m !== 'Marco con pie') s += '<rect x="100" y="198" width="100" height="14" rx="4" fill="#3a3a40"/>';
       if (m === 'Marco con pie') s += '<path d="M110 164 L96 210 M190 164 L204 210" stroke="#3a3a40" stroke-width="5"/>';
