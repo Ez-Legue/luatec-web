@@ -32,9 +32,10 @@
 
 window.LUATEC_PRODUCTOS = [
   {
-    nombre: "Creá tu estatua",
+    nombre: "Estatua o busto con tu foto",
     categoria: "Personalizados",
-    descripcion: "Mandanos una foto y la convertimos en una estatua impresa en 3D: busto o cuerpo entero. Te mostramos la vista previa antes de imprimir.",
+    ilustrativa: true,
+    descripcion: "Mandanos una foto y la convertimos en una figura impresa en 3D. Podés pedir: busto, cuerpo entero, con tu mascota, de pareja o de toda la familia. Te mostramos la vista previa antes de imprimir.",
     material: "PLA · terminación mate",
     medidas: "De 10 a 20 cm de alto",
     precio: null,
@@ -49,9 +50,10 @@ window.LUATEC_PRODUCTOS = [
     visible: true
   },
   {
-    nombre: "Lámpara litofanía con tu foto",
+    nombre: "Lámpara que muestra tu foto al prenderla",
     categoria: "Personalizados",
-    descripcion: "Apagada parece un relieve blanco; prendida aparece tu foto iluminada. Un regalo que emociona.",
+    ilustrativa: true,
+    descripcion: "Apagada parece un relieve blanco; prendida aparece tu foto iluminada (litofanía). Podés pedir: cilindro, cubo con 4 fotos, corazón o luna. Un regalo que emociona.",
     material: "PLA blanco · LED cálido",
     medidas: "",
     precio: null,
@@ -65,9 +67,10 @@ window.LUATEC_PRODUCTOS = [
     visible: true
   },
   {
-    nombre: "Letrero con inicial y nombre",
+    nombre: "Letra gigante con nombre para el cuarto",
     categoria: "Personalizados",
-    descripcion: "Una inicial grande con el nombre encima, para el cuarto de los chicos, un escritorio o un evento.",
+    ilustrativa: true,
+    descripcion: "Una inicial grande con el nombre encima. Podés pedir: para el cuarto de los chicos, nombres para colgar en la pared, centros de mesa o carteles para cumpleaños.",
     material: "PLA · 2 colores",
     medidas: "Aprox. 15 cm",
     precio: null,
@@ -84,7 +87,8 @@ window.LUATEC_PRODUCTOS = [
   {
     nombre: "Rompecabezas con tu foto",
     categoria: "Personalizados",
-    descripcion: "Tu foto convertida en un rompecabezas impreso en 3D, en forma de corazón, estrella o cuadrado.",
+    ilustrativa: true,
+    descripcion: "Tu foto convertida en un rompecabezas impreso en 3D. Podés pedir: forma de corazón, estrella, cuadrado o la silueta de tu mascota.",
     material: "PLA multicolor",
     medidas: "",
     precio: null,
@@ -99,9 +103,46 @@ window.LUATEC_PRODUCTOS = [
     visible: true
   },
   {
-    nombre: "Placa o cartel con tu texto",
+    nombre: "Placa de nacimiento para bebé",
     categoria: "Personalizados",
-    descripcion: "Placas de identificación, carteles para tu local o tu puerta, con letras en relieve y el diseño que quieras.",
+    ilustrativa: true,
+    descripcion: "El nombre, la fecha, la hora, el peso y la medida del bebé, con foto opcional. Podés pedir: arcoíris, nube, luna o corazón, en los colores del cuarto.",
+    material: "PLA · varios colores",
+    medidas: "Aprox. 20 cm",
+    precio: null,
+    desde: false,
+    fotos: ["nacimiento.svg"],
+    colores: ["Rosa", "Celeste", "Amarillo", "Verde", "Blanco", "Multicolor"],
+    personalizable: true,
+    ejemplo: "Ej: Mila · 12/05 · 07:42 · 3,180 kg · 51 cm",
+    pideFoto: false,
+    nuevo: true,
+    destacado: false,
+    visible: true
+  },
+  {
+    nombre: "Topper de torta con nombre y edad",
+    categoria: "Personalizados",
+    ilustrativa: true,
+    descripcion: "Para decorar la torta del cumple. Podés pedir: con nombre y edad, con el personaje o tema de la fiesta, o un \"Feliz cumple\" elegante en dorado.",
+    material: "PLA · varios colores",
+    medidas: "Aprox. 15 cm de ancho",
+    precio: null,
+    desde: false,
+    fotos: ["topper.svg"],
+    colores: ["Multicolor", "Dorado", "Plateado", "Rosa", "Celeste", "Blanco"],
+    personalizable: true,
+    ejemplo: "Ej: Leon 5, tema dinosaurios",
+    pideFoto: false,
+    nuevo: true,
+    destacado: false,
+    visible: true
+  },
+  {
+    nombre: "Cartel o placa con tu nombre o logo",
+    categoria: "Personalizados",
+    ilustrativa: true,
+    descripcion: "Letras en relieve con el diseño que quieras. Podés pedir: cartel para tu local, número y apellido para la puerta, placa para escritorio o carteles de \"pagá con QR\" e Instagram.",
     material: "PLA · 2 colores",
     medidas: "",
     precio: null,
@@ -116,9 +157,10 @@ window.LUATEC_PRODUCTOS = [
     visible: true
   },
   {
-    nombre: "Cortadores de galletas",
+    nombre: "Cortadores y sellos de galletas a medida",
     categoria: "Personalizados",
-    descripcion: "Cortadores y sellos con la forma, el nombre o el dibujo que quieras. Ideales para cumpleaños y emprendimientos de pastelería.",
+    ilustrativa: true,
+    descripcion: "Con la forma, el nombre o el dibujo que quieras. Podés pedir: formas para cumpleaños, nombres, el logo de tu emprendimiento o sellos de \"Gracias\".",
     material: "PLA apto contacto breve con masa",
     medidas: "",
     precio: null,
