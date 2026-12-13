@@ -321,6 +321,25 @@ window.LUATEC_PRODUCTOS = [
     visible: true
   },
   {
+    nombre: "Porta rollo de cocina",
+    categoria: "Hogar",
+    descripcion: "Porta rollo de cocina con forma de mascota: el perro salchicha que sostiene el rollo o el gato que asoma arriba. Le da onda a la cocina.",
+    material: "PLA",
+    medidas: "",
+    precio: null,
+    desde: false,
+    fotos: ["portarollo-salchicha.jpg", "portarollo-gato.jpg"],
+    colores: [],
+    modelos: [
+      { nombre: "Perro salchicha", foto: "portarollo-salchicha.jpg" },
+      { nombre: "Gato", foto: "portarollo-gato.jpg" }
+    ],
+    personalizable: false,
+    nuevo: true,
+    destacado: false,
+    visible: true
+  },
+  {
     nombre: "Objetos de decoración",
     categoria: "Hogar",
     descripcion: "Floreros, portamacetas y piezas decorativas con geometrías imposibles de moldear a mano.",
