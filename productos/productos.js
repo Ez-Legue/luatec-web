@@ -259,7 +259,7 @@ window.LUATEC_PRODUCTOS = [
     medidas: "",
     precio: 2000,
     desde: false,
-    fotos: ["llavero-copa.jpg"],
+    fotos: ["llavero-copa-sola.jpg", "llavero-copa.jpg"],
     colores: [],
     personalizable: false,
     nuevo: true,
