@@ -225,12 +225,13 @@
   var persoGrid = document.getElementById('personalizaGrid');
   if (persoGrid) {
     persoGrid.innerHTML = personalizados.map(function (p, i) {
-      return '<button type="button" class="perso-card" style="--i:' + i + '" data-ficha-perso="' + p.id + '">' +
+      var tag = p.proximamente ? 'div' : 'button';
+      return '<' + tag + (p.proximamente ? ' class="perso-card perso-card--pronto" aria-disabled="true"' : ' type="button" class="perso-card" data-ficha-perso="' + p.id + '"') + ' style="--i:' + i + '">' +
         '<span class="perso-card__media">' + etiquetas(p) +
           '<img src="' + IMG + esc(p.fotos[0]) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + SIN_IMAGEN + '\'"></span>' +
         '<span class="perso-card__body"><strong>' + esc(p.nombre) + '</strong>' +
-          '<span class="perso-card__cta">' + (p.proximamente ? 'Próximamente · consultanos →' : (p.modelos.length > 1 ? p.modelos.length + ' modelos · ' : '') + 'Personalizar →') + '</span></span>' +
-      '</button>';
+          '<span class="perso-card__cta">' + (p.proximamente ? 'Próximamente' : (p.modelos.length > 1 ? p.modelos.length + (p.tipoModelo === 'forma' ? ' formas · ' : ' modelos · ') : '') + 'Personalizar →') + '</span></span>' +
+      '</' + tag + '>';
     }).join('') +
     '<a class="perso-card perso-card--otro" href="#a-medida"><span class="perso-card__icono">✎</span>' +
       '<span class="perso-card__body"><strong>¿Tenés otra idea o un archivo 3D?</strong>' +
@@ -247,7 +248,7 @@
   if (destFila) {
     var ICONOS = { 'Accesorios': '🔑', 'Hogar': '🏠', 'Organización': '🗂️', 'Técnico': '🔧' };
     var chips = '<a class="cat-chip" href="#personaliza"><span class="cat-chip__ic">✨</span>Personalizados</a>';
-    personalizados.slice(0, 4).forEach(function (p) {
+    personalizados.filter(function (p) { return !p.proximamente; }).slice(0, 4).forEach(function (p) {
       var ic = /estatua/i.test(p.nombre) ? '🗿' : /lámpara/i.test(p.nombre) ? '💡' : /nacimiento|bebé/i.test(p.nombre) ? '👶' : /nombre|letra/i.test(p.nombre) ? '🔤' : '🎁';
       var corto = p.nombre.replace(/ con tu foto| que muestra tu foto al prenderla| para bebé| en 3D/gi, '');
       chips += '<button type="button" class="cat-chip" data-abrir-ficha="' + p.id + '"><span class="cat-chip__ic">' + ic + '</span>' + esc(corto) + '</button>';
@@ -274,7 +275,8 @@
       '<p class="cajon__tit">Personalizá lo tuyo</p>' +
       '<a class="cajon__link cajon__link--destacado" href="#personaliza" data-cerrar-cajon>✦ Ver todos los personalizados <span>' + personalizados.length + '</span></a>' +
       personalizados.map(function (p) {
-        return '<button type="button" class="cajon__link cajon__link--sub" data-cajon-ficha="' + p.id + '">' + esc(p.nombre) + (p.proximamente ? ' <small>pronto</small>' : '') + '</button>';
+        if (p.proximamente) return '<span class="cajon__link cajon__link--sub cajon__link--pronto" aria-disabled="true">' + esc(p.nombre) + ' <small>pronto</small></span>';
+        return '<button type="button" class="cajon__link cajon__link--sub" data-cajon-ficha="' + p.id + '">' + esc(p.nombre) + '</button>';
       }).join('') +
       '<p class="cajon__tit">Tienda por categoría</p>' +
       '<a class="cajon__link" href="#tienda" data-ir-categoria="Todos" data-cerrar-cajon>Todo <span>' + catalogo.length + '</span></a>' +
@@ -348,7 +350,7 @@
 
   function abrirFicha(id) {
     var p = porId[id];
-    if (!p) return;
+    if (!p || p.proximamente) return;
     ultimoFoco = document.activeElement;
     var sel = { color: p.colores.length === 1 ? p.colores[0] : '', modelo: p.modelos.length === 1 ? p.modelos[0].nombre : '', cant: 1 };
 

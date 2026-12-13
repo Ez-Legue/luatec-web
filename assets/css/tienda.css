@@ -611,3 +611,6 @@
 .vista__grupo { display: grid; gap: 8px; padding-top: 6px; }
 .vista__sub { margin: 0; font-size: 13px; font-weight: 700; color: var(--navy); }
 .vista__grupo .ficha__swatches { gap: 8px; }
+.perso-card--pronto { cursor: default; filter: grayscale(1); opacity: .55; pointer-events: none; }
+.perso-card--pronto .badge--pronto { background: #6b7080; }
+.cajon__link--pronto { opacity: .45; cursor: default; }
