@@ -149,14 +149,15 @@ window.LUATEC_PRODUCTOS = [
   {
     nombre: "Chapita para collar con nombre",
     categoria: "Personalizados",
-    descripcion: "La chapita para el collar de tu perro o gato, con su nombre en el centro. Elegí la forma, escribí el nombre y mirá cómo queda.",
+    descripcion: "La chapita para el collar de tu perro o gato, con su nombre en el centro. Elegí la forma y escribí el nombre.",
     material: "PLA · 2 colores",
     medidas: "Aprox. 3,5 cm",
     precio: null,
     desde: false,
     fotos: ["chapita-gato-bella.jpg", "chapita-patita.jpg"],
     colores: [],
-    vistaPrevia: "chapita",
+    textoLabel: "Nombre de tu mascota",
+    ejemplo: "Ej: Bella",
     tipoModelo: "forma",
     modelos: [
       { nombre: "Patita" },

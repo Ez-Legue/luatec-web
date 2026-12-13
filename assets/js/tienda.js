@@ -84,6 +84,7 @@
         proximamente: !!p.proximamente,
         pedidoDirecto: !!p.pedidoDirecto,
         porMayor: !!p.porMayor,
+        textoLabel: p.textoLabel || '',
         destacado: !!p.destacado
       };
     });
@@ -399,7 +400,7 @@
           }).join('') + '</div></fieldset>' : '') +
         (p.vistaPrevia ? camposVista(p) : '') +
         (!p.colores.length && p.categoria === 'Personalizados' && p.vistaPrevia !== 'nombre3d' ? '<p class="ficha__nota">Los colores y los últimos detalles los charlamos juntos por WhatsApp.</p>' : '') +
-        (p.personalizable && !p.vistaPrevia ? '<label class="ficha__campo"><span>' + (p.categoria === 'Personalizados' ? 'Contanos qué querés' : 'Nombre o texto a personalizar') + ' <em>(opcional)</em></span>' +
+        (p.personalizable && !p.vistaPrevia ? '<label class="ficha__campo"><span>' + (p.textoLabel ? esc(p.textoLabel) : (p.categoria === 'Personalizados' ? 'Contanos qué querés' : 'Nombre o texto a personalizar') + ' <em>(opcional)</em>') + '</span>' +
           '<input type="text" id="fichaTexto" maxlength="60" placeholder="' + esc(p.ejemplo || 'Ej: Sofi, Juan 10, tu logo…') + '"></label>' : '') +
         (p.pideFoto ? '<p class="ficha__foto-aviso">' + iconoCamara() + '<span><strong>Este producto se hace con tu foto.</strong> Cuando mandes el pedido, adjuntá la foto en el mismo chat de WhatsApp. Te mostramos una vista previa antes de imprimir.</span></p>' : '') +
         '<div class="ficha__comprar">' +
