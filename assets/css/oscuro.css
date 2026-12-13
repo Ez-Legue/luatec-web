@@ -164,3 +164,7 @@ main .section--ice { background: radial-gradient(800px 400px at 100% 0%, rgba(47
   .trabajos__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .trabajo figcaption { font-size: 12.5px; padding: 10px; }
 }
+
+/* Botones de borde dentro de paneles claros (ficha, carrito) */
+.ficha .btn--outline, .carrito .btn--outline { color: #020D5C; border-color: #020D5C; background: #fff; }
+.ficha .btn--outline:hover, .carrito .btn--outline:hover { background: #020D5C; color: #fff; }
