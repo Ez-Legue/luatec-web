@@ -24,7 +24,9 @@
                      (en los personalizados los colores se charlan por WhatsApp).
      vistaPrevia   → Opcional. Dibujo en vivo con lo que escribe el cliente:
                      "nombre3d" (letra y nombre), "chapita", "nacimiento" o "cartel"
-     tipoModelo    → Opcional. Cómo se llaman las opciones: "modelo", "medida" o "forma"
+     tipoModelo    → Opcional. Cómo se llaman las opciones: "modelo", "medida", "forma" o "cantidad"
+                     Cada opción puede tener precio, nota ("Hasta 4 emojis") y
+                     mayor: { desde: 30, precio: 1000 } (precio por cantidad)
      modelos       → Opcional. Modelos para elegir, con dibujo o foto:
                      [{ nombre: "Cilindro", foto: "croquis/lampara-cilindro.svg" }]
                      También sirve para medidas con precio:
@@ -212,38 +214,48 @@ window.LUATEC_PRODUCTOS = [
     nombre: "Nombres para lápices, pulseras y cables",
     categoria: "Personalizados",
     ilustrativa: true,
-    descripcion: "Nombres en colores que se enganchan en el lápiz, la pajita, la pulsera o el cable del cargador. Ideal para la vuelta al cole y souvenirs.",
+    descripcion: "Nombres en colores para el lápiz, la pulsera o el cable del cargador. La pulsera lleva el nombre y hasta 4 emojis o formas (corazón, estrella, patita, rayo…). Ideal para la vuelta al cole y souvenirs. Los colores y detalles los vemos por WhatsApp.",
     material: "PLA · colores a elección",
     medidas: "",
     precio: null,
     desde: false,
-    fotos: ["llavero.svg"],
+    fotos: ["nombres-aula.jpg", "nombres-lapices-pulseras.jpg"],
     colores: [],
+    tipoModelo: "modelo",
     modelos: [
-      { nombre: "Para lápiz", foto: "croquis/nombre-lapiz.svg" },
-      { nombre: "Para pulsera", foto: "croquis/nombre-pulsera.svg" },
-      { nombre: "Para cable", foto: "croquis/nombre-cable.svg" }
+      { nombre: "Para lápiz", precio: 1250, mayor: { desde: 30, precio: 1000 } },
+      { nombre: "Pulsera", nota: "Hasta 4 emojis o formas" },
+      { nombre: "Para cable" }
     ],
     personalizable: true,
-    ejemplo: "Ej: Mati, Cami y Juli",
+    ejemplo: "Ej: Mati, con un corazón y una estrella",
     pideFoto: false,
-    nuevo: false,
+    nuevo: true,
     destacado: false,
     visible: true
   },
   {
     nombre: "Llaveros personalizados",
     categoria: "Accesorios",
-    descripcion: "Nombres, logos o formas a medida. Ideales para regalos, eventos y merchandising.",
-    material: "PLA · 2 colores",
+    descripcion: "Llaveros en 3D con tu logo, tu nombre o tu diseño. Ideales para comercios, empresas, eventos y souvenirs. Elegí la cantidad, mandanos el logo por WhatsApp y vemos juntos los colores y el diseño antes de imprimir.",
+    material: "PLA · colores a elección",
     medidas: "Aprox. 5 cm",
-    precio: 3500,
+    precio: 900,
     desde: true,
-    fotos: ["llavero.svg"],
-    colores: ["Negro", "Blanco", "Azul", "Rojo", "Rosa", "Verde"],
+    fotos: ["llaveros-variedad.jpg", "llaveros-taller.jpg"],
+    colores: [],
+    tipoModelo: "cantidad",
+    modelos: [
+      { nombre: "10 llaveros", precio: 20000, nota: "$2.000 c/u" },
+      { nombre: "20 llaveros", precio: 36000, nota: "$1.800 c/u" },
+      { nombre: "50 llaveros", precio: 75000, nota: "$1.500 c/u" },
+      { nombre: "100 llaveros", precio: 130000, nota: "$1.300 c/u" },
+      { nombre: "250 llaveros", precio: 275000, nota: "$1.100 c/u" },
+      { nombre: "500 llaveros", precio: 450000, nota: "$900 c/u" }
+    ],
     personalizable: true,
-    ejemplo: "Ej: Sofi, o Juan 10 con los colores de tu equipo",
-    nuevo: false,
+    ejemplo: "Ej: el logo de mi local, en azul y blanco",
+    nuevo: true,
     destacado: true,
     visible: true
   },

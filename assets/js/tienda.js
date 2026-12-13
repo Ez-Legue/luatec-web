@@ -54,7 +54,7 @@
   ];
   var COLORES_LETRA = ['Blanco', 'Negro', 'Rosa', 'Celeste', 'Amarillo', 'Verde', 'Violeta', 'Rojo', 'Azul', 'Dorado'];
 
-  var TIPO_MOD = { modelo: ['Modelo', 'el modelo', 'un modelo'], medida: ['Medida', 'la medida', 'una medida'], forma: ['Forma', 'la forma', 'una forma'] };
+  var TIPO_MOD = { modelo: ['Modelo', 'el modelo', 'un modelo'], medida: ['Medida', 'la medida', 'una medida'], forma: ['Forma', 'la forma', 'una forma'], cantidad: ['Cantidad', 'la cantidad', 'una cantidad'] };
   var productos = (window.LUATEC_PRODUCTOS || [])
     .filter(function (p) { return p && p.nombre && p.visible !== false; })
     .map(function (p, i) {
@@ -380,7 +380,9 @@
           '<div class="ficha__modelos-grid">' + p.modelos.map(function (m) {
             return '<label class="modelo-op"><input type="radio" name="fichaModelo" value="' + esc(m.nombre) + '"' + (m.nombre === sel.modelo ? ' checked' : '') + '>' +
               '<span class="modelo-op__caja">' + (m.foto ? '<img src="' + IMG + esc(m.foto) + '" alt="" loading="lazy">' : '') +
-              '<span class="modelo-op__nombre">' + esc(m.nombre) + '</span>' + (tienePrecio(m.precio) ? '<span class="modelo-op__precio">' + plata(Number(m.precio)) + '</span>' : '') + '</span></label>';
+              '<span class="modelo-op__nombre">' + esc(m.nombre) + '</span>' + (tienePrecio(m.precio) ? '<span class="modelo-op__precio">' + plata(Number(m.precio)) + (m.mayor ? ' c/u' : '') + '</span>' : '') +
+              (m.mayor ? '<span class="modelo-op__mayor">' + m.mayor.desde + '+ u.: ' + plata(m.mayor.precio) + ' c/u</span>' : '') +
+              (m.nota ? '<span class="modelo-op__mayor">' + esc(m.nota) + '</span>' : '') + '</span></label>';
           }).join('') + '</div></fieldset>' : '') +
         (p.colores.length ? '<fieldset class="ficha__colores"><legend>' + esc(p.nombreColor) + ': <strong id="fichaColorNombre">' + esc(sel.color || 'elegí uno') + '</strong></legend>' +
           '<div class="ficha__swatches">' + p.colores.map(function (c) {
@@ -463,7 +465,7 @@
       var texto = p.vistaPrevia ? textoVista(p, datosVista(fichaCont, p)) : (p.personalizable ? fichaCont.querySelector('#fichaTexto').value.trim() : '');
       cerrarFicha(true);
       var mod = p.modelos.filter(function (m) { return m.nombre === sel.modelo; })[0];
-      var pp = mod && tienePrecio(mod.precio) ? Object.assign({}, p, { precio: Number(mod.precio), desde: false }) : p;
+      var pp = mod && tienePrecio(mod.precio) ? Object.assign({}, p, { precio: Number(mod.precio), desde: false, mayor: mod.mayor || null }) : p;
       agregar(pp, sel.color, texto, sel.cant, sel.modelo);
     });
     fichaCont.querySelector('#fichaCompartir').addEventListener('click', function () {
@@ -602,13 +604,18 @@
     abrir: abrir
   };
 
+  function tipoDe(i) { var p = porId[i.id]; return TIPO_MOD[(p && p.tipoModelo) || 'modelo']; }
+  function unitario(i) {
+    if (i.precio === null) return null;
+    return i.mayor && i.cant >= i.mayor.desde ? i.mayor.precio : i.precio;
+  }
   function agregar(p, color, texto, cant, modelo) {
     modelo = modelo || '';
     var clave = p.id + '|' + modelo + '|' + color + '|' + texto;
     var it = items.filter(function (i) { return i.clave === clave; })[0];
     if (it) it.cant += cant;
     else items.push({
-      clave: clave, id: p.id, nombre: p.nombre, precio: p.precio, desde: p.desde,
+      clave: clave, id: p.id, nombre: p.nombre, precio: p.precio, desde: p.desde, mayor: p.mayor || null,
       imagen: p.fotos[0], color: color, texto: texto, cant: cant, pideFoto: !!p.pideFoto, nombreColor: p.nombreColor, modelo: modelo
     });
     guardar();
@@ -654,16 +661,16 @@
           '<div class="carrito__info">' +
             '<strong>' + esc(it.nombre) + '</strong>' +
             (it.color ? '<span class="carrito__color"><i class="swatch" style="background:' + colorCss(it.color) + '"></i>' + esc(it.color) + '</span>' : '') +
-            (it.modelo ? '<span class="carrito__texto">Modelo: ' + esc(it.modelo) + '</span>' : '') +
+            (it.modelo ? '<span class="carrito__texto">' + tipoDe(it)[0] + ': ' + esc(it.modelo) + '</span>' : '') +
             (it.texto ? '<span class="carrito__texto">“' + esc(it.texto) + '”</span>' : '') +
-            '<span class="carrito__unit">' + (it.precio === null ? 'A cotizar' : (it.desde ? 'Desde ' : '') + plata(it.precio) + ' c/u') + '</span>' +
+            '<span class="carrito__unit">' + (it.precio === null ? 'A cotizar' : (it.desde ? 'Desde ' : '') + plata(unitario(it)) + (tipoDe(it) === TIPO_MOD.cantidad ? ' el pack' : ' c/u')) + '</span>' +
             '<div class="carrito__fila">' +
               '<div class="cant cant--sm" role="group" aria-label="Cantidad de ' + esc(it.nombre) + '">' +
                 '<button type="button" data-menos="' + n + '" aria-label="Uno menos">−</button>' +
                 '<output aria-live="polite">' + it.cant + '</output>' +
                 '<button type="button" data-mas="' + n + '" aria-label="Uno más">+</button>' +
               '</div>' +
-              '<strong class="carrito__sub">' + (it.precio === null ? '—' : plata(it.precio * it.cant)) + '</strong>' +
+              '<strong class="carrito__sub">' + (it.precio === null ? '—' : plata(unitario(it) * it.cant)) + '</strong>' +
             '</div>' +
           '</div>' +
           '<button type="button" class="carrito__quitar" data-quitar="' + n + '" aria-label="Quitar ' + esc(it.nombre) + '">' + iconoTacho() + '</button>' +
@@ -746,11 +753,11 @@
     var hayEstimado = items.some(function (i) { return i.desde || i.precio === null; });
     var lineas = items.map(function (i) {
       var extra = [];
-      if (i.modelo) extra.push('modelo ' + i.modelo);
+      if (i.modelo) extra.push(i.modelo);
       if (i.color) extra.push((i.nombreColor || 'color').toLowerCase() + ' ' + i.color);
       if (i.texto) extra.push((porId[i.id] && porId[i.id].categoria === 'Personalizados' ? 'detalle' : 'texto') + ' "' + i.texto + '"');
       return '• ' + i.cant + ' x ' + i.nombre + (extra.length ? ' (' + extra.join(', ') + ')' : '') +
-        ' — ' + (i.precio === null ? 'a cotizar' : (i.desde ? 'desde ' : '') + plata(i.precio * i.cant));
+        ' — ' + (i.precio === null ? 'a cotizar' : (i.desde ? 'desde ' : '') + plata(unitario(i) * i.cant));
     });
     var conFoto = items.some(function (i) { return i.pideFoto || (porId[i.id] && porId[i.id].pideFoto); });
     return '¡Hola LUATEC! Quiero hacer este pedido (' + numero + '):\n\n' +
@@ -795,7 +802,7 @@
     bloquearScroll(false);
   }
   function total() {
-    return items.reduce(function (s, i) { return s + (i.precio === null ? 0 : i.precio * i.cant); }, 0);
+    return items.reduce(function (s, i) { return s + (i.precio === null ? 0 : unitario(i) * i.cant); }, 0);
   }
   function actualizarContador() {
     var n = items.reduce(function (s, i) { return s + i.cant; }, 0);
@@ -817,7 +824,11 @@
       // Si un producto cambió de precio o se sacó, se actualiza solo
       return Array.isArray(v) ? v.filter(function (i) { return porId[i.id]; }).map(function (i) {
         var p = porId[i.id];
-        i.precio = p.precio; i.desde = p.desde; i.nombre = p.nombre; i.imagen = p.fotos[0];
+        var m = p.modelos.filter(function (x) { return x.nombre === i.modelo; })[0];
+        i.precio = m && tienePrecio(m.precio) ? Number(m.precio) : p.precio;
+        i.desde = m && tienePrecio(m.precio) ? false : p.desde;
+        i.mayor = m && m.mayor ? m.mayor : null;
+        i.nombre = p.nombre; i.imagen = p.fotos[0];
         return i;
       }) : [];
     } catch (e) { return []; }
