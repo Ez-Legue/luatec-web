@@ -615,3 +615,6 @@
 .perso-card--pronto .badge--pronto { background: #6b7080; }
 .cajon__link--pronto { opacity: .45; cursor: default; }
 .modelo-op__mayor { font-size: 11.5px; font-weight: 600; color: var(--muted, #555b70); line-height: 1.25; }
+.ficha__directo { display: grid; gap: 12px; }
+.ficha__directo .btn { justify-self: start; display: inline-flex; gap: 8px; align-items: center; }
+.ficha__directo input { max-width: 140px; }

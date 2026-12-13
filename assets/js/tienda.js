@@ -82,6 +82,7 @@
         tipoModelo: TIPO_MOD[p.tipoModelo] ? p.tipoModelo : ((p.modelos || []).some(function (m) { return m && m.foto; }) ? 'modelo' : 'medida'),
         nuevo: !!p.nuevo,
         proximamente: !!p.proximamente,
+        pedidoDirecto: !!p.pedidoDirecto,
         destacado: !!p.destacado
       };
     });
@@ -376,7 +377,11 @@
         '</dl>' : '') +
         (p.proximamente ? '<div class="ficha__pronto"><p><strong>Próximamente.</strong> Lo estamos terminando. Si te interesa, escribinos y te avisamos apenas esté listo.</p>' +
           '<a class="btn btn--naranja" target="_blank" rel="noopener" href="https://wa.me/' + String(CFG.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola Luatec! Me interesa "' + p.nombre + '". ¿Cuándo va a estar?') + '">' + iconoWa() + '<span>Consultar por WhatsApp</span></a></div>' : '') +
-        (p.proximamente ? '' : (p.modelos.length ? '<fieldset class="ficha__modelos"><legend>' + TIPO_MOD[p.tipoModelo][0] + ': <strong id="fichaModeloNombre">' + esc(sel.modelo || (p.tipoModelo === 'modelo' ? 'elegí uno' : 'elegí una')) + '</strong></legend>' +
+        (p.pedidoDirecto ? '<div class="ficha__directo"><label class="ficha__campo"><span>¿Cuántos querés?</span>' +
+            '<input type="number" id="fichaDirectoCant" min="1" max="9999" value="10" inputmode="numeric"></label>' +
+          '<a class="btn btn--naranja" id="fichaDirectoWa" target="_blank" rel="noopener" href="#">' + iconoWa() + '<span>Pedir por WhatsApp</span></a>' +
+          '<p class="ficha__nota">Por WhatsApp nos mandás la foto o el logo de lo que querés y te pasamos el precio.</p></div>' : '') +
+        (p.proximamente || p.pedidoDirecto ? '' : (p.modelos.length ? '<fieldset class="ficha__modelos"><legend>' + TIPO_MOD[p.tipoModelo][0] + ': <strong id="fichaModeloNombre">' + esc(sel.modelo || (p.tipoModelo === 'modelo' ? 'elegí uno' : 'elegí una')) + '</strong></legend>' +
           '<div class="ficha__modelos-grid">' + p.modelos.map(function (m) {
             return '<label class="modelo-op"><input type="radio" name="fichaModelo" value="' + esc(m.nombre) + '"' + (m.nombre === sel.modelo ? ' checked' : '') + '>' +
               '<span class="modelo-op__caja">' + (m.foto ? '<img src="' + IMG + esc(m.foto) + '" alt="" loading="lazy">' : '') +
@@ -451,7 +456,14 @@
       }
       redibujar();
     };
-    if (!p.proximamente) fichaCont.querySelector('#fichaAgregar').addEventListener('click', function () {
+    var dirCant = fichaCont.querySelector('#fichaDirectoCant'), dirWa = fichaCont.querySelector('#fichaDirectoWa');
+    function linkDirecto() {
+      var n = Math.max(1, parseInt(dirCant.value, 10) || 1);
+      dirWa.href = 'https://wa.me/' + String(CFG.whatsapp || '').replace(/\D/g, '') + '?text=' +
+        encodeURIComponent('¡Hola Luatec! Quiero ' + n + ' ' + p.nombre.toLowerCase() + '. Te mando la foto de lo que quiero para que me pases el precio.');
+    }
+    if (dirCant) { linkDirecto(); dirCant.addEventListener('input', linkDirecto); }
+    if (!p.proximamente && !p.pedidoDirecto) fichaCont.querySelector('#fichaAgregar').addEventListener('click', function () {
       if (p.modelos.length > 1 && !sel.modelo) {
         error.textContent = 'Elegí ' + TIPO_MOD[p.tipoModelo][2] + ' para seguir.';
         error.hidden = false;

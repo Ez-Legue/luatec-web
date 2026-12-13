@@ -42,6 +42,7 @@
      nuevo         → true = etiqueta "NUEVO"
      destacado     → true = aparece primero y en la portada
      visible       → false = lo oculta sin borrarlo
+     pedidoDirecto → true = en la ficha solo se pone la cantidad y va directo a WhatsApp
      proximamente  → true = se ve con la etiqueta "Próximamente" y se consulta por WhatsApp
    ========================================================= */
 
@@ -237,24 +238,15 @@ window.LUATEC_PRODUCTOS = [
   {
     nombre: "Llaveros personalizados",
     categoria: "Accesorios",
-    descripcion: "Llaveros en 3D con tu logo, tu nombre o tu diseño. Ideales para comercios, empresas, eventos y souvenirs. Elegí la cantidad, mandanos el logo por WhatsApp y vemos juntos los colores y el diseño antes de imprimir.",
+    descripcion: "Llaveros en 3D con tu logo, tu nombre o tu diseño. Ideales para comercios, empresas, eventos y souvenirs. Poné cuántos querés, mandanos la foto por WhatsApp y te pasamos el precio.",
     material: "PLA · colores a elección",
     medidas: "Aprox. 5 cm",
-    precio: 850,
+    precio: 950,
     desde: true,
     fotos: ["llavero-luatec.jpg", "llaveros-variedad.jpg", "llaveros-taller.jpg"],
     colores: [],
-    tipoModelo: "cantidad",
-    modelos: [
-      { nombre: "10 llaveros", precio: 16000, nota: "$1.600 c/u" },
-      { nombre: "20 llaveros", precio: 29000, nota: "$1.450 c/u" },
-      { nombre: "50 llaveros", precio: 65000, nota: "$1.300 c/u" },
-      { nombre: "100 llaveros", precio: 115000, nota: "$1.150 c/u" },
-      { nombre: "250 llaveros", precio: 250000, nota: "$1.000 c/u" },
-      { nombre: "500 llaveros", precio: 425000, nota: "$850 c/u" }
-    ],
+    pedidoDirecto: true,
     personalizable: true,
-    ejemplo: "Ej: el logo de mi local, en azul y blanco",
     nuevo: true,
     destacado: true,
     visible: true
