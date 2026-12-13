@@ -459,6 +459,11 @@
       if (e.target.name === 'fichaModelo') {
         sel.modelo = e.target.value;
         fichaCont.querySelector('#fichaModeloNombre').textContent = sel.modelo;
+        var mf = (p.modelos.filter(function (m) { return m.nombre === sel.modelo; })[0] || {}).foto;
+        if (mf && p.fotos.indexOf(mf) !== -1) {
+          foto.src = IMG + mf;
+          fichaCont.querySelectorAll('[data-foto]').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-foto') === mf); });
+        }
         error.hidden = true;
       }
       redibujar();

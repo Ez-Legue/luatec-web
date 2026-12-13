@@ -329,7 +329,7 @@ window.LUATEC_PRODUCTOS = [
     precio: null,
     desde: false,
     fotos: ["portarollo-salchicha.jpg", "portarollo-gato.jpg"],
-    colores: [],
+    colores: ["Blanco", "Negro", "Gris", "Dorado", "Otro"],
     modelos: [
       { nombre: "Perro salchicha", foto: "portarollo-salchicha.jpg" },
       { nombre: "Gato", foto: "portarollo-gato.jpg" }
@@ -407,5 +407,6 @@ window.LUATEC_COLORES = {
   "Piedra":       "radial-gradient(circle at 30% 30%, #d6d1c7, #a29c90 70%, #8a8478)",
   "Madera":       "#a0703c",
   "Transparente": "linear-gradient(135deg, #ffffff 0 45%, #d7e6f7 45% 55%, #ffffff 55%)",
-  "Multicolor":   "conic-gradient(#d62828, #f4c430, #2a9d55, #1b4f91, #7b4fbf, #d62828)"
+  "Multicolor":   "conic-gradient(#d62828, #f4c430, #2a9d55, #1b4f91, #7b4fbf, #d62828)",
+  "Otro":         "conic-gradient(#d62828, #f4c430, #2a9d55, #1b4f91, #7b4fbf, #d62828)"
 };
