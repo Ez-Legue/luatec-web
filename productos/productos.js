@@ -152,7 +152,7 @@ window.LUATEC_PRODUCTOS = [
     descripcion: "La chapita para el collar de tu perro o gato, con su nombre en el centro. Elegí la forma y escribí el nombre.",
     material: "PLA · 2 colores",
     medidas: "Aprox. 3,5 cm",
-    precio: 4500,
+    precio: 5500,
     desde: false,
     fotos: ["chapita-gato-bella.jpg", "chapita-patita.jpg"],
     colores: [],
