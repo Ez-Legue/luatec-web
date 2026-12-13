@@ -287,6 +287,21 @@ window.LUATEC_PRODUCTOS = [
     visible: true
   },
   {
+    nombre: "Sillón soporte para auriculares",
+    categoria: "Hogar",
+    descripcion: "Un mini sillón para apoyar el estuche de los auriculares. Decora el escritorio o la mesa de luz y los tenés siempre a mano.",
+    material: "PLA",
+    medidas: "",
+    precio: null,
+    desde: false,
+    fotos: ["sillon-auriculares.jpg"],
+    colores: [],
+    personalizable: false,
+    nuevo: true,
+    destacado: true,
+    visible: true
+  },
+  {
     nombre: "Objetos de decoración",
     categoria: "Hogar",
     descripcion: "Floreros, portamacetas y piezas decorativas con geometrías imposibles de moldear a mano.",
