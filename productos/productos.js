@@ -242,7 +242,7 @@ window.LUATEC_PRODUCTOS = [
     medidas: "Aprox. 5 cm",
     precio: 850,
     desde: true,
-    fotos: ["llaveros-variedad.jpg", "llaveros-taller.jpg"],
+    fotos: ["llavero-luatec.jpg", "llaveros-variedad.jpg", "llaveros-taller.jpg"],
     colores: [],
     tipoModelo: "cantidad",
     modelos: [
