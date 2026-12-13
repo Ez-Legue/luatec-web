@@ -83,6 +83,7 @@
         nuevo: !!p.nuevo,
         proximamente: !!p.proximamente,
         pedidoDirecto: !!p.pedidoDirecto,
+        porMayor: !!p.porMayor,
         destacado: !!p.destacado
       };
     });
@@ -370,6 +371,8 @@
         '<p class="prod__cat">' + esc(p.categoria) + '</p>' +
         '<h2 id="fichaTitulo" class="ficha__titulo">' + esc(p.nombre) + '</h2>' +
         '<p class="ficha__precio">' + precioHtml(p) + '</p>' +
+        (p.porMayor ? '<a class="ficha__mayor" target="_blank" rel="noopener" href="https://wa.me/' + String(CFG.whatsapp || '').replace(/\D/g, '') + '?text=' +
+          encodeURIComponent('¡Hola Luatec! Quiero consultar el precio por mayor de: ' + p.nombre) + '">' + iconoWa() + '<span>¿Por mayor? Consultá por WhatsApp</span></a>' : '') +
         (p.descripcion ? '<p class="ficha__desc">' + esc(p.descripcion) + '</p>' : '') +
         ((p.material || p.medidas) ? '<dl class="ficha__datos">' +
           (p.material ? '<div><dt>Material</dt><dd>' + esc(p.material) + '</dd></div>' : '') +

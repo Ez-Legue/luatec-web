@@ -42,6 +42,7 @@
      nuevo         → true = etiqueta "NUEVO"
      destacado     → true = aparece primero y en la portada
      visible       → false = lo oculta sin borrarlo
+     porMayor      → true = muestra "¿Por mayor? Consultá por WhatsApp" debajo del precio
      pedidoDirecto → true = en la ficha solo se pone la cantidad y va directo a WhatsApp
      proximamente  → true = se ve con la etiqueta "Próximamente" y se consulta por WhatsApp
    ========================================================= */
@@ -257,10 +258,11 @@ window.LUATEC_PRODUCTOS = [
     descripcion: "La copa en miniatura, dorada, con argolla para llavero. Ideal para regalar o para la mochila.",
     material: "PLA dorado",
     medidas: "",
-    precio: 2000,
+    precio: 2500,
     desde: false,
     fotos: ["llavero-copa-sola.jpg", "llavero-copa.jpg"],
     colores: [],
+    porMayor: true,
     personalizable: false,
     nuevo: true,
     destacado: true,
