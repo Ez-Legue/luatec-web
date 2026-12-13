@@ -19,8 +19,7 @@
   // ---------- Productos ----------
   var CAMPOS_VISTA = {
     nombre3d: [
-      { k: 'nombre', l: 'Nombre o frase', ej: 'Sofi', max: 20 },
-      { k: 'num', l: 'Edad o número (para topper)', ej: '5', max: 3 }
+      { k: 'nombre', l: 'Nombre', ej: 'Sofi', max: 20 }
     ],
     nacimiento: [
       { k: 'nombre', l: 'Nombre del bebé', ej: 'Mila', max: 14 },
@@ -465,7 +464,7 @@
     var q = function (c) { return fichaCont.querySelector(c); };
     var info = q('.ficha__info');
     var grupos = [
-      { t: 'Elegí el modelo', els: [q('.ficha__desc'), q('.ficha__datos'), q('.ficha__modelos')] },
+      { t: q('.ficha__modelos') ? (p.modelos.some(function (m) { return m.foto; }) ? 'Elegí el modelo' : 'Elegí la medida') : 'Conocé el producto', els: [q('.ficha__desc'), q('.ficha__datos'), q('.ficha__modelos')] },
       { t: 'Personalizalo', els: [q('.vista'), q('.ficha__colores'), q('.ficha__nota')].concat([].slice.call(info.querySelectorAll(':scope > .ficha__campo'))) },
       { t: 'Confirmá y sumalo', els: [q('.ficha__foto-aviso'), q('.ficha__comprar'), q('.ficha__garantias'), q('.ficha__compartir')] }
     ];
