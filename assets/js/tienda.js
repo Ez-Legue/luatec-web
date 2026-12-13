@@ -21,6 +21,9 @@
     nombre3d: [
       { k: 'nombre', l: 'Nombre', ej: 'Sofi', max: 20 }
     ],
+    chapita: [
+      { k: 'nombre', l: 'Nombre de tu mascota', ej: 'Bella', max: 10 }
+    ],
     nacimiento: [
       { k: 'nombre', l: 'Nombre del bebé', ej: 'Mila', max: 14 },
       { k: 'fecha', l: 'Fecha', ej: '14/10/2026', max: 12 },
@@ -38,6 +41,18 @@
     { n: 'Moderna', f: "'Unbounded', 'Arial Black', sans-serif", w: 800 },
     { n: 'Simple', f: "'Manrope', Arial, sans-serif", w: 700 }
   ];
+  // Nombres y letras: la letra grande va en imprenta y el nombre en cursiva
+  var FUENTES_LETRA = [
+    { n: 'Moderna', f: "'Unbounded', 'Arial Black', sans-serif", w: 800 },
+    { n: 'Clásica', f: "'Playfair Display', Georgia, serif", w: 900 },
+    { n: 'Alta', f: "'Anton', Impact, sans-serif", w: 400 }
+  ];
+  var FUENTES_NOMBRE = [
+    { n: 'Elegante', f: "'Dancing Script', 'Segoe Script', cursive", w: 700 },
+    { n: 'Redondita', f: "'Pacifico', 'Segoe Script', cursive", w: 400 },
+    { n: 'Fina', f: "'Great Vibes', 'Segoe Script', cursive", w: 400 }
+  ];
+  var COLORES_LETRA = ['Blanco', 'Negro', 'Rosa', 'Celeste', 'Amarillo', 'Verde', 'Violeta', 'Rojo', 'Azul', 'Dorado'];
 
   var productos = (window.LUATEC_PRODUCTOS || [])
     .filter(function (p) { return p && p.nombre && p.visible !== false; })
@@ -61,9 +76,10 @@
         ejemplo: p.ejemplo || '',
         nombreColor: p.nombreColor || 'Color',
         fotosColor: p.fotosColor || {},
-        vistaPrevia: ['nombre3d', 'nacimiento', 'cartel'].indexOf(p.vistaPrevia) !== -1 ? p.vistaPrevia : '',
+        vistaPrevia: ['nombre3d', 'chapita', 'nacimiento', 'cartel'].indexOf(p.vistaPrevia) !== -1 ? p.vistaPrevia : '',
         modelos: Array.isArray(p.modelos) ? p.modelos.filter(function (m) { return m && m.nombre; }) : [],
         nuevo: !!p.nuevo,
+        proximamente: !!p.proximamente,
         destacado: !!p.destacado
       };
     });
@@ -211,7 +227,7 @@
         '<span class="perso-card__media">' + etiquetas(p) +
           '<img src="' + IMG + esc(p.fotos[0]) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + SIN_IMAGEN + '\'"></span>' +
         '<span class="perso-card__body"><strong>' + esc(p.nombre) + '</strong>' +
-          '<span class="perso-card__cta">' + (p.modelos.length > 1 ? p.modelos.length + ' modelos · ' : '') + 'Personalizar →</span></span>' +
+          '<span class="perso-card__cta">' + (p.proximamente ? 'Próximamente · consultanos →' : (p.modelos.length > 1 ? p.modelos.length + ' modelos · ' : '') + 'Personalizar →') + '</span></span>' +
       '</button>';
     }).join('') +
     '<a class="perso-card perso-card--otro" href="#a-medida"><span class="perso-card__icono">✎</span>' +
@@ -256,7 +272,7 @@
       '<p class="cajon__tit">Personalizá lo tuyo</p>' +
       '<a class="cajon__link cajon__link--destacado" href="#personaliza" data-cerrar-cajon>✦ Ver todos los personalizados <span>' + personalizados.length + '</span></a>' +
       personalizados.map(function (p) {
-        return '<button type="button" class="cajon__link cajon__link--sub" data-cajon-ficha="' + p.id + '">' + esc(p.nombre) + '</button>';
+        return '<button type="button" class="cajon__link cajon__link--sub" data-cajon-ficha="' + p.id + '">' + esc(p.nombre) + (p.proximamente ? ' <small>pronto</small>' : '') + '</button>';
       }).join('') +
       '<p class="cajon__tit">Tienda por categoría</p>' +
       '<a class="cajon__link" href="#tienda" data-ir-categoria="Todos" data-cerrar-cajon>Todo <span>' + catalogo.length + '</span></a>' +
@@ -354,7 +370,9 @@
           (p.material ? '<div><dt>Material</dt><dd>' + esc(p.material) + '</dd></div>' : '') +
           (p.medidas ? '<div><dt>Medidas</dt><dd>' + esc(p.medidas) + '</dd></div>' : '') +
         '</dl>' : '') +
-        (p.modelos.length ? '<fieldset class="ficha__modelos"><legend>' + (p.modelos.some(function (m) { return m.foto; }) ? 'Modelo' : 'Medida') + ': <strong id="fichaModeloNombre">' + esc(sel.modelo || 'elegí uno') + '</strong></legend>' +
+        (p.proximamente ? '<div class="ficha__pronto"><p><strong>Próximamente.</strong> Lo estamos terminando. Si te interesa, escribinos y te avisamos apenas esté listo.</p>' +
+          '<a class="btn btn--naranja" target="_blank" rel="noopener" href="https://wa.me/' + String(CFG.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola Luatec! Me interesa "' + p.nombre + '". ¿Cuándo va a estar?') + '">' + iconoWa() + '<span>Consultar por WhatsApp</span></a></div>' : '') +
+        (p.proximamente ? '' : (p.modelos.length ? '<fieldset class="ficha__modelos"><legend>' + (p.modelos.some(function (m) { return m.foto; }) ? 'Modelo' : 'Medida') + ': <strong id="fichaModeloNombre">' + esc(sel.modelo || 'elegí uno') + '</strong></legend>' +
           '<div class="ficha__modelos-grid">' + p.modelos.map(function (m) {
             return '<label class="modelo-op"><input type="radio" name="fichaModelo" value="' + esc(m.nombre) + '"' + (m.nombre === sel.modelo ? ' checked' : '') + '>' +
               '<span class="modelo-op__caja">' + (m.foto ? '<img src="' + IMG + esc(m.foto) + '" alt="" loading="lazy">' : '') +
@@ -366,7 +384,7 @@
               '<span class="swatch swatch--lg" style="background:' + colorCss(c) + '"></span><span class="sr-only">' + esc(c) + '</span></label>';
           }).join('') + '</div></fieldset>' : '') +
         (p.vistaPrevia ? camposVista(p) : '') +
-        (!p.colores.length && p.categoria === 'Personalizados' ? '<p class="ficha__nota">Los colores y los últimos detalles los charlamos juntos por WhatsApp.</p>' : '') +
+        (!p.colores.length && p.categoria === 'Personalizados' && p.vistaPrevia !== 'nombre3d' ? '<p class="ficha__nota">Los colores y los últimos detalles los charlamos juntos por WhatsApp.</p>' : '') +
         (p.personalizable && !p.vistaPrevia ? '<label class="ficha__campo"><span>' + (p.categoria === 'Personalizados' ? 'Contanos qué querés' : 'Nombre o texto a personalizar') + ' <em>(opcional)</em></span>' +
           '<input type="text" id="fichaTexto" maxlength="60" placeholder="' + esc(p.ejemplo || 'Ej: Sofi, Juan 10, tu logo…') + '"></label>' : '') +
         (p.pideFoto ? '<p class="ficha__foto-aviso">' + iconoCamara() + '<span><strong>Este producto se hace con tu foto.</strong> Cuando mandes el pedido, adjuntá la foto en el mismo chat de WhatsApp. Te mostramos una vista previa antes de imprimir.</span></p>' : '') +
@@ -379,7 +397,7 @@
           '<button type="button" class="btn btn--primary ficha__add" id="fichaAgregar">' + iconoCarrito() +
             '<span>' + (p.precio === null ? 'Sumar al pedido para cotizar' : 'Agregar al carrito') + '</span></button>' +
         '</div>' +
-        '<p class="ficha__error" id="fichaError" role="alert" hidden></p>' +
+        '<p class="ficha__error" id="fichaError" role="alert" hidden></p>') +
         '<ul class="ficha__garantias">' +
           '<li>' + iconoCheck() + 'No pagás en la web: confirmás todo por WhatsApp</li>' +
           '<li>' + iconoCheck() + 'Retiro en ' + esc(CFG.direccion || 'el taller') + ' o envío</li>' +
@@ -392,7 +410,7 @@
     var error = fichaCont.querySelector('#fichaError');
     var colorNombre = fichaCont.querySelector('#fichaColorNombre');
     var lienzo = fichaCont.querySelector('#vistaLienzo');
-    if (p.categoria === PERSO) armarPasos(p, sel, error);
+    if (p.categoria === PERSO && !p.proximamente) armarPasos(p, sel, error);
     function redibujar() { if (lienzo) lienzo.innerHTML = dibujoVista(p, sel.modelo || (p.modelos[0] && p.modelos[0].nombre), datosVista(fichaCont, p)); }
     redibujar();
     fichaCont.oninput = function (e) { if (e.target.hasAttribute('data-vista')) redibujar(); };
@@ -413,7 +431,7 @@
       if (e.target.name === 'fichaColor') {
         sel.color = e.target.value;
         colorNombre.textContent = sel.color;
-        error.hidden = true;
+        if (error) error.hidden = true;
         var fc = p.fotosColor[sel.color];
         if (fc) {
           foto.src = IMG + fc;
@@ -427,7 +445,7 @@
       }
       redibujar();
     };
-    fichaCont.querySelector('#fichaAgregar').addEventListener('click', function () {
+    if (!p.proximamente) fichaCont.querySelector('#fichaAgregar').addEventListener('click', function () {
       if (p.modelos.length > 1 && !sel.modelo) {
         error.textContent = 'Elegí ' + (p.modelos.some(function (m) { return m.foto; }) ? 'un modelo' : 'una medida') + ' para seguir.';
         error.hidden = false;
@@ -820,8 +838,9 @@
   }
   function etiquetas(p) {
     return '<div class="prod__badges">' +
-      (p.nuevo ? '<span class="badge badge--nuevo">Nuevo</span>' : '') +
-      (p.destacado && !p.nuevo ? '<span class="badge">Más pedido</span>' : '') +
+      (p.proximamente ? '<span class="badge badge--pronto">Próximamente</span>' : '') +
+      (p.nuevo && !p.proximamente ? '<span class="badge badge--nuevo">Nuevo</span>' : '') +
+      (p.destacado && !p.nuevo && !p.proximamente ? '<span class="badge">Más pedido</span>' : '') +
       (p.personalizable ? '<span class="badge badge--perso">Personalizable</span>' : '') +
     '</div>';
   }
@@ -878,8 +897,33 @@
   function svg(d, extra) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || '') + '>' + d + '</svg>'; }
   function iconoMas() { return svg('<path d="M12 5v14M5 12h14"/>'); }
   // ---------- Vista previa en vivo (nombres, placas, carteles, toppers) ----------
+  function opcionesFuente(nombre, lista) {
+    return '<div class="vista__fuentes" role="radiogroup">' + lista.map(function (f, i) {
+      return '<label class="vista__fuente"><input type="radio" name="' + nombre + '" value="' + i + '"' + (i === 0 ? ' checked' : '') + '>' +
+        '<span style="font-family:' + f.f.replace(/'/g, '&#39;') + ';font-weight:' + f.w + '">' + f.n + '</span></label>';
+    }).join('') + '</div>';
+  }
+  function opcionesColor(nombre, ini) {
+    return '<div class="ficha__swatches">' + COLORES_LETRA.map(function (c) {
+      return '<label class="swatch-op" title="' + esc(c) + '"><input type="radio" name="' + nombre + '" value="' + esc(c) + '"' + (c === ini ? ' checked' : '') + '>' +
+        '<span class="swatch" style="background:' + colorCss(c) + '"></span><span class="sr-only">' + esc(c) + '</span></label>';
+    }).join('') + '</div>';
+  }
   function camposVista(p) {
     var campos = CAMPOS_VISTA[p.vistaPrevia] || [];
+    if (p.vistaPrevia === 'nombre3d') {
+      return '<div class="vista">' +
+        '<p class="vista__titulo">Así quedaría <em>(dibujo aproximado)</em></p>' +
+        '<div class="vista__lienzo" id="vistaLienzo"></div>' +
+        '<div class="vista__campos">' + campos.map(function (c) {
+          return '<label class="ficha__campo"><span>' + esc(c.l) + '</span><input type="text" data-vista="' + c.k + '" maxlength="' + c.max + '" placeholder="' + esc(c.ej) + '"></label>';
+        }).join('') + '</div>' +
+        '<div class="vista__grupo"><p class="vista__sub">Letra grande · tipografía</p>' + opcionesFuente('vistaFuenteL', FUENTES_LETRA) +
+          '<p class="vista__sub">Letra grande · color: <strong data-nom="vistaColorL">Rosa</strong></p>' + opcionesColor('vistaColorL', 'Rosa') + '</div>' +
+        '<div class="vista__grupo"><p class="vista__sub">Nombre · tipografía</p>' + opcionesFuente('vistaFuenteN', FUENTES_NOMBRE) +
+          '<p class="vista__sub">Nombre · color: <strong data-nom="vistaColorN">Blanco</strong></p>' + opcionesColor('vistaColorN', 'Blanco') + '</div>' +
+      '</div>';
+    }
     return '<div class="vista">' +
       '<p class="vista__titulo">Así quedaría <em>(dibujo aproximado)</em></p>' +
       '<div class="vista__lienzo" id="vistaLienzo"></div>' +
@@ -894,7 +938,11 @@
   }
 
   function datosVista(raiz, p) {
-    var d = { fuente: Number((raiz.querySelector('[name="vistaFuente"]:checked') || {}).value || 0) };
+    var val = function (n, def) { return (raiz.querySelector('[name="' + n + '"]:checked') || {}).value || def; };
+    var d = { fuente: Number(val('vistaFuente', 0)),
+      fuenteL: Number(val('vistaFuenteL', 0)), fuenteN: Number(val('vistaFuenteN', 0)),
+      colorL: val('vistaColorL', 'Rosa'), colorN: val('vistaColorN', 'Blanco') };
+    raiz.querySelectorAll('[data-nom]').forEach(function (el) { el.textContent = d[el.getAttribute('data-nom') === 'vistaColorL' ? 'colorL' : 'colorN']; });
     (CAMPOS_VISTA[p.vistaPrevia] || []).forEach(function (c) {
       var inp = raiz.querySelector('[data-vista="' + c.k + '"]');
       d[c.k] = inp ? inp.value.trim() : '';
@@ -907,6 +955,10 @@
     var partes = [];
     (CAMPOS_VISTA[p.vistaPrevia] || []).forEach(function (c) { if (d[c.k]) partes.push(d[c.k]); });
     if (!partes.length) return '';
+    if (p.vistaPrevia === 'nombre3d') {
+      return d.nombre + ' · letra ' + d.nombre.charAt(0).toUpperCase() + ' ' + d.colorL.toLowerCase() + ' (' + FUENTES_LETRA[d.fuenteL].n + ')' +
+        ' · nombre ' + d.colorN.toLowerCase() + ' (' + FUENTES_NOMBRE[d.fuenteN].n + ')';
+    }
     return partes.join(' · ') + ' · letra ' + FUENTES[d.fuente].n.toLowerCase();
   }
 
@@ -933,8 +985,44 @@
     var s = '', m = modelo || '';
     var nombre = d._nombre;
 
-    var tipo = p.vistaPrevia === 'nombre3d' ? (m.indexOf('Topper') === 0 ? 'topper' : 'letra') : p.vistaPrevia;
-    if (tipo === 'nacimiento') {
+    var tipo = p.vistaPrevia === 'nombre3d' ? (m.indexOf('Topper') === 0 ? 'topper' : (m ? 'letra' : 'inicial')) : p.vistaPrevia;
+    if (tipo === 'inicial') {
+      var FL = FUENTES_LETRA[d.fuenteL], FN = FUENTES_NOMBRE[d.fuenteN];
+      var pinta = function (c, id) {
+        if (c !== 'Dorado') return (window.LUATEC_COLORES || {})[c] || '#ccc';
+        s += '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a67c1a"/><stop offset=".5" stop-color="#f1d27a"/><stop offset="1" stop-color="#b88c22"/></linearGradient></defs>';
+        return 'url(#' + id + ')';
+      };
+      var cL = pinta(d.colorL, 'gL'), cN = pinta(d.colorN, 'gN');
+      var tx = function (x, y, size, txt, F2, col, extra) {
+        return '<text x="' + x + '" y="' + y + '" font-family="' + F2.f.replace(/'/g, '&#39;') + '" font-weight="' + F2.w + '" font-size="' + size.toFixed(1) + '" fill="' + col + '" text-anchor="middle" dominant-baseline="central"' + (extra || '') + '>' + esc(txt) + '</text>';
+      };
+      s += '<ellipse cx="150" cy="204" rx="110" ry="9" fill="#000" opacity=".08"/>' +
+        tx(150, 108, 196, nombre.charAt(0).toUpperCase(), FL, cL, ' filter="drop-shadow(0 3px 2px rgba(0,0,0,.18))"') +
+        tx(150, 116, tam(nombre, 250, 62) * 1.05, nombre, FN, cN, ' stroke="#00000055" stroke-width="2.5" paint-order="stroke"');
+    } else if (tipo === 'chapita') {
+      var OSC = '#2f3645', ROS = '#e99a92', CRE = '#fbf3e6', HUECO = '#f5f0e8';
+      var forma = function (cuerpo) { return '<g fill="' + OSC + '" stroke="' + OSC + '" stroke-width="22" stroke-linejoin="round">' + cuerpo + '</g>'; };
+      var rosa = function (cuerpo) { return '<g fill="' + ROS + '">' + cuerpo + '</g>'; };
+      var argolla = function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="17" fill="' + OSC + '"/><circle cx="' + x + '" cy="' + y + '" r="7" fill="' + HUECO + '"/>'; };
+      var nom = function (x, y, ancho, max) { return t(x, y, tam(nombre, ancho, max), nombre, CRE, ' stroke="' + OSC + '" stroke-width="1.2"'); };
+      if (m === 'Hueso') {
+        var hueso = '<rect x="78" y="86" width="144" height="48" rx="8"/><circle cx="74" cy="88" r="26"/><circle cx="74" cy="132" r="26"/><circle cx="226" cy="88" r="26"/><circle cx="226" cy="132" r="26"/>';
+        s += argolla(36, 110) + forma(hueso) + rosa(hueso) + nom(150, 112, 128, 40);
+      } else if (m === 'Carita de gato') {
+        var gato = '<path d="M94 104 L98 40 L140 70Z"/><path d="M206 104 L202 40 L160 70Z"/><circle cx="150" cy="126" r="66"/>';
+        s += forma(gato) + rosa(gato) + argolla(150, 58) + nom(150, 134, 108, 40);
+      } else if (m === 'Carita de perro') {
+        var orejas = '<ellipse cx="90" cy="112" rx="26" ry="50" transform="rotate(22 90 112)"/><ellipse cx="210" cy="112" rx="26" ry="50" transform="rotate(-22 210 112)"/>';
+        var cara = '<circle cx="150" cy="118" r="64"/>';
+        s += argolla(150, 46) + forma(orejas + cara) + '<g fill="#d9837b">' + orejas + '</g>' + '<circle cx="150" cy="118" r="64" fill="' + ROS + '" stroke="' + OSC + '" stroke-width="8"/>' + nom(150, 122, 104, 40);
+      } else {
+        var dedos = '<ellipse cx="86" cy="106" rx="22" ry="26" transform="rotate(-25 86 106)"/><ellipse cx="124" cy="70" rx="22" ry="28" transform="rotate(-8 124 70)"/>' +
+          '<ellipse cx="176" cy="70" rx="22" ry="28" transform="rotate(8 176 70)"/><ellipse cx="214" cy="106" rx="22" ry="26" transform="rotate(25 214 106)"/>';
+        var almohada = '<ellipse cx="150" cy="154" rx="64" ry="46"/>';
+        s += argolla(150, 30) + forma('<ellipse cx="150" cy="120" rx="76" ry="58"/>' + dedos + almohada) + rosa(dedos + almohada) + nom(150, 160, 104, 38);
+      }
+    } else if (tipo === 'nacimiento') {
       var datos1 = [d._fecha, d._hora].join('  ·  '), datos2 = [d._peso, d._medida].join('  ·  ');
       if (m === 'Nube') {
         s += '<path d="M70 150 Q44 150 44 126 Q44 100 72 102 Q76 70 112 72 Q130 44 164 58 Q202 52 208 90 Q240 92 238 122 Q236 150 208 150Z" fill="#fff" stroke="#bcd7f5" stroke-width="5"/>' +

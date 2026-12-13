@@ -601,3 +601,13 @@
 .fpasos__nav { display: flex; gap: 10px; justify-content: space-between; }
 .fpasos__nav .btn[data-paso="1"] { margin-left: auto; }
 .ficha__info [hidden] { display: none !important; }
+
+/* Próximamente + editor de Nombres y letras */
+.badge--pronto { background: #2f3645; color: #fff; }
+.ficha__pronto { display: grid; gap: 12px; padding: 16px; border-radius: 16px; background: rgba(255,122,26,.08); border: 1px solid rgba(255,122,26,.35); }
+.ficha__pronto p { margin: 0; color: #1c2340; opacity: 1; }
+.ficha__pronto .btn { justify-self: start; display: inline-flex; gap: 8px; align-items: center; }
+.cajon__link small { font-size: 11px; opacity: .7; margin-left: 6px; text-transform: uppercase; letter-spacing: .06em; }
+.vista__grupo { display: grid; gap: 8px; padding-top: 6px; }
+.vista__sub { margin: 0; font-size: 13px; font-weight: 700; color: var(--navy); }
+.vista__grupo .ficha__swatches { gap: 8px; }

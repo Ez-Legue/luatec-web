@@ -23,7 +23,7 @@
                      Dejalo vacío [] si el producto no se elige por color
                      (en los personalizados los colores se charlan por WhatsApp).
      vistaPrevia   → Opcional. Dibujo en vivo con lo que escribe el cliente:
-                     "nombre3d" (letras y toppers), "nacimiento" o "cartel"
+                     "nombre3d" (letra y nombre), "chapita", "nacimiento" o "cartel"
      modelos       → Opcional. Modelos para elegir, con dibujo o foto:
                      [{ nombre: "Cilindro", foto: "croquis/lampara-cilindro.svg" }]
                      También sirve para medidas con precio:
@@ -39,6 +39,7 @@
      nuevo         → true = etiqueta "NUEVO"
      destacado     → true = aparece primero y en la portada
      visible       → false = lo oculta sin borrarlo
+     proximamente  → true = se ve con la etiqueta "Próximamente" y se consulta por WhatsApp
    ========================================================= */
 
 window.LUATEC_PRODUCTOS = [
@@ -46,20 +47,13 @@ window.LUATEC_PRODUCTOS = [
     nombre: "Estatua o busto con tu foto",
     categoria: "Personalizados",
     ilustrativa: true,
-    descripcion: "Mandanos una foto y la convertimos en una figura impresa en 3D. Podés pedir: busto, cuerpo entero, con tu mascota, de pareja o de toda la familia. Te mostramos la vista previa antes de imprimir.",
-    material: "PLA · terminación piedra, dorada o plateada",
+    descripcion: "Mandanos una foto y la convertimos en una figura impresa en 3D. Te mostramos la vista previa antes de imprimir.",
+    material: "PLA · dorado, blanco o negro",
     medidas: "De 10 a 20 cm de alto",
     precio: null,
     desde: false,
     fotos: ["estatua-abuela.jpg", "estatua.jpg"],
-    colores: ["Piedra", "Dorado", "Plateado"],
-    modelos: [
-      { nombre: "Busto", foto: "croquis/estatua-busto.svg" },
-      { nombre: "Cuerpo entero", foto: "croquis/estatua-cuerpo.svg" },
-      { nombre: "Con mascota", foto: "croquis/estatua-mascota.svg" },
-      { nombre: "Pareja o familia", foto: "croquis/estatua-pareja.svg" }
-    ],
-    nombreColor: "Terminación",
+    colores: ["Dorado", "Blanco", "Negro"],
     personalizable: true,
     ejemplo: "Ej: busto de 15 cm",
     pideFoto: true,
@@ -131,6 +125,7 @@ window.LUATEC_PRODUCTOS = [
   {
     nombre: "Placa de nacimiento para bebé",
     categoria: "Personalizados",
+    proximamente: true,
     ilustrativa: true,
     descripcion: "El nombre, la fecha, la hora, el peso y la medida del bebé, con foto opcional. Podés pedir: arcoíris, nube, luna o corazón, en los colores del cuarto.",
     material: "PLA · colores a elección",
@@ -139,46 +134,40 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["nacimiento.jpg"],
     colores: [],
-    vistaPrevia: "nacimiento",
-    modelos: [
-      { nombre: "Arcoíris", foto: "croquis/nac-arcoiris.svg" },
-      { nombre: "Nube", foto: "croquis/nac-nube.svg" },
-      { nombre: "Luna", foto: "croquis/nac-luna.svg" },
-      { nombre: "Corazón", foto: "croquis/nac-corazon.svg" }
-    ],
     personalizable: true,
     ejemplo: "Ej: Mila · 12/05 · 07:42 · 3,180 kg · 51 cm",
-    pideFoto: false,
-    nuevo: true,
-    destacado: false,
-    visible: true
-  },
-  {
-    nombre: "Cartel o placa con tu nombre o logo",
-    categoria: "Personalizados",
-    ilustrativa: true,
-    descripcion: "Letras en relieve con el diseño que quieras. Podés pedir: cartel para tu local, número y apellido para la puerta, placa para escritorio o carteles de \"pagá con QR\" e Instagram.",
-    material: "PLA · colores a elección",
-    medidas: "",
-    precio: null,
-    desde: false,
-    fotos: ["placa.jpg"],
-    colores: [],
-    modelos: [
-      { nombre: "Chico · 15 x 8 cm", precio: null },
-      { nombre: "Mediano · 25 x 12 cm", precio: null },
-      { nombre: "Grande · 35 x 18 cm", precio: null }
-    ],
-    personalizable: true,
-    ejemplo: "Ej: Taller Sofi, con una tacita",
     pideFoto: false,
     nuevo: false,
     destacado: false,
     visible: true
   },
   {
+    nombre: "Chapita para collar con nombre",
+    categoria: "Personalizados",
+    descripcion: "La chapita para el collar de tu perro o gato, con su nombre en el centro. Elegí la forma, escribí el nombre y mirá cómo queda.",
+    material: "PLA · 2 colores",
+    medidas: "Aprox. 3,5 cm",
+    precio: null,
+    desde: false,
+    fotos: ["chapita-patita.jpg"],
+    colores: [],
+    vistaPrevia: "chapita",
+    modelos: [
+      { nombre: "Patita", foto: "croquis/chapita-patita.svg" },
+      { nombre: "Hueso", foto: "croquis/chapita-hueso.svg" },
+      { nombre: "Carita de gato", foto: "croquis/chapita-gato.svg" },
+      { nombre: "Carita de perro", foto: "croquis/chapita-perro.svg" }
+    ],
+    personalizable: true,
+    pideFoto: false,
+    nuevo: true,
+    destacado: false,
+    visible: true
+  },
+  {
     nombre: "Cortadores y sellos de galletas a medida",
     categoria: "Personalizados",
+    proximamente: true,
     ilustrativa: true,
     descripcion: "Con la forma, el nombre o el dibujo que quieras. Podés pedir: formas para cumpleaños, nombres, el logo de tu emprendimiento o sellos de \"Gracias\".",
     material: "PLA apto contacto breve con masa",
@@ -187,11 +176,6 @@ window.LUATEC_PRODUCTOS = [
     desde: false,
     fotos: ["cortadores.jpg"],
     colores: [],
-    modelos: [
-      { nombre: "Silueta", foto: "croquis/cortador-silueta.svg" },
-      { nombre: "Con sello", foto: "croquis/cortador-sello.svg" },
-      { nombre: "Set de formas", foto: "croquis/cortador-set.svg" }
-    ],
     personalizable: true,
     ejemplo: "Ej: nombre Mia + forma de corazón",
     pideFoto: false,
