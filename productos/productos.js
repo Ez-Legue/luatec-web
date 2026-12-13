@@ -70,12 +70,12 @@ window.LUATEC_PRODUCTOS = [
     nombre: "Lámpara con mi foto",
     categoria: "Personalizados",
     ilustrativa: true,
-    descripcion: "Apagada parece un relieve blanco; prendida aparece tu foto iluminada (litofanía). Un regalo que emociona.",
+    descripcion: "Apagada parece un relieve blanco; prendida aparece tu foto iluminada (litofanía). Puede ser en forma de luna o la clásica: la forma la charlamos por WhatsApp. Un regalo que emociona.",
     material: "PLA blanco · LED cálido",
     medidas: "",
     precio: null,
     desde: false,
-    fotos: ["litofania.jpg"],
+    fotos: ["lampara-luna-familia.jpg", "litofania.jpg", "lampara-luna-encendida.jpg", "lampara-luna-fotos.jpg"],
     colores: [],
     personalizable: false,
     pideFoto: true,
@@ -284,7 +284,7 @@ window.LUATEC_PRODUCTOS = [
     pideFoto: true,
     nuevo: true,
     destacado: true,
-    visible: true
+    visible: false
   },
   {
     nombre: "Sillón soporte para auriculares",
