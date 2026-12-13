@@ -406,7 +406,7 @@
         '<div class="ficha__comprar">' +
           '<div class="cant" role="group" aria-label="Cantidad">' +
             '<button type="button" data-cant="-1" aria-label="Uno menos">−</button>' +
-            '<output id="fichaCant" aria-live="polite">1</output>' +
+            '<input type="number" id="fichaCant" class="cant__num" min="1" max="999" value="1" inputmode="numeric" aria-label="Cantidad">' +
             '<button type="button" data-cant="1" aria-label="Uno más">+</button>' +
           '</div>' +
           '<button type="button" class="btn btn--primary ficha__add" id="fichaAgregar">' + iconoCarrito() +
@@ -428,7 +428,10 @@
     if (p.categoria === PERSO && !p.proximamente) armarPasos(p, sel, error);
     function redibujar() { if (lienzo) lienzo.innerHTML = dibujoVista(p, sel.modelo || (p.modelos[0] && p.modelos[0].nombre), datosVista(fichaCont, p)); }
     redibujar();
-    fichaCont.oninput = function (e) { if (e.target.hasAttribute('data-vista')) redibujar(); };
+    fichaCont.oninput = function (e) {
+      if (e.target === cantOut) { sel.cant = Math.max(1, Math.min(999, parseInt(cantOut.value, 10) || 1)); return; }
+      if (e.target.hasAttribute('data-vista')) redibujar();
+    };
 
     fichaCont.onclick = function (e) {
       var mini = e.target.closest('[data-foto]');
@@ -438,8 +441,8 @@
       }
       var c = e.target.closest('[data-cant]');
       if (c) {
-        sel.cant = Math.max(1, Math.min(99, sel.cant + Number(c.getAttribute('data-cant'))));
-        cantOut.textContent = sel.cant;
+        sel.cant = Math.max(1, Math.min(999, sel.cant + Number(c.getAttribute('data-cant'))));
+        cantOut.value = sel.cant;
       }
     };
     fichaCont.onchange = function (e) {

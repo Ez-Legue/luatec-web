@@ -217,7 +217,7 @@ window.LUATEC_PRODUCTOS = [
     nombre: "Nombres para lápices, pulseras y cables",
     categoria: "Personalizados",
     ilustrativa: true,
-    descripcion: "Nombres en colores para el lápiz, la pulsera o el cable del cargador. La pulsera lleva el nombre y hasta 4 emojis o formas (corazón, estrella, patita, rayo…). Ideal para la vuelta al cole y souvenirs. Los colores y detalles los vemos por WhatsApp.",
+    descripcion: "Nombres en colores para el lápiz, la pulsera o el cable del cargador. La pulsera lleva el nombre y hasta 4 emojis o formas (corazón, estrella, patita, rayo…). Ideal para la vuelta al cole y souvenirs. Poné cuántos querés y te pasamos el precio por WhatsApp, junto con los colores y detalles.",
     material: "PLA · colores a elección",
     medidas: "",
     precio: null,
@@ -226,7 +226,7 @@ window.LUATEC_PRODUCTOS = [
     colores: [],
     tipoModelo: "modelo",
     modelos: [
-      { nombre: "Para lápiz", precio: 1250, mayor: { desde: 30, precio: 1000 } },
+      { nombre: "Para lápiz" },
       { nombre: "Pulsera", nota: "Hasta 4 emojis o formas" },
       { nombre: "Para cable" }
     ],
