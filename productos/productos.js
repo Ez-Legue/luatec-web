@@ -24,6 +24,7 @@
                      (en los personalizados los colores se charlan por WhatsApp).
      vistaPrevia   → Opcional. Dibujo en vivo con lo que escribe el cliente:
                      "nombre3d" (letra y nombre), "chapita", "nacimiento" o "cartel"
+     tipoModelo    → Opcional. Cómo se llaman las opciones: "modelo", "medida" o "forma"
      modelos       → Opcional. Modelos para elegir, con dibujo o foto:
                      [{ nombre: "Cilindro", foto: "croquis/lampara-cilindro.svg" }]
                      También sirve para medidas con precio:
@@ -152,11 +153,12 @@ window.LUATEC_PRODUCTOS = [
     fotos: ["chapita-patita.jpg"],
     colores: [],
     vistaPrevia: "chapita",
+    tipoModelo: "forma",
     modelos: [
-      { nombre: "Patita", foto: "croquis/chapita-patita.svg" },
-      { nombre: "Hueso", foto: "croquis/chapita-hueso.svg" },
-      { nombre: "Carita de gato", foto: "croquis/chapita-gato.svg" },
-      { nombre: "Carita de perro", foto: "croquis/chapita-perro.svg" }
+      { nombre: "Patita" },
+      { nombre: "Hueso" },
+      { nombre: "Carita de gato" },
+      { nombre: "Carita de perro" }
     ],
     personalizable: true,
     pideFoto: false,

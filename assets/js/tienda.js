@@ -54,6 +54,7 @@
   ];
   var COLORES_LETRA = ['Blanco', 'Negro', 'Rosa', 'Celeste', 'Amarillo', 'Verde', 'Violeta', 'Rojo', 'Azul', 'Dorado'];
 
+  var TIPO_MOD = { modelo: ['Modelo', 'el modelo', 'un modelo'], medida: ['Medida', 'la medida', 'una medida'], forma: ['Forma', 'la forma', 'una forma'] };
   var productos = (window.LUATEC_PRODUCTOS || [])
     .filter(function (p) { return p && p.nombre && p.visible !== false; })
     .map(function (p, i) {
@@ -78,6 +79,7 @@
         fotosColor: p.fotosColor || {},
         vistaPrevia: ['nombre3d', 'chapita', 'nacimiento', 'cartel'].indexOf(p.vistaPrevia) !== -1 ? p.vistaPrevia : '',
         modelos: Array.isArray(p.modelos) ? p.modelos.filter(function (m) { return m && m.nombre; }) : [],
+        tipoModelo: TIPO_MOD[p.tipoModelo] ? p.tipoModelo : ((p.modelos || []).some(function (m) { return m && m.foto; }) ? 'modelo' : 'medida'),
         nuevo: !!p.nuevo,
         proximamente: !!p.proximamente,
         destacado: !!p.destacado
@@ -372,7 +374,7 @@
         '</dl>' : '') +
         (p.proximamente ? '<div class="ficha__pronto"><p><strong>Próximamente.</strong> Lo estamos terminando. Si te interesa, escribinos y te avisamos apenas esté listo.</p>' +
           '<a class="btn btn--naranja" target="_blank" rel="noopener" href="https://wa.me/' + String(CFG.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola Luatec! Me interesa "' + p.nombre + '". ¿Cuándo va a estar?') + '">' + iconoWa() + '<span>Consultar por WhatsApp</span></a></div>' : '') +
-        (p.proximamente ? '' : (p.modelos.length ? '<fieldset class="ficha__modelos"><legend>' + (p.modelos.some(function (m) { return m.foto; }) ? 'Modelo' : 'Medida') + ': <strong id="fichaModeloNombre">' + esc(sel.modelo || 'elegí uno') + '</strong></legend>' +
+        (p.proximamente ? '' : (p.modelos.length ? '<fieldset class="ficha__modelos"><legend>' + TIPO_MOD[p.tipoModelo][0] + ': <strong id="fichaModeloNombre">' + esc(sel.modelo || (p.tipoModelo === 'modelo' ? 'elegí uno' : 'elegí una')) + '</strong></legend>' +
           '<div class="ficha__modelos-grid">' + p.modelos.map(function (m) {
             return '<label class="modelo-op"><input type="radio" name="fichaModelo" value="' + esc(m.nombre) + '"' + (m.nombre === sel.modelo ? ' checked' : '') + '>' +
               '<span class="modelo-op__caja">' + (m.foto ? '<img src="' + IMG + esc(m.foto) + '" alt="" loading="lazy">' : '') +
@@ -447,7 +449,7 @@
     };
     if (!p.proximamente) fichaCont.querySelector('#fichaAgregar').addEventListener('click', function () {
       if (p.modelos.length > 1 && !sel.modelo) {
-        error.textContent = 'Elegí ' + (p.modelos.some(function (m) { return m.foto; }) ? 'un modelo' : 'una medida') + ' para seguir.';
+        error.textContent = 'Elegí ' + TIPO_MOD[p.tipoModelo][2] + ' para seguir.';
         error.hidden = false;
         return;
       }
@@ -482,7 +484,7 @@
     var q = function (c) { return fichaCont.querySelector(c); };
     var info = q('.ficha__info');
     var grupos = [
-      { t: q('.ficha__modelos') ? (p.modelos.some(function (m) { return m.foto; }) ? 'Elegí el modelo' : 'Elegí la medida') : 'Conocé el producto', els: [q('.ficha__desc'), q('.ficha__datos'), q('.ficha__modelos')] },
+      { t: q('.ficha__modelos') ? 'Elegí ' + TIPO_MOD[p.tipoModelo][1] : 'Conocé el producto', els: [q('.ficha__desc'), q('.ficha__datos'), q('.ficha__modelos')] },
       { t: 'Personalizalo', els: [q('.vista'), q('.ficha__colores'), q('.ficha__nota')].concat([].slice.call(info.querySelectorAll(':scope > .ficha__campo'))) },
       { t: 'Confirmá y sumalo', els: [q('.ficha__foto-aviso'), q('.ficha__comprar'), q('.ficha__garantias'), q('.ficha__compartir')] }
     ];
@@ -500,7 +502,7 @@
     var i = 0;
     function ir(n, inicio) {
       if (n > i) {
-        if (i === 0 && p.modelos.length > 1 && !sel.modelo) { error.textContent = 'Elegí ' + (p.modelos.some(function (m) { return m.foto; }) ? 'un modelo' : 'una medida') + ' para seguir.'; error.hidden = false; return; }
+        if (i === 0 && p.modelos.length > 1 && !sel.modelo) { error.textContent = 'Elegí ' + TIPO_MOD[p.tipoModelo][2] + ' para seguir.'; error.hidden = false; return; }
         if (grupos[i].els.indexOf(q('.ficha__colores')) !== -1 && p.colores.length > 1 && !sel.color) { error.textContent = 'Elegí una opción de ' + p.nombreColor.toLowerCase() + ' para seguir.'; error.hidden = false; return; }
       }
       error.hidden = true;
