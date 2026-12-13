@@ -304,13 +304,17 @@ window.LUATEC_PRODUCTOS = [
   {
     nombre: "Agarre de cortina",
     categoria: "Hogar",
-    descripcion: "Abrazadera rayada para juntar la cortina. Le da un toque moderno al ambiente y se pone y saca en segundos.",
+    descripcion: "Abrazadera para juntar la cortina, en dos modelos: rayado o cruce. Le da un toque moderno al ambiente y se pone y saca en segundos.",
     material: "PLA",
     medidas: "",
     precio: null,
     desde: false,
-    fotos: ["agarre-cortina-1.jpg", "agarre-cortina-2.jpg"],
+    fotos: ["agarre-cortina-1.jpg", "agarre-cortina-2.jpg", "agarre-cortina-cruce.jpg"],
     colores: [],
+    modelos: [
+      { nombre: "Rayado", foto: "agarre-cortina-1.jpg" },
+      { nombre: "Cruce", foto: "agarre-cortina-cruce.jpg" }
+    ],
     personalizable: false,
     nuevo: true,
     destacado: false,
