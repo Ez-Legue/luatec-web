@@ -252,6 +252,21 @@ window.LUATEC_PRODUCTOS = [
     visible: true
   },
   {
+    nombre: "Llavero copa del mundo",
+    categoria: "Accesorios",
+    descripcion: "La copa en miniatura, dorada, con argolla para llavero. Ideal para regalar o para la mochila.",
+    material: "PLA dorado",
+    medidas: "",
+    precio: 2000,
+    desde: false,
+    fotos: ["llavero-copa.jpg"],
+    colores: [],
+    personalizable: false,
+    nuevo: true,
+    destacado: true,
+    visible: true
+  },
+  {
     nombre: "Lámpara luna con foto propia",
     categoria: "Personalizados",
     ilustrativa: true,
