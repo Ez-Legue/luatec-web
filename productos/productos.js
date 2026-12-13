@@ -267,7 +267,7 @@ window.LUATEC_PRODUCTOS = [
     medidas: "",
     precio: 18500,
     desde: false,
-    fotos: ["lampara.svg"],
+    fotos: ["lampara-luna-encendida.jpg", "lampara-luna-fotos.jpg"],
     colores: ["Blanco"],
     personalizable: false,
     nuevo: true,
