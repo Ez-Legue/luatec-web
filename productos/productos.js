@@ -150,7 +150,7 @@ window.LUATEC_PRODUCTOS = [
     medidas: "Aprox. 3,5 cm",
     precio: null,
     desde: false,
-    fotos: ["chapita-patita.jpg"],
+    fotos: ["chapita-gato-bella.jpg", "chapita-patita.jpg"],
     colores: [],
     vistaPrevia: "chapita",
     tipoModelo: "forma",
@@ -206,7 +206,7 @@ window.LUATEC_PRODUCTOS = [
     pideFoto: false,
     nuevo: false,
     destacado: false,
-    visible: true
+    visible: false
   },
   {
     nombre: "Nombres para lápices, pulseras y cables",
