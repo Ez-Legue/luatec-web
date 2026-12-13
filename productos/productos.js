@@ -278,7 +278,7 @@ window.LUATEC_PRODUCTOS = [
     medidas: "",
     precio: null,
     desde: false,
-    fotos: ["lampara-luna-encendida.jpg", "lampara-luna-fotos.jpg"],
+    fotos: ["lampara-luna-familia.jpg", "lampara-luna-encendida.jpg", "lampara-luna-fotos.jpg"],
     colores: [],
     personalizable: true,
     pideFoto: true,
