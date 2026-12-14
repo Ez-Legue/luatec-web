@@ -184,3 +184,10 @@ main .section--ice { background: radial-gradient(800px 400px at 100% 0%, rgba(47
 }
 /* Próximamente dentro de la tienda */
 .prod--pronto { filter: grayscale(1); opacity: .55; cursor: default; }
+/* Cartel "¿Tenés una idea?" en la portada */
+.idea-banda--portada { margin-top: 22px; padding: 16px 20px; gap: 14px; border-radius: 18px; max-width: 560px; }
+.idea-banda--portada .idea-banda__icono { width: 44px; height: 44px; font-size: 20px; border-radius: 12px; }
+.idea-banda--portada .idea-banda__txt strong { font-size: clamp(16px, 1.6vw, 20px); }
+.idea-banda--portada .idea-banda__txt span { font-size: 14px; }
+.idea-banda--portada .idea-banda__cta { padding: 9px 16px; font-size: 13px; }
+@media (max-width: 720px) { .idea-banda--portada { flex-direction: row; align-items: center; } .idea-banda--portada .idea-banda__cta { display: none; } }

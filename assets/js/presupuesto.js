@@ -13,6 +13,15 @@
   var error = document.getElementById('presuError');
   var nota = document.getElementById('presuNota');
 
+  // Al tocar un cartel "¿Tenés una idea?" baja al formulario y deja listo para escribir.
+  document.querySelectorAll('.idea-banda').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { document.getElementById('presuNombre').focus({ preventScroll: true }); }, 600);
+    });
+  });
+
   function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
 
   form.addEventListener('submit', function (e) {
