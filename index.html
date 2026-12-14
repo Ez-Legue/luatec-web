@@ -305,9 +305,13 @@
             <label class="presu__campo">¿Qué desea que le imprimamos?
               <textarea id="presuIdea" name="idea" rows="5" placeholder="Ej: 30 llaveros con el logo de mi local, en azul y blanco" required></textarea>
             </label>
+            <label class="presu__campo presu__archivo"><span>Foto o archivo 3D <em>(opcional)</em></span>
+              <input type="file" id="presuArchivo" name="attachment" accept="image/*,.stl,.3mf,.obj,.step,.stp,.pdf">
+              <small>Foto, dibujo, STL, 3MF u OBJ. Hasta 10 MB.</small>
+            </label>
             <p class="presu__error" id="presuError" role="alert" hidden></p>
             <button type="submit" class="btn btn--primary btn--block">Enviar por WhatsApp</button>
-            <p class="presu__nota" id="presuNota" role="status">Se abre WhatsApp con tu consulta lista para enviar. Si tenés una foto o el archivo, mandalo ahí.</p>
+            <p class="presu__nota" id="presuNota" role="status">Se abre WhatsApp con tu consulta lista para enviar. Si adjuntaste un archivo, nos llega por mail.</p>
           </form>
         </div>
       </div>
