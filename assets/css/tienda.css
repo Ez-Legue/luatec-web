@@ -618,6 +618,7 @@
 .ficha__directo { display: grid; gap: 12px; }
 .ficha__directo .btn { justify-self: start; display: inline-flex; gap: 8px; align-items: center; }
 .ficha__directo input { max-width: 140px; }
-.ficha__mayor { display: inline-flex; align-items: center; gap: 8px; margin: -4px 0 4px; padding: 8px 14px; border-radius: 999px; background: #25d366; color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; justify-self: start; width: fit-content; }
-.ficha__mayor svg { width: 18px; height: 18px; }
+.ficha__mayor { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 2px 0 6px; padding: 16px 22px; border-radius: 16px; background: #25d366; color: #fff; font-weight: 800; font-size: 18px; text-decoration: none; width: 100%; box-shadow: 0 8px 22px rgba(37,211,102,.35); }
+.ficha__mayor:hover { background: #1fbe5a; }
+.ficha__mayor svg { width: 24px; height: 24px; }
 .cant .cant__num { width: 56px; border: 0; text-align: center; font: inherit; font-weight: 800; color: var(--navy); background: transparent; -moz-appearance: textfield; } .cant .cant__num::-webkit-inner-spin-button, .cant .cant__num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }

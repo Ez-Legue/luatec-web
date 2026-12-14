@@ -184,7 +184,7 @@
       if (estado.orden === 'menor') return precioOrden(a, 1) - precioOrden(b, 1);
       if (estado.orden === 'mayor') return precioOrden(b, -1) - precioOrden(a, -1);
       if (estado.orden === 'nuevos') return (b.nuevo - a.nuevo) || (a.orden - b.orden);
-      return (a.proximamente - b.proximamente) || (b.destacado - a.destacado) || (b.nuevo - a.nuevo) || (a.orden - b.orden);
+      return (a.proximamente - b.proximamente) || (b.destacado - a.destacado) || (a.orden - b.orden);
     });
     if (contador) contador.textContent = lista.length === 1 ? '1 producto' : lista.length + ' productos';
     grilla.innerHTML = lista.length
@@ -382,7 +382,7 @@
         '<h2 id="fichaTitulo" class="ficha__titulo">' + esc(p.nombre) + '</h2>' +
         '<p class="ficha__precio">' + precioHtml(p) + '</p>' +
         (p.porMayor ? '<a class="ficha__mayor" target="_blank" rel="noopener" href="https://wa.me/' + String(CFG.whatsapp || '').replace(/\D/g, '') + '?text=' +
-          encodeURIComponent('¡Hola Luatec! Quiero consultar el precio por mayor de: ' + p.nombre) + '">' + iconoWa() + '<span>¿Por mayor? Consultá por WhatsApp</span></a>' : '') +
+          encodeURIComponent('¡Hola Luatec! Quiero consultar el precio por mayor de: ' + p.nombre) + '">' + iconoWa() + '<span>Consultar por mayor</span></a>' : '') +
         (p.descripcion ? '<p class="ficha__desc">' + esc(p.descripcion) + '</p>' : '') +
         ((p.material || p.medidas) ? '<dl class="ficha__datos">' +
           (p.material ? '<div><dt>Material</dt><dd>' + esc(p.material) + '</dd></div>' : '') +

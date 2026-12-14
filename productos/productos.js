@@ -42,12 +42,29 @@
      nuevo         → true = etiqueta "NUEVO"
      destacado     → true = aparece primero y en la portada
      visible       → false = lo oculta sin borrarlo
-     porMayor      → true = muestra "¿Por mayor? Consultá por WhatsApp" debajo del precio
+     porMayor      → true = muestra el botón grande "Consultar por mayor" (WhatsApp)
      pedidoDirecto → true = en la ficha solo se pone la cantidad y va directo a WhatsApp
      proximamente  → true = se ve con la etiqueta "Próximamente" y se consulta por WhatsApp
    ========================================================= */
 
 window.LUATEC_PRODUCTOS = [
+  {
+    nombre: "Lámpara con mi foto",
+    categoria: "Personalizados",
+    ilustrativa: true,
+    descripcion: "Apagada parece un relieve blanco; prendida aparece tu foto iluminada (litofanía). Puede ser en forma de luna o la clásica: la forma la charlamos por WhatsApp. Un regalo que emociona.",
+    material: "PLA blanco · LED cálido",
+    medidas: "",
+    precio: null,
+    desde: false,
+    fotos: ["lampara-luna-familia.jpg", "litofania.jpg", "lampara-luna-encendida.jpg", "lampara-luna-fotos.jpg"],
+    colores: [],
+    personalizable: false,
+    pideFoto: true,
+    nuevo: false,
+    destacado: true,
+    visible: true
+  },
   {
     nombre: "Estatua o busto con tu foto",
     categoria: "Personalizados",
@@ -63,23 +80,6 @@ window.LUATEC_PRODUCTOS = [
     ejemplo: "Ej: busto de 15 cm",
     pideFoto: true,
     nuevo: true,
-    destacado: true,
-    visible: true
-  },
-  {
-    nombre: "Lámpara con mi foto",
-    categoria: "Personalizados",
-    ilustrativa: true,
-    descripcion: "Apagada parece un relieve blanco; prendida aparece tu foto iluminada (litofanía). Puede ser en forma de luna o la clásica: la forma la charlamos por WhatsApp. Un regalo que emociona.",
-    material: "PLA blanco · LED cálido",
-    medidas: "",
-    precio: null,
-    desde: false,
-    fotos: ["lampara-luna-familia.jpg", "litofania.jpg", "lampara-luna-encendida.jpg", "lampara-luna-fotos.jpg"],
-    colores: [],
-    personalizable: false,
-    pideFoto: true,
-    nuevo: false,
     destacado: true,
     visible: true
   },
@@ -248,6 +248,7 @@ window.LUATEC_PRODUCTOS = [
     desde: true,
     fotos: ["llavero-luatec.jpg", "llaveros-variedad.jpg", "llaveros-taller.jpg"],
     colores: [],
+    porMayor: true,
     pedidoDirecto: true,
     personalizable: true,
     nuevo: true,
@@ -260,7 +261,7 @@ window.LUATEC_PRODUCTOS = [
     descripcion: "La copa en miniatura, dorada, con argolla para llavero. Ideal para regalar o para la mochila.",
     material: "PLA dorado",
     medidas: "",
-    precio: 2500,
+    precio: 2300,
     desde: false,
     fotos: ["llavero-copa-sola.jpg", "llavero-copa.jpg"],
     colores: [],
