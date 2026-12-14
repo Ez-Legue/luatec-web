@@ -304,6 +304,21 @@ window.LUATEC_PRODUCTOS = [
     visible: true
   },
   {
+    nombre: "Soporte para celular",
+    categoria: "Hogar",
+    descripcion: "Soporte en forma de onda para apoyar el celular en el escritorio o la mesa de luz. Ideal para videollamadas, recetas o ver videos.",
+    material: "PLA",
+    medidas: "",
+    precio: null,
+    desde: false,
+    fotos: ["soporte-celular.jpg", "soporte-celular-colores.jpg"],
+    colores: ["Gris", "Madera", "Azul", "Otro"],
+    personalizable: false,
+    nuevo: true,
+    destacado: true,
+    visible: true
+  },
+  {
     nombre: "Agarre de cortina",
     categoria: "Hogar",
     descripcion: "Abrazadera para juntar la cortina, en dos modelos: rayado o cruce. Le da un toque moderno al ambiente y se pone y saca en segundos.",
