@@ -200,7 +200,7 @@
         '<div class="prod__body"><p class="prod__cat">' + esc(p.categoria) + '</p><h3 class="prod__title">' + esc(p.nombre) + '</h3>' +
         '<div class="prod__pie"><p class="prod__precio"><span class="precio__cotizar">Próximamente</span></p></div></div></article>';
     }
-    var accion = p.precio === null ? 'Consultar' : (p.colores.length > 1 || p.personalizable ? 'Elegir' : 'Agregar');
+    var accion = p.precio === null ? 'Cotizar' : (p.colores.length > 1 || p.personalizable ? 'Elegir' : 'Agregar');
     return '' +
       '<article class="prod" style="--i:' + i + '" data-ficha="' + p.id + '" tabindex="0" aria-label="' + esc(p.nombre) + ', ' + esc(textoPrecio(p)) + '. Ver ficha">' +
         '<div class="prod__media">' +
