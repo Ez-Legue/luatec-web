@@ -156,7 +156,7 @@ main .section--ice { background: radial-gradient(800px 400px at 100% 0%, rgba(47
 }
 
 /* Trabajos reales */
-.trabajos__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 28px; }
+.trabajos__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
 .trabajo { margin: 0; border-radius: 18px; overflow: hidden; background: #0b1238; border: 1px solid rgba(255,255,255,.08); }
 .trabajo img, .trabajo video { display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; }
 .trabajo figcaption { padding: 12px 14px; font-size: 14px; font-weight: 600; color: #e8ecff; }
