@@ -86,6 +86,7 @@
         pedidoDirecto: !!p.pedidoDirecto,
         porMayor: !!p.porMayor,
         textoLabel: p.textoLabel || '',
+        campos: Array.isArray(p.campos) ? p.campos.filter(Boolean) : [],
         destacado: !!p.destacado
       };
     });
@@ -409,7 +410,8 @@
           }).join('') + '</div></fieldset>' : '') +
         (p.vistaPrevia ? camposVista(p) : '') +
         (!p.colores.length && p.categoria === 'Personalizados' && p.vistaPrevia !== 'nombre3d' ? '<p class="ficha__nota">Los colores y los últimos detalles los charlamos juntos por WhatsApp.</p>' : '') +
-        (p.personalizable && !p.vistaPrevia ? '<label class="ficha__campo"><span>' + (p.textoLabel ? esc(p.textoLabel) : (p.categoria === 'Personalizados' ? 'Contanos qué querés' : 'Nombre o texto a personalizar') + ' <em>(opcional)</em>') + '</span>' +
+        (p.campos.length ? p.campos.map(function (c, i) { return '<label class="ficha__campo"><span>' + esc(c) + '</span><input type="text" class="ficha-campo-txt" data-campo="' + esc(c) + '" maxlength="40"></label>'; }).join('') : '') +
+        (p.personalizable && !p.vistaPrevia && !p.campos.length ? '<label class="ficha__campo"><span>' + (p.textoLabel ? esc(p.textoLabel) : (p.categoria === 'Personalizados' ? 'Contanos qué querés' : 'Nombre o texto a personalizar') + ' <em>(opcional)</em>') + '</span>' +
           '<input type="text" id="fichaTexto" maxlength="60" placeholder="' + esc(p.ejemplo || 'Ej: Sofi, Juan 10, tu logo…') + '"></label>' : '') +
         (p.pideFoto ? '<p class="ficha__foto-aviso">' + iconoCamara() + '<span><strong>Este producto se hace con tu foto.</strong> Cuando mandes el pedido, adjuntá la foto en el mismo chat de WhatsApp. Te mostramos una vista previa antes de imprimir.</span></p>' : '') +
         '<div class="ficha__comprar">' +
@@ -434,7 +436,7 @@
     var error = fichaCont.querySelector('#fichaError');
     var colorNombre = fichaCont.querySelector('#fichaColorNombre');
     var lienzo = fichaCont.querySelector('#vistaLienzo');
-    if (p.categoria === PERSO && !p.proximamente) armarPasos(p, sel, error);
+    // (sin pasos: se elige y se agrega al carrito directo)
     function redibujar() { if (lienzo) lienzo.innerHTML = dibujoVista(p, sel.modelo || (p.modelos[0] && p.modelos[0].nombre), datosVista(fichaCont, p)); }
     redibujar();
     fichaCont.oninput = function (e) {
@@ -495,7 +497,9 @@
         error.hidden = false;
         return;
       }
-      var texto = p.vistaPrevia ? textoVista(p, datosVista(fichaCont, p)) : (p.personalizable ? fichaCont.querySelector('#fichaTexto').value.trim() : '');
+      var texto = p.vistaPrevia ? textoVista(p, datosVista(fichaCont, p)) :
+        p.campos.length ? [].map.call(fichaCont.querySelectorAll('.ficha-campo-txt'), function (inp) { return inp.value.trim() ? inp.getAttribute('data-campo') + ': ' + inp.value.trim() : ''; }).filter(Boolean).join(' · ') :
+        (p.personalizable ? fichaCont.querySelector('#fichaTexto').value.trim() : '');
       cerrarFicha(true);
       var mod = p.modelos.filter(function (m) { return m.nombre === sel.modelo; })[0];
       var pp = mod && tienePrecio(mod.precio) ? Object.assign({}, p, { precio: Number(mod.precio), desde: false, mayor: mod.mayor || null }) : p;
