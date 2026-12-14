@@ -552,7 +552,9 @@
   .hay-carrito .site-footer { padding-bottom: 100px; }
   .wa-flotante { width: 52px; height: 52px; right: 14px; }
   .music-player { left: 14px; }
-  .music-btn__label, #musicaMenu, #musicaSig { display: none; }
+  .music-btn__label { display: none; }
+  #musicaMenu, #musicaSig { width: 40px; height: 40px; }
+  .music-list { max-width: calc(100vw - 28px); }
   .music-btn { width: 46px; height: 46px; padding: 0; justify-content: center; opacity: .9; }
   .toast { top: 12px; }
 }

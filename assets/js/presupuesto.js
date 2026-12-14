@@ -82,7 +82,7 @@
     }
     error.hidden = true;
 
-    var msg = '¡Hola LUATEC! Soy ' + d.Nombre + '. Quiero que me impriman:\n\n' + d.Idea;
+    var msg = '¡Hola LUATEC! Soy ' + d.Nombre + '.\n\n¿Podrás imprimir esto?:\n' + d.Idea;
 
     // WhatsApp: se abre en una pestaña nueva (en el celular, en la app)
     var url = 'https://wa.me/' + (CFG.whatsapp || '') + '?text=' + encodeURIComponent(msg);
