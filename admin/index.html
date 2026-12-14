@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Luatec · Panel de productos</title>
+<link rel="icon" href="../assets/img/logo.png">
+<style>
+  :root{
+    --navy:#020D5C; --blue:#1B4F91; --glow:#4FA3FF; --ice:#EAF3FF;
+    --ink:#0b1240; --muted:#4a5375; --line:#dbe4f3; --ok:#1f8a4c; --bad:#c0392b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f4f7fc;padding-bottom:110px}
+  header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+  header img{height:30px}
+  header h1{font-size:17px;margin:0;flex:1;font-weight:700}
+  header button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:6px 10px;font-size:13px}
+  main{max-width:760px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+  h2{font-size:18px;margin:0 0 8px}
+  p{margin:6px 0}
+  .muted{color:var(--muted);font-size:14px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 4px}
+  input[type=text],input[type=number],input[type=password],textarea,select{
+    width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  textarea{min-height:70px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--glow);border-color:transparent}
+  button{font:inherit;cursor:pointer}
+  .btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;background:var(--blue);color:#fff}
+  .btn.sec{background:var(--ice);color:var(--blue)}
+  .btn.bad{background:#fdecea;color:var(--bad)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .row{display:flex;gap:10px;align-items:center}
+  .row > *{flex:1}
+  .check{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--ink);margin:10px 0}
+  .check input{width:22px;height:22px;flex:none}
+  details summary{cursor:pointer;color:var(--blue);font-weight:600;margin-top:8px}
+  ol{padding-left:20px;margin:8px 0} ol li{margin:4px 0}
+  code{background:var(--ice);padding:1px 5px;border-radius:5px}
+
+  /* lista de productos */
+  .prod{scroll-margin-top:76px;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+  .prod.oculto{opacity:.6}
+  .prod.cambiado{border-color:var(--glow);box-shadow:0 0 0 2px rgba(79,163,255,.25)}
+  .prod__cab{display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer}
+  .prod__cab img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--ice);flex:none}
+  .prod__txt{flex:1;min-width:0}
+  .prod__txt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prod__txt span{font-size:14px;color:var(--muted)}
+  .tag{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:4px;background:var(--ice);color:var(--blue)}
+  .prod__flecha{font-size:20px;color:var(--muted);transition:transform .2s}
+  .prod.abierto .prod__flecha{transform:rotate(90deg)}
+  .prod__form{display:none;padding:0 14px 16px;border-top:1px solid var(--line)}
+  .prod.abierto .prod__form{display:block}
+
+  .fotos{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .foto{position:relative;width:92px;height:92px;border-radius:12px;overflow:hidden;background:var(--ice);border:1px solid var(--line)}
+  .foto img{width:100%;height:100%;object-fit:cover}
+  .foto .x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:28px;padding:0}
+  .foto .izq{position:absolute;bottom:4px;left:4px;border:0;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:3px 6px}
+  .foto .principal{position:absolute;bottom:4px;left:4px;background:var(--blue);color:#fff;font-size:11px;border-radius:8px;padding:3px 6px}
+  .foto.nueva{outline:2px solid var(--glow)}
+  .foto.agregar{display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--blue);font-weight:700;font-size:13px;cursor:pointer;border:2px dashed var(--glow)}
+  .foto.agregar span{font-size:28px;line-height:1}
+
+  .colores{display:flex;flex-wrap:wrap;gap:8px}
+  .color{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 10px 6px 6px;background:#fff;font-size:14px}
+  .color i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:block}
+  .color.si{border-color:var(--blue);background:var(--ice);font-weight:700}
+
+  .acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .acciones .btn{flex:1;min-width:120px;padding:10px}
+
+  /* barra de abajo */
+  .barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:6}
+  .barra__in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .barra__info{flex:1;font-size:14px;color:var(--muted)}
+  .barra .btn{padding:14px 20px;font-size:16px}
+  .aviso{border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+  .aviso.ok{background:#e6f6ec;color:var(--ok)}
+  .aviso.bad{background:#fdecea;color:var(--bad)}
+  .aviso.info{background:var(--ice);color:var(--blue)}
+  .oculto-js{display:none !important}
+</style>
+</head>
+<body>
+<header>
+  <img src="../assets/img/logo-blanco.png" alt="" onerror="this.remove()">
+  <h1>Panel de productos</h1>
+  <button id="btnSalir" class="oculto-js" type="button">Salir</button>
+</header>
+
+<main>
+  <div id="aviso"></div>
+
+  <!-- Paso único: pegar la clave -->
+  <section id="pantallaClave" class="card oculto-js">
+    <h2>Conectar el panel (una sola vez)</h2>
+    <p class="muted">Pegá acá la clave de GitHub que creaste. Se guarda solo en este celular o compu, no se publica en ningún lado.</p>
+    <label for="clave">Clave de GitHub</label>
+    <input id="clave" type="password" autocomplete="off" placeholder="github_pat_...">
+    <p style="margin-top:12px"><button id="btnClave" class="btn" type="button">Conectar</button></p>
+    <details>
+      <summary>¿Cómo saco la clave?</summary>
+      <ol>
+        <li>Entrá a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (con tu cuenta Ez-Legue).</li>
+        <li><b>Token name:</b> <code>panel luatec</code>. <b>Expiration:</b> elegí <i>Custom</i> y poné una fecha a un año.</li>
+        <li><b>Repository access:</b> <i>Only select repositories</i> → elegí <code>luatec-web</code>.</li>
+        <li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b>: <i>Read and write</i>.</li>
+        <li>Abajo de todo: <b>Generate token</b>, copiá la clave (empieza con <code>github_pat_</code>) y pegala acá arriba.</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- Lista de productos -->
+  <section id="pantallaLista" class="oculto-js">
+    <p class="muted">Tocá un producto para cambiar fotos, precio o datos. Cuando termines, tocá <b>Cargar en página</b> abajo.</p>
+    <div id="lista"></div>
+    <button id="btnNuevo" class="btn sec" type="button" style="width:100%;margin-top:6px">+ Agregar producto</button>
+    <p class="muted" style="margin-top:18px">Ver la página: <a id="linkWeb" href="../" target="_blank" rel="noopener">ez-legue.github.io/luatec-web</a></p>
+  </section>
+
+  <p id="cargando" class="muted">Cargando…</p>
+</main>
+
+<div class="barra oculto-js" id="barra">
+  <div class="barra__in">
+    <div class="barra__info" id="barraInfo">Sin cambios</div>
+    <button class="btn" id="btnCargar" type="button" disabled>Cargar en página</button>
+  </div>
+</div>
+
+<input type="file" id="inputFoto" accept="image/*" multiple hidden>
+
+<script>
+(function () {
+  'use strict';
+
+  var DUENIO = 'Ez-Legue', REPO = 'luatec-web';
+  var params = new URLSearchParams(location.search);
+  var RAMA = params.get('rama') || 'main';
+  var API = 'https://api.github.com/repos/' + DUENIO + '/' + REPO;
+  var RUTA = 'productos/productos.js';
+  var CARPETA = 'productos/imagenes/';
+  var CLAVE_LS = 'luatec_panel_clave';
+  var CAMPOS = ['nombre','categoria','descripcion','material','medidas','precio','desde','fotos','colores','personalizable','ejemplo','pideFoto','nuevo','destacado','visible'];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var clave = localStorage.getItem(CLAVE_LS) || '';
+  var original = '';           // texto de productos.js tal cual está en GitHub
+  var originalSha = '';        // sha del archivo, para detectar cambios de otro lado
+  var productos = [];          // lo que se edita
+  var colores = {};
+  var inicial = '';            // productos serializados al cargar, para saber si hay cambios
+  var abierto = -1;
+  var fotoDestino = -1;
+  var publicando = false;
+
+  /* ---------- utilidades ---------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function b64aTexto(b64) { var bin = atob(b64.replace(/\s/g, '')); var bytes = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new TextDecoder('utf-8').decode(bytes); }
+  function slug(s) { return String(s || 'producto').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'producto'; }
+  function plata(n) { return '$' + Number(n).toLocaleString('es-AR'); }
+  function aviso(tipo, html) { $('aviso').innerHTML = html ? '<div class="aviso ' + tipo + '">' + html + '</div>' : ''; if (html) window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function mostrar(id, si) { $(id).classList.toggle('oculto-js', !si); }
+
+  function api(ruta, opciones) {
+    opciones = opciones || {};
+    return fetch(ruta.indexOf('http') === 0 ? ruta : API + ruta, {
+      method: opciones.method || 'GET',
+      headers: { 'Authorization': 'Bearer ' + clave, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: opciones.body ? JSON.stringify(opciones.body) : undefined,
+      cache: 'no-store'
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var data = t ? JSON.parse(t) : {};
+        if (!r.ok) { var e = new Error(data.message || ('Error ' + r.status)); e.status = r.status; throw e; }
+        return data;
+      });
+    });
+  }
+
+  function urlFoto(f) {
+    if (typeof f === 'object') return f.dataUrl;
+    return 'https://raw.githubusercontent.com/' + DUENIO + '/' + REPO + '/' + encodeURIComponent(RAMA).replace(/%2F/g, '/') + '/' + CARPETA + encodeURIComponent(f);
+  }
+
+  /* ---------- leer y escribir productos.js ---------- */
+  function leerArchivo(texto) {
+    var falsa = {};
+    new Function('window', texto)(falsa);
+    if (!Array.isArray(falsa.LUATEC_PRODUCTOS)) throw new Error('No encontré la lista de productos en productos.js');
+    return { productos: falsa.LUATEC_PRODUCTOS, colores: falsa.LUATEC_COLORES || {} };
+  }
+
+  function normalizar(p) {
+    var n = {};
+    CAMPOS.forEach(function (k) { n[k] = p[k]; });
+    n.nombre = n.nombre || ''; n.categoria = n.categoria || ''; n.descripcion = n.descripcion || '';
+    n.material = n.material || ''; n.medidas = n.medidas || '';
+    n.precio = (n.precio === null || n.precio === undefined || n.precio === '') ? null : Number(n.precio);
+    n.desde = !!n.desde; n.personalizable = !!n.personalizable; n.nuevo = !!n.nuevo; n.destacado = !!n.destacado;
+    n.visible = n.visible !== false;
+    n.fotos = Array.isArray(n.fotos) ? n.fotos.slice() : (p.imagen ? [p.imagen] : []);
+    n.colores = Array.isArray(n.colores) ? n.colores.slice() : [];
+    // campos extra (ej: ejemplo, pideFoto) se conservan tal cual
+    Object.keys(p).forEach(function (k) { if (CAMPOS.indexOf(k) < 0 && k !== 'imagen' && p[k] !== undefined) n[k] = p[k]; });
+    return n;
+  }
+
+  function nombreFoto(f) { return typeof f === 'object' ? f.nombre : f; }
+
+  function serializar(lista) {
+    return '[\n' + lista.map(function (p) {
+      var claves = CAMPOS.concat(Object.keys(p).filter(function (k) { return CAMPOS.indexOf(k) < 0; })).filter(function (k) { return p[k] !== undefined; });
+      return '  {\n' + claves.map(function (k) {
+        var v = p[k];
+        if (k === 'fotos') v = v.map(nombreFoto);
+        var txt = Array.isArray(v) ? '[' + v.map(function (x) { return JSON.stringify(x); }).join(', ') + ']' : JSON.stringify(v);
+        return '    ' + k + ': ' + txt;
+      }).join(',\n') + '\n  }';
+    }).join(',\n') + '\n]';
+  }
+
+  function armarArchivo(lista) {
+    var marca = 'window.LUATEC_PRODUCTOS = ';
+    var ini = original.indexOf(marca);
+    var fin = original.indexOf('\n];', ini);
+    if (ini < 0 || fin < 0) throw new Error('productos.js tiene un formato que no reconozco');
+    return original.slice(0, ini + marca.length) + serializar(lista) + original.slice(fin + 2);
+  }
+
+  function plano(p) { var c = Object.assign({}, p); c.fotos = p.fotos.map(nombreFoto); return c; }
+  function snap(lista) { return JSON.stringify(lista.map(plano)); }
+  function hayCambios() { return snap(productos) !== inicial; }
+
+  /* ---------- carga inicial ---------- */
+  function cargar() {
+    aviso('', '');
+    mostrar('cargando', true); mostrar('pantallaLista', false); mostrar('barra', false);
+    return api('/contents/' + RUTA + '?ref=' + encodeURIComponent(RAMA)).then(function (d) {
+      original = b64aTexto(d.content);
+      originalSha = d.sha;
+      var r = leerArchivo(original);
+      productos = r.productos.map(normalizar);
+      colores = r.colores;
+      inicial = snap(productos);
+      abierto = -1;
+      mostrar('cargando', false); mostrar('pantallaClave', false);
+      mostrar('pantallaLista', true); mostrar('barra', true); mostrar('btnSalir', true);
+      dibujar();
+    }).catch(function (e) {
+      mostrar('cargando', false);
+      if (e.status === 401 || e.status === 403 || e.status === 404) {
+        localStorage.removeItem(CLAVE_LS); clave = '';
+        mostrar('pantallaClave', true); mostrar('btnSalir', false);
+        aviso('bad', 'La clave no funcionó (' + esc(e.message) + '). Revisá que tenga acceso a <b>luatec-web</b> con <b>Contents: Read and write</b> y pegala de nuevo.');
+      } else {
+        aviso('bad', 'No pude leer los productos: ' + esc(e.message) + '. <a href="#" onclick="location.reload();return false">Reintentar</a>');
+      }
+    });
+  }
+
+  /* ---------- dibujar ---------- */
+  function dibujar() {
+    var categorias = {};
+    productos.forEach(function (p) { if (p.categoria) categorias[p.categoria] = 1; });
+    var listaCat = '<datalist id="cats">' + Object.keys(categorias).map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist>';
+    var inicialLista = JSON.parse(inicial);
+
+    $('lista').innerHTML = listaCat + productos.map(function (p, i) {
+      var cambiado = !inicialLista[i] || JSON.stringify(inicialLista[i]) !== JSON.stringify(plano(p));
+      var precio = p.precio === null ? 'A cotizar' : (p.desde ? 'Desde ' : '') + plata(p.precio);
+      var foto = p.fotos[0] ? urlFoto(p.fotos[0]) : '../productos/imagenes/sin-imagen.svg';
+      return '<div class="prod' + (i === abierto ? ' abierto' : '') + (p.visible ? '' : ' oculto') + (cambiado ? ' cambiado' : '') + '" data-i="' + i + '">' +
+        '<div class="prod__cab" data-accion="abrir">' +
+          '<img src="' + esc(foto) + '" alt="" onerror="this.src=\'../productos/imagenes/sin-imagen.svg\'">' +
+          '<div class="prod__txt"><b>' + esc(p.nombre || '(sin nombre)') + '</b><span>' + esc(precio) +
+            (p.visible ? '' : ' <span class="tag">OCULTO</span>') + (p.nuevo ? ' <span class="tag">NUEVO</span>' : '') + (p.destacado ? ' <span class="tag">★</span>' : '') +
+          '</span></div><div class="prod__flecha">›</div></div>' +
+        (i === abierto ? formulario(p, i) : '') +
+      '</div>';
+    }).join('');
+
+    var n = hayCambios();
+    $('btnCargar').disabled = !n || publicando;
+    $('barraInfo').textContent = publicando ? 'Subiendo…' : (n ? 'Tenés cambios sin cargar' : 'Todo al día');
+  }
+
+  function formulario(p, i) {
+    var fotos = p.fotos.map(function (f, j) {
+      return '<div class="foto' + (typeof f === 'object' ? ' nueva' : '') + '">' +
+        '<img src="' + esc(urlFoto(f)) + '" alt="" onerror="this.src=\'../productos/imagenes/sin-imagen.svg\'">' +
+        '<button class="x" type="button" data-accion="sacarFoto" data-j="' + j + '" aria-label="Sacar foto">✕</button>' +
+        (j === 0 ? '<span class="principal">Principal</span>' : '<button class="izq" type="button" data-accion="principal" data-j="' + j + '">Hacer principal</button>') +
+      '</div>';
+    }).join('') + '<div class="foto agregar" data-accion="agregarFoto"><span>+</span>Foto</div>';
+
+    var chips = Object.keys(colores).map(function (c) {
+      var si = p.colores.indexOf(c) >= 0;
+      return '<button type="button" class="color' + (si ? ' si' : '') + '" data-accion="color" data-c="' + esc(c) + '"><i style="background:' + esc(colores[c]) + '"></i>' + esc(c) + '</button>';
+    }).join('');
+
+    return '<div class="prod__form">' +
+      '<label>Fotos (la primera es la principal)</label><div class="fotos">' + fotos + '</div>' +
+      '<label>Nombre</label><input type="text" data-campo="nombre" value="' + esc(p.nombre) + '">' +
+      '<label>Precio (solo el número, sin $ ni puntos)</label>' +
+      '<div class="row"><input type="number" inputmode="numeric" min="0" step="1" data-campo="precio" value="' + (p.precio === null ? '' : p.precio) + '"' + (p.precio === null ? ' disabled placeholder="A cotizar"' : '') + '></div>' +
+      '<label class="check"><input type="checkbox" data-campo="cotizar"' + (p.precio === null ? ' checked' : '') + '> A cotizar (sin precio fijo)</label>' +
+      '<label class="check"><input type="checkbox" data-campo="desde"' + (p.desde ? ' checked' : '') + '> Mostrar "Desde $…"</label>' +
+      '<label>Categoría</label><input type="text" list="cats" data-campo="categoria" value="' + esc(p.categoria) + '">' +
+      '<label>Descripción</label><textarea data-campo="descripcion">' + esc(p.descripcion) + '</textarea>' +
+      '<div class="row"><div><label>Material</label><input type="text" data-campo="material" value="' + esc(p.material) + '"></div>' +
+      '<div><label>Medidas</label><input type="text" data-campo="medidas" value="' + esc(p.medidas) + '"></div></div>' +
+      '<label>Colores que se pueden elegir</label><div class="colores">' + chips + '</div>' +
+      '<label class="check"><input type="checkbox" data-campo="visible"' + (p.visible ? ' checked' : '') + '> Se ve en la página</label>' +
+      '<label class="check"><input type="checkbox" data-campo="destacado"' + (p.destacado ? ' checked' : '') + '> Destacado (aparece primero)</label>' +
+      '<label class="check"><input type="checkbox" data-campo="nuevo"' + (p.nuevo ? ' checked' : '') + '> Etiqueta NUEVO</label>' +
+      '<label class="check"><input type="checkbox" data-campo="personalizable"' + (p.personalizable ? ' checked' : '') + '> Personalizable (el cliente escribe un texto)</label>' +
+      (p.personalizable ? '<label>Texto de ejemplo para el cliente (opcional)</label><input type="text" data-campo="ejemplo" value="' + esc(p.ejemplo || '') + '" placeholder="Ej: Martina">' : '') +
+      '<label class="check"><input type="checkbox" data-campo="pideFoto"' + (p.pideFoto ? ' checked' : '') + '> Se hace con una foto del cliente (la manda por WhatsApp)</label>' +
+      '<div class="acciones">' +
+        '<button type="button" class="btn sec" data-accion="subir"' + (i === 0 ? ' disabled' : '') + '>↑ Subir</button>' +
+        '<button type="button" class="btn sec" data-accion="bajar"' + (i === productos.length - 1 ? ' disabled' : '') + '>↓ Bajar</button>' +
+        '<button type="button" class="btn bad" data-accion="borrar">Borrar producto</button>' +
+      '</div></div>';
+  }
+
+  /* ---------- eventos ---------- */
+  function refrescarBarra() {
+    var n = hayCambios();
+    $('btnCargar').disabled = !n || publicando;
+    $('barraInfo').textContent = n ? 'Tenés cambios sin cargar' : 'Todo al día';
+  }
+
+  $('lista').addEventListener('input', function (ev) {
+    var campo = ev.target.getAttribute('data-campo'); if (!campo) return;
+    var i = +ev.target.closest('.prod').getAttribute('data-i'); var p = productos[i];
+    if (campo === 'precio') { p.precio = ev.target.value === '' ? 0 : Math.max(0, Math.round(Number(ev.target.value))); }
+    else if (ev.target.type !== 'checkbox') { p[campo] = ev.target.value; }
+    if (campo === 'nombre' || campo === 'precio') {
+      var cab = ev.target.closest('.prod');
+      cab.querySelector('.prod__txt b').textContent = p.nombre || '(sin nombre)';
+      cab.querySelector('.prod__txt span').firstChild.textContent = p.precio === null ? 'A cotizar' : (p.desde ? 'Desde ' : '') + plata(p.precio);
+    }
+    ev.target.closest('.prod').classList.add('cambiado');
+    refrescarBarra();
+  });
+
+  $('lista').addEventListener('change', function (ev) {
+    var campo = ev.target.getAttribute('data-campo'); if (!campo || ev.target.type !== 'checkbox') return;
+    var i = +ev.target.closest('.prod').getAttribute('data-i'); var p = productos[i];
+    if (campo === 'cotizar') p.precio = ev.target.checked ? null : 0;
+    else p[campo] = ev.target.checked;
+    dibujar();
+  });
+
+  $('lista').addEventListener('click', function (ev) {
+    var el = ev.target.closest('[data-accion]'); if (!el) return;
+    var cont = el.closest('.prod'); var i = +cont.getAttribute('data-i'); var p = productos[i];
+    var accion = el.getAttribute('data-accion');
+    if (accion === 'abrir') { abierto = abierto === i ? -1 : i; dibujar(); if (abierto === i) cont = document.querySelector('.prod[data-i="' + i + '"]'), cont.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+    if (accion === 'agregarFoto') { fotoDestino = i; $('inputFoto').value = ''; $('inputFoto').click(); return; }
+    if (accion === 'sacarFoto') { p.fotos.splice(+el.getAttribute('data-j'), 1); }
+    if (accion === 'principal') { var j = +el.getAttribute('data-j'); p.fotos.unshift(p.fotos.splice(j, 1)[0]); }
+    if (accion === 'color') { var c = el.getAttribute('data-c'); var k = p.colores.indexOf(c); if (k >= 0) p.colores.splice(k, 1); else p.colores.push(c); }
+    if (accion === 'subir' && i > 0) { productos.splice(i - 1, 0, productos.splice(i, 1)[0]); abierto = i - 1; }
+    if (accion === 'bajar' && i < productos.length - 1) { productos.splice(i + 1, 0, productos.splice(i, 1)[0]); abierto = i + 1; }
+    if (accion === 'borrar') {
+      if (el.getAttribute('data-seguro') !== '1') { el.setAttribute('data-seguro', '1'); el.textContent = '¿Seguro? Tocá de nuevo'; return; }
+      productos.splice(i, 1); abierto = -1;
+    }
+    dibujar();
+  });
+
+  $('btnNuevo').addEventListener('click', function () {
+    productos.push(normalizar({ nombre: '', categoria: '', descripcion: '', material: 'PLA', medidas: '', precio: 0, desde: false, fotos: [], colores: [], visible: true }));
+    abierto = productos.length - 1;
+    dibujar();
+    var el = document.querySelector('.prod[data-i="' + abierto + '"]');
+    el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    var input = el.querySelector('[data-campo="nombre"]'); if (input) input.focus();
+  });
+
+  /* ---------- fotos: achicar antes de subir ---------- */
+  function achicar(archivo) {
+    return new Promise(function (ok, mal) {
+      var url = URL.createObjectURL(archivo);
+      var img = new Image();
+      img.onload = function () {
+        var max = 1600, w = img.naturalWidth, h = img.naturalHeight;
+        var escala = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas');
+        c.width = Math.round(w * escala); c.height = Math.round(h * escala);
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        ok(c.toDataURL('image/jpeg', 0.84));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); mal(new Error('No pude abrir la foto "' + archivo.name + '"')); };
+      img.src = url;
+    });
+  }
+
+  $('inputFoto').addEventListener('change', function () {
+    var i = fotoDestino; var p = productos[i]; if (!p) return;
+    var archivos = Array.prototype.slice.call(this.files || []);
+    if (!archivos.length) return;
+    $('barraInfo').textContent = 'Preparando fotos…';
+    archivos.reduce(function (cadena, archivo, n) {
+      return cadena.then(function () {
+        return achicar(archivo).then(function (dataUrl) {
+          var nombre = slug(p.nombre) + '-' + Date.now().toString(36) + n + '.jpg';
+          p.fotos.push({ nombre: nombre, dataUrl: dataUrl });
+        });
+      });
+    }, Promise.resolve()).then(dibujar).catch(function (e) { aviso('bad', esc(e.message)); dibujar(); });
+  });
+
+  /* ---------- publicar: un solo commit con fotos + productos.js ---------- */
+  function validar() {
+    for (var i = 0; i < productos.length; i++) {
+      var p = productos[i];
+      if (!String(p.nombre).trim()) return 'Hay un producto sin nombre (el número ' + (i + 1) + ').';
+      if (p.precio !== null && !(p.precio >= 0)) return 'Revisá el precio de "' + p.nombre + '".';
+    }
+    return '';
+  }
+
+  function publicar() {
+    var error = validar();
+    if (error) { aviso('bad', esc(error)); return; }
+    publicando = true; dibujar();
+    $('barraInfo').textContent = 'Subiendo a la página…';
+
+    var nuevas = [];
+    productos.forEach(function (p) { p.fotos.forEach(function (f) { if (typeof f === 'object') nuevas.push(f); }); });
+    var archivoNuevo = armarArchivo(productos);
+    var intentos = 0;
+
+    function intentar() {
+      intentos++;
+      var cabeza, arbolBase;
+      return api('/git/ref/heads/' + RAMA).then(function (ref) {
+        cabeza = ref.object.sha;
+        return api('/git/commits/' + cabeza);
+      }).then(function (commit) {
+        arbolBase = commit.tree.sha;
+        // ¿alguien cambió productos.js desde otro lado mientras editabas?
+        return api('/contents/' + RUTA + '?ref=' + cabeza);
+      }).then(function (actual) {
+        if (actual.sha !== originalSha) { var e = new Error('cambiado'); e.cambiado = true; throw e; }
+        return Promise.all(nuevas.map(function (f) {
+          if (f.blob) return f.blob;
+          return api('/git/blobs', { method: 'POST', body: { content: f.dataUrl.split(',')[1], encoding: 'base64' } }).then(function (b) { f.blob = b.sha; return b.sha; });
+        }));
+      }).then(function () {
+        var arbol = nuevas.map(function (f) { return { path: CARPETA + f.nombre, mode: '100644', type: 'blob', sha: f.blob }; });
+        arbol.push({ path: RUTA, mode: '100644', type: 'blob', content: archivoNuevo });
+        return api('/git/trees', { method: 'POST', body: { base_tree: arbolBase, tree: arbol } });
+      }).then(function (arbol) {
+        return api('/git/commits', { method: 'POST', body: { message: 'Productos actualizados desde el panel', tree: arbol.sha, parents: [cabeza] } });
+      }).then(function (commit) {
+        return api('/git/refs/heads/' + RAMA, { method: 'PATCH', body: { sha: commit.sha, force: false } });
+      }).catch(function (e) {
+        if (!e.cambiado && e.status === 422 && intentos < 3) return intentar();
+        throw e;
+      });
+    }
+
+    intentar().then(function () {
+      publicando = false;
+      return cargar().then(function () {
+        aviso('ok', '<b>¡Listo, cargado!</b> La página se actualiza sola en 1 o 2 minutos. Si no ves el cambio, recargá la página de la tienda.');
+      });
+    }).catch(function (e) {
+      publicando = false; dibujar();
+      if (e.cambiado) aviso('bad', 'Los productos se cambiaron desde otro lado mientras editabas. Copiá lo que cambiaste, <a href="#" onclick="location.reload();return false">recargá el panel</a> y hacelo de nuevo.');
+      else if (e.status === 401 || e.status === 403) aviso('bad', 'La clave no tiene permiso para guardar. Tiene que tener <b>Contents: Read and write</b>. (' + esc(e.message) + ')');
+      else aviso('bad', 'No se pudo cargar: ' + esc(e.message) + '. Tus cambios siguen acá, probá de nuevo.');
+    });
+  }
+
+  $('btnCargar').addEventListener('click', publicar);
+
+  /* ---------- clave ---------- */
+  $('btnClave').addEventListener('click', function () {
+    var v = $('clave').value.trim();
+    if (!v) { aviso('bad', 'Pegá la clave primero.'); return; }
+    clave = v; localStorage.setItem(CLAVE_LS, v); $('clave').value = '';
+    cargar();
+  });
+
+  $('btnSalir').addEventListener('click', function () {
+    if (hayCambios() && $('btnSalir').getAttribute('data-seguro') !== '1') { $('btnSalir').setAttribute('data-seguro', '1'); $('btnSalir').textContent = 'Hay cambios sin cargar. ¿Salir igual?'; return; }
+    localStorage.removeItem(CLAVE_LS); location.reload();
+  });
+
+  window.addEventListener('beforeunload', function (e) { if (original && hayCambios()) { e.preventDefault(); e.returnValue = ''; } });
+
+  if (RAMA !== 'main') document.title += ' (prueba: ' + RAMA + ')';
+  if (clave) cargar(); else { mostrar('cargando', false); mostrar('pantallaClave', true); }
+})();
+</script>
+</body>
+</html>
