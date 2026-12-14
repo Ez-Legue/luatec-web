@@ -14,7 +14,7 @@
   --line: #dbe4f3;
   --white: #ffffff;
   --radius: 20px;
-  --max: 1200px;
+  --max: 1520px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
