@@ -168,3 +168,19 @@ main .section--ice { background: radial-gradient(800px 400px at 100% 0%, rgba(47
 /* Botones de borde dentro de paneles claros (ficha, carrito) */
 .ficha .btn--outline, .carrito .btn--outline { color: #020D5C; border-color: #020D5C; background: #fff; }
 .ficha .btn--outline:hover, .carrito .btn--outline:hover { background: #020D5C; color: #fff; }
+
+/* Banda naranja "¿Tenés otra idea?" a todo lo ancho, debajo de los productos */
+.idea-banda { display: flex; align-items: center; gap: 22px; margin-top: 28px; padding: 28px 32px; border-radius: 22px; text-decoration: none; color: #fff;
+  background: linear-gradient(120deg, var(--naranja), #e2560f 55%, #b4380a); box-shadow: 0 24px 50px -24px rgba(255,122,26,.6); transition: transform .2s ease; }
+.idea-banda:hover { transform: translateY(-2px); }
+.idea-banda__icono { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px; background: rgba(255,255,255,.18); font-size: 28px; }
+.idea-banda__txt { flex: 1; display: grid; gap: 4px; }
+.idea-banda__txt strong { font-family: 'Unbounded', sans-serif; font-size: clamp(18px, 2.2vw, 26px); line-height: 1.15; }
+.idea-banda__txt span { color: #ffe3cc; font-size: 15px; }
+.idea-banda__cta { flex: none; padding: 12px 20px; border-radius: 999px; background: #fff; color: #b4380a; font-weight: 800; font-size: 14px; }
+@media (max-width: 700px) {
+  .idea-banda { flex-direction: column; align-items: flex-start; padding: 22px; gap: 14px; }
+  .idea-banda__cta { align-self: stretch; text-align: center; }
+}
+/* Próximamente dentro de la tienda */
+.prod--pronto { filter: grayscale(1); opacity: .55; cursor: default; }

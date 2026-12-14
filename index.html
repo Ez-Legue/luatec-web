@@ -66,7 +66,7 @@
       <nav class="nav-luatec" aria-label="Navegación principal">
         <ul class="nav-luatec__list">
           <li><a class="nav-luatec__link" href="#tienda">Tienda</a></li>
-          <li><a class="nav-luatec__link" href="#personaliza">Personalizá</a></li>
+          <li><a class="nav-luatec__link" href="#tienda" data-ir-categoria="Personalizados">Personalizá</a></li>
           <li><a class="nav-luatec__link" href="#como-comprar">Cómo comprar</a></li>
           <li><a class="nav-luatec__link" href="#a-medida">A medida</a></li>
           <li><a class="nav-luatec__link" href="#preguntas">Preguntas</a></li>
@@ -89,7 +89,7 @@
     <nav class="nav-mobile" id="navMobile" aria-label="Navegación móvil">
       <ul class="nav-mobile__list">
         <li><a class="nav-mobile__link" href="#tienda">Tienda</a></li>
-        <li><a class="nav-mobile__link" href="#personaliza">Personalizá lo tuyo</a></li>
+        <li><a class="nav-mobile__link" href="#tienda" data-ir-categoria="Personalizados">Personalizá lo tuyo</a></li>
         <li><a class="nav-mobile__link" href="#como-comprar">Cómo comprar</a></li>
         <li><a class="nav-mobile__link" href="#a-medida">Pedidos a medida</a></li>
         <li><a class="nav-mobile__link" href="#preguntas">Preguntas frecuentes</a></li>
@@ -128,7 +128,7 @@
           <p class="portada__lead">Regalos personalizados, decoración y piezas técnicas <strong>listos para vos</strong>.<span class="portada__lead-extra"> Armá tu carrito y pedí directo por WhatsApp.</span></p>
           <div class="portada__acciones">
             <a href="#tienda" class="btn btn--naranja btn--lg"><span class="portada__largo">Explorar tienda</span><span class="portada__corto">Tienda</span> <span aria-hidden="true">→</span></a>
-            <a href="#personaliza" class="btn btn--vidrio btn--lg"><span class="portada__largo">Personalizá tu idea</span><span class="portada__corto">Personalizá</span> <span aria-hidden="true">✦</span></a>
+            <a href="#tienda" data-ir-categoria="Personalizados" class="btn btn--vidrio btn--lg"><span class="portada__largo">Personalizá tu idea</span><span class="portada__corto">Personalizá</span> <span aria-hidden="true">✦</span></a>
           </div>
         </div>
 
@@ -189,38 +189,19 @@
         <!-- Los productos se cargan solos desde productos/productos.js -->
         <div class="tienda__grid" id="catalogo"></div>
 
-        <div class="tienda__extra">
-          <p><strong>¿No encontrás lo que buscás?</strong> Lo diseñamos e imprimimos a tu medida.</p>
-          <a href="#a-medida" class="btn btn--outline btn--sm">Pedir presupuesto</a>
-        </div>
+        <a class="idea-banda" href="#a-medida">
+          <span class="idea-banda__icono" aria-hidden="true">✎</span>
+          <span class="idea-banda__txt"><strong>¿Tenés otra idea o un archivo 3D?</strong><span>Contanos qué necesitás y lo diseñamos e imprimimos a tu medida.</span></span>
+          <span class="idea-banda__cta">Contanos y lo diseñamos →</span>
+        </a>
       </div>
-    </section>
-
-    <!-- ============ PERSONALIZÁ LO TUYO ============ -->
-    <section class="section perso" id="personaliza" aria-labelledby="persoTitle">
-      <div class="container-luatec">
-        <div class="perso__head">
-          <div>
-            <p class="eyebrow"><span class="eyebrow__n">02</span>Personalizá lo tuyo</p>
-            <h2 id="persoTitle">Hecho con tu nombre, tu foto o tu idea</h2>
-          </div>
-          <ol class="perso__pasos">
-            <li><span>1</span>Elegís qué querés</li>
-            <li><span>2</span>Lo armás: modelo, nombre o foto</li>
-            <li><span>3</span>Lo cerramos por WhatsApp</li>
-          </ol>
-        </div>
-        <!-- Se llena solo con los productos de la categoría "Personalizados" -->
-        <div class="perso__grid" id="personalizaGrid"></div>
-      </div>
-      <div class="perso__capas" aria-hidden="true"></div>
     </section>
 
     <!-- ============ CÓMO COMPRAR ============ -->
     <section class="section section--navy" id="como-comprar" aria-labelledby="comoTitle">
       <div class="container-luatec">
         <div class="section__head section__head--center">
-          <p class="eyebrow"><span class="eyebrow__n">03</span>Cómo comprar</p>
+          <p class="eyebrow"><span class="eyebrow__n">02</span>Cómo comprar</p>
           <h2 id="comoTitle">Comprar es simple: en 3 pasos</h2>
         </div>
         <ol class="pasos">
@@ -251,7 +232,7 @@
       <div class="container-luatec">
         <div class="porque">
           <div class="porque__intro reveal">
-            <p class="eyebrow"><span class="eyebrow__n">04</span>Por qué LUATEC</p>
+            <p class="eyebrow"><span class="eyebrow__n">03</span>Por qué LUATEC</p>
             <h2 id="porqueTitle">Un taller de impresión 3D con trato cercano</h2>
             <p>Imprimimos cada pieza en nuestro taller de Ciudad Evita y la revisamos antes de entregarla. Si algo no está en la tienda, lo diseñamos para vos.</p>
           </div>
@@ -302,7 +283,7 @@
       <div class="container-luatec">
         <div class="presu">
           <div class="presu__intro">
-            <p class="eyebrow"><span class="eyebrow__n">05</span>Pedidos a medida</p>
+            <p class="eyebrow"><span class="eyebrow__n">04</span>Pedidos a medida</p>
             <h2 id="presupuestoTitle">¿Tenés una idea que no está en la tienda?</h2>
             <p>Contanos qué necesitás y te respondemos en menos de 24 horas con el precio. Si tenés una foto, un dibujo o el archivo 3D, mandalo después por WhatsApp.</p>
             <ul class="layer-list">
@@ -370,7 +351,7 @@
     <section class="section section--ice" id="preguntas" aria-labelledby="faqTitle">
       <div class="container-luatec faq">
         <div class="section__head section__head--center">
-          <p class="eyebrow"><span class="eyebrow__n">06</span>Preguntas frecuentes</p>
+          <p class="eyebrow"><span class="eyebrow__n">05</span>Preguntas frecuentes</p>
           <h2 id="faqTitle">Todo lo que tenés que saber</h2>
         </div>
         <details class="faq__item">
@@ -400,7 +381,7 @@
     <section class="section trabajos" id="trabajos" aria-labelledby="trabajosTitle">
       <div class="container-luatec">
         <div class="section__head section__head--center">
-          <p class="eyebrow"><span class="eyebrow__n">07</span>Trabajos reales</p>
+          <p class="eyebrow"><span class="eyebrow__n">06</span>Trabajos reales</p>
           <h2 id="trabajosTitle">Algunas cosas que ya hicimos</h2>
         </div>
         <div class="trabajos__grid">
@@ -460,7 +441,7 @@
         <p class="site-footer__title">Navegación</p>
         <ul class="site-footer__list">
           <li><a class="site-footer__link" href="#tienda">Tienda</a></li>
-          <li><a class="site-footer__link" href="#personaliza">Personalizá lo tuyo</a></li>
+          <li><a class="site-footer__link" href="#tienda" data-ir-categoria="Personalizados">Personalizá lo tuyo</a></li>
           <li><a class="site-footer__link" href="#como-comprar">Cómo comprar</a></li>
           <li><a class="site-footer__link" href="#a-medida">Pedidos a medida</a></li>
           <li><a class="site-footer__link" href="#preguntas">Preguntas frecuentes</a></li>

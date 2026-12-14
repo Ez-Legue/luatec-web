@@ -352,7 +352,7 @@ window.LUATEC_PRODUCTOS = [
     personalizable: false,
     nuevo: false,
     destacado: false,
-    visible: true
+    visible: false
   },
   {
     nombre: "Organizadores a medida",
@@ -367,7 +367,7 @@ window.LUATEC_PRODUCTOS = [
     personalizable: false,
     nuevo: false,
     destacado: false,
-    visible: true
+    visible: false
   },
   {
     nombre: "Piezas y prototipos",
@@ -382,7 +382,7 @@ window.LUATEC_PRODUCTOS = [
     personalizable: false,
     nuevo: false,
     destacado: false,
-    visible: true
+    visible: false
   }
 ];
 

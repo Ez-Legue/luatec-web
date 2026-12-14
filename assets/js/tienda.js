@@ -90,9 +90,9 @@
     });
   var porId = {};
   productos.forEach(function (p) { porId[p.id] = p; });
-  // Los personalizados van en su propia sección ("Personalizá lo tuyo"), no en la tienda
+  // Los personalizados van en la tienda, con su propio filtro
   var PERSO = 'Personalizados';
-  var catalogo = productos.filter(function (p) { return p.categoria !== PERSO; });
+  var catalogo = productos.slice();
   var personalizados = productos.filter(function (p) { return p.categoria === PERSO; });
 
   var items = leer();
@@ -181,7 +181,7 @@
       if (estado.orden === 'menor') return precioOrden(a, 1) - precioOrden(b, 1);
       if (estado.orden === 'mayor') return precioOrden(b, -1) - precioOrden(a, -1);
       if (estado.orden === 'nuevos') return (b.nuevo - a.nuevo) || (a.orden - b.orden);
-      return (b.destacado - a.destacado) || (b.nuevo - a.nuevo) || (a.orden - b.orden);
+      return (a.proximamente - b.proximamente) || (b.destacado - a.destacado) || (b.nuevo - a.nuevo) || (a.orden - b.orden);
     });
     if (contador) contador.textContent = lista.length === 1 ? '1 producto' : lista.length + ' productos';
     grilla.innerHTML = lista.length
@@ -191,6 +191,12 @@
   }
 
   function tarjeta(p, i) {
+    if (p.proximamente) {
+      return '<article class="prod prod--pronto" style="--i:' + i + '" aria-label="' + esc(p.nombre) + ', próximamente">' +
+        '<div class="prod__media">' + etiquetas(p) + '<img src="' + IMG + esc(p.fotos[0]) + '" alt="" loading="lazy"></div>' +
+        '<div class="prod__body"><p class="prod__cat">' + esc(p.categoria) + '</p><h3 class="prod__title">' + esc(p.nombre) + '</h3>' +
+        '<div class="prod__pie"><p class="prod__precio"><span class="precio__cotizar">Próximamente</span></p></div></div></article>';
+    }
     var accion = p.precio === null ? 'Consultar' : (p.colores.length > 1 || p.personalizable ? 'Elegir' : 'Agregar');
     return '' +
       '<article class="prod" style="--i:' + i + '" data-ficha="' + p.id + '" tabindex="0" aria-label="' + esc(p.nombre) + ', ' + esc(textoPrecio(p)) + '. Ver ficha">' +
@@ -250,14 +256,14 @@
   var destFila = document.getElementById('categoriasDestacadas');
   if (destFila) {
     var ICONOS = { 'Accesorios': '🔑', 'Hogar': '🏠', 'Organización': '🗂️', 'Técnico': '🔧' };
-    var chips = '<a class="cat-chip" href="#personaliza"><span class="cat-chip__ic">✨</span>Personalizados</a>';
+    var chips = '<a class="cat-chip" href="#tienda" data-ir-categoria="' + PERSO + '"><span class="cat-chip__ic">✨</span>Personalizados</a>';
     personalizados.filter(function (p) { return !p.proximamente; }).slice(0, 4).forEach(function (p) {
       var ic = /estatua/i.test(p.nombre) ? '🗿' : /lámpara/i.test(p.nombre) ? '💡' : /nacimiento|bebé/i.test(p.nombre) ? '👶' : /nombre|letra/i.test(p.nombre) ? '🔤' : '🎁';
       var corto = p.nombre.replace(/ con tu foto| que muestra tu foto al prenderla| para bebé| en 3D/gi, '');
       chips += '<button type="button" class="cat-chip" data-abrir-ficha="' + p.id + '"><span class="cat-chip__ic">' + ic + '</span>' + esc(corto) + '</button>';
     });
     var catsD = [];
-    catalogo.forEach(function (p) { if (catsD.indexOf(p.categoria) === -1) catsD.push(p.categoria); });
+    catalogo.forEach(function (p) { if (p.categoria !== PERSO && catsD.indexOf(p.categoria) === -1) catsD.push(p.categoria); });
     catsD.forEach(function (c) {
       chips += '<a class="cat-chip" href="#tienda" data-ir-categoria="' + esc(c) + '"><span class="cat-chip__ic">' + (ICONOS[c] || '📦') + '</span>' + esc(c) + '</a>';
     });
@@ -273,10 +279,10 @@
   var cajonCuerpo = document.getElementById('cajonCuerpo');
   if (cajon && cajonCuerpo) {
     var cats = [];
-    catalogo.forEach(function (p) { if (cats.indexOf(p.categoria) === -1) cats.push(p.categoria); });
+    catalogo.forEach(function (p) { if (p.categoria !== PERSO && cats.indexOf(p.categoria) === -1) cats.push(p.categoria); });
     cajonCuerpo.innerHTML =
       '<p class="cajon__tit">Personalizá lo tuyo</p>' +
-      '<a class="cajon__link cajon__link--destacado" href="#personaliza" data-cerrar-cajon>✦ Ver todos los personalizados <span>' + personalizados.length + '</span></a>' +
+      '<a class="cajon__link cajon__link--destacado" href="#tienda" data-ir-categoria="' + PERSO + '" data-cerrar-cajon>✦ Ver todos los personalizados <span>' + personalizados.length + '</span></a>' +
       personalizados.map(function (p) {
         if (p.proximamente) return '<span class="cajon__link cajon__link--sub cajon__link--pronto" aria-disabled="true">' + esc(p.nombre) + ' <small>pronto</small></span>';
         return '<button type="button" class="cajon__link cajon__link--sub" data-cajon-ficha="' + p.id + '">' + esc(p.nombre) + '</button>';
