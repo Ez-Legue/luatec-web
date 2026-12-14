@@ -74,7 +74,7 @@ window.LUATEC_PRODUCTOS = [
     medidas: "De 10 a 20 cm de alto",
     precio: null,
     desde: false,
-    fotos: ["estatua-abuela.jpg", "estatua.jpg"],
+    fotos: ["estatua-abuela.jpg", "estatua-busto-anteojos.jpg"],
     colores: ["Dorado", "Blanco", "Negro"],
     personalizable: true,
     ejemplo: "Ej: busto de 15 cm",
