@@ -23,7 +23,7 @@
     };
     var faltan = [];
     if (!d.Nombre) faltan.push('tu nombre');
-    if (!d.Idea) faltan.push('qué querés que te imprimamos');
+    if (!d.Idea) faltan.push('qué desea que le imprimamos');
     if (faltan.length) {
       error.textContent = 'Completá ' + faltan.join(' y ') + '.';
       error.hidden = false;
