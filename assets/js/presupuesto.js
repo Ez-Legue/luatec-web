@@ -19,30 +19,20 @@
     e.preventDefault();
     var d = {
       Nombre: val('presuNombre'),
-      Contacto: val('presuContacto'),
-      Tipo: val('presuTipo'),
-      Idea: val('presuIdea'),
-      Cantidad: val('presuCant') || '1',
-      Medidas: val('presuMedidas') || 'A definir',
-      Material: val('presuMaterial'),
-      'Archivo 3D': val('presuArchivo')
+      Idea: val('presuIdea')
     };
     var faltan = [];
     if (!d.Nombre) faltan.push('tu nombre');
-    if (!d.Contacto) faltan.push('tu WhatsApp o mail');
-    if (!d.Idea) faltan.push('qué querés imprimir');
+    if (!d.Idea) faltan.push('qué querés que te imprimamos');
     if (faltan.length) {
-      var lista = faltan.length > 1 ? faltan.slice(0, -1).join(', ') + ' y ' + faltan[faltan.length - 1] : faltan[0];
-      error.textContent = 'Completá ' + lista + ' para que podamos cotizarte.';
+      error.textContent = 'Completá ' + faltan.join(' y ') + '.';
       error.hidden = false;
-      var primero = !d.Nombre ? 'presuNombre' : !d.Contacto ? 'presuContacto' : 'presuIdea';
-      document.getElementById(primero).focus();
+      document.getElementById(!d.Nombre ? 'presuNombre' : 'presuIdea').focus();
       return;
     }
     error.hidden = true;
 
-    var msg = '¡Hola LUATEC! Quiero pedir un presupuesto.\n\n' +
-      Object.keys(d).map(function (k) { return '• ' + k + ': ' + d[k]; }).join('\n');
+    var msg = '¡Hola LUATEC! Soy ' + d.Nombre + '. Quiero que me impriman:\n\n' + d.Idea;
 
     // WhatsApp: se abre en una pestaña nueva (en el celular, en la app)
     var url = 'https://wa.me/' + (CFG.whatsapp || '') + '?text=' + encodeURIComponent(msg);

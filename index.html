@@ -294,54 +294,15 @@
           </div>
 
           <form class="presu__form" id="presuForm" novalidate>
-            <div class="presu__row">
-              <label class="presu__campo">Tu nombre
-                <input type="text" id="presuNombre" name="nombre" autocomplete="name" required>
-              </label>
-              <label class="presu__campo">Tu WhatsApp o mail
-                <input type="text" id="presuContacto" name="contacto" autocomplete="tel" required>
-              </label>
-            </div>
-            <label class="presu__campo">¿Qué querés imprimir?
-              <select id="presuTipo" name="tipo">
-                <option>Llaveros personalizados</option>
-                <option>Decoración / hogar</option>
-                <option>Organizadores</option>
-                <option>Pieza técnica o repuesto</option>
-                <option>Prototipo</option>
-                <option>Otra cosa</option>
-              </select>
+            <label class="presu__campo">Tu nombre
+              <input type="text" id="presuNombre" name="nombre" autocomplete="name" required>
             </label>
-            <label class="presu__campo">Contanos tu idea
-              <textarea id="presuIdea" name="idea" rows="4" placeholder="Ej: 30 llaveros con el logo de mi local, de 5 cm, en azul y blanco" required></textarea>
-            </label>
-            <div class="presu__row presu__row--3">
-              <label class="presu__campo">Cantidad
-                <input type="number" id="presuCant" name="cantidad" min="1" value="1" inputmode="numeric">
-              </label>
-              <label class="presu__campo">Medidas aprox.
-                <input type="text" id="presuMedidas" name="medidas" placeholder="Ej: 5 x 3 cm">
-              </label>
-              <label class="presu__campo">Material
-                <select id="presuMaterial" name="material">
-                  <option>No sé, asesorame</option>
-                  <option>PLA</option>
-                  <option>PETG</option>
-                  <option>ABS</option>
-                  <option>Resina</option>
-                </select>
-              </label>
-            </div>
-            <label class="presu__campo">¿Tenés el archivo 3D?
-              <select id="presuArchivo" name="archivo">
-                <option>No, necesito que lo diseñen</option>
-                <option>Sí, tengo el archivo (STL u otro)</option>
-                <option>Tengo una foto o dibujo</option>
-              </select>
+            <label class="presu__campo">¿Qué querés que te imprimamos?
+              <textarea id="presuIdea" name="idea" rows="5" placeholder="Ej: 30 llaveros con el logo de mi local, en azul y blanco" required></textarea>
             </label>
             <p class="presu__error" id="presuError" role="alert" hidden></p>
-            <button type="submit" class="btn btn--primary btn--block">Pedir presupuesto por WhatsApp</button>
-            <p class="presu__nota" id="presuNota" role="status">Se abre WhatsApp con tu consulta lista para enviar.</p>
+            <button type="submit" class="btn btn--primary btn--block">Enviar por WhatsApp</button>
+            <p class="presu__nota" id="presuNota" role="status">Se abre WhatsApp con tu consulta lista para enviar. Si tenés una foto o el archivo, mandalo ahí.</p>
           </form>
         </div>
       </div>
