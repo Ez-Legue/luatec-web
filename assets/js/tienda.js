@@ -64,6 +64,7 @@
         orden: i,
         nombre: p.nombre,
         categoria: p.categoria || 'Otros',
+        tambienEn: Array.isArray(p.tambienEn) ? p.tambienEn : [],
         descripcion: p.descripcion || '',
         material: p.material || '',
         medidas: p.medidas || '',
@@ -93,7 +94,9 @@
   // Los personalizados van en la tienda, con su propio filtro
   var PERSO = 'Personalizados';
   var catalogo = productos.slice();
-  var personalizados = productos.filter(function (p) { return p.categoria === PERSO; });
+  // Un producto puede aparecer también en otro filtro (tambienEn: ["Personalizados"])
+  function enCat(p, c) { return p.categoria === c || p.tambienEn.indexOf(c) !== -1; }
+  var personalizados = productos.filter(function (p) { return enCat(p, PERSO); });
 
   var items = leer();
   var estado = { cat: 'Todos', busqueda: '', orden: 'destacados' };
@@ -146,7 +149,7 @@
       return '<li><a class="site-footer__link" href="#tienda" data-ir-categoria="' + esc(c) + '">' + esc(c) + '</a></li>';
     }).join('');
     filtros.innerHTML = cats.map(function (c) {
-      var n = c === 'Todos' ? catalogo.length : catalogo.filter(function (p) { return p.categoria === c; }).length;
+      var n = c === 'Todos' ? catalogo.length : catalogo.filter(function (p) { return enCat(p, c); }).length;
       return '<button type="button" class="chip' + (c === estado.cat ? ' is-active' : '') + '" data-cat="' + esc(c) + '" aria-pressed="' + (c === estado.cat) + '">' +
         esc(c) + ' <span>' + n + '</span></button>';
     }).join('');
@@ -173,7 +176,7 @@
   function pintar() {
     var q = normal(estado.busqueda);
     var lista = catalogo.filter(function (p) {
-      if (estado.cat !== 'Todos' && p.categoria !== estado.cat) return false;
+      if (estado.cat !== 'Todos' && !enCat(p, estado.cat)) return false;
       if (!q) return true;
       return normal(p.nombre + ' ' + p.categoria + ' ' + p.descripcion + ' ' + p.material + ' ' + p.colores.join(' ')).indexOf(q) !== -1;
     });
@@ -290,7 +293,7 @@
       '<p class="cajon__tit">Tienda por categoría</p>' +
       '<a class="cajon__link" href="#tienda" data-ir-categoria="Todos" data-cerrar-cajon>Todo <span>' + catalogo.length + '</span></a>' +
       cats.map(function (c) {
-        var n = catalogo.filter(function (p) { return p.categoria === c; }).length;
+        var n = catalogo.filter(function (p) { return enCat(p, c); }).length;
         return '<a class="cajon__link" href="#tienda" data-ir-categoria="' + esc(c) + '" data-cerrar-cajon>' + esc(c) + ' <span>' + n + '</span></a>';
       }).join('') +
       '<p class="cajon__tit">Más</p>' +

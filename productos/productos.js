@@ -240,6 +240,7 @@ window.LUATEC_PRODUCTOS = [
   {
     nombre: "Llaveros personalizados",
     categoria: "Accesorios",
+    tambienEn: ["Personalizados"],
     descripcion: "Llaveros en 3D con tu logo, tu nombre o tu diseño. Ideales para comercios, empresas, eventos y souvenirs. Poné cuántos querés, mandanos la foto por WhatsApp y te pasamos el precio.",
     material: "PLA · colores a elección",
     medidas: "Aprox. 5 cm",
