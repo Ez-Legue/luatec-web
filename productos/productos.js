@@ -144,7 +144,7 @@ window.LUATEC_PRODUCTOS = [
     pideFoto: false,
     nuevo: false,
     destacado: false,
-    visible: true
+    visible: false
   },
   {
     nombre: "Chapita para collar con nombre",
@@ -188,7 +188,7 @@ window.LUATEC_PRODUCTOS = [
     pideFoto: false,
     nuevo: false,
     destacado: false,
-    visible: true
+    visible: false
   },
   {
     nombre: "Llavero con QR o tarjeta de contacto",
